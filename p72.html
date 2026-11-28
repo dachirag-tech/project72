@@ -8,10 +8,10 @@
 --sys:-apple-system,BlinkMacSystemFont,'SF Pro Text',Inter,system-ui,sans-serif;--rnd:ui-rounded,-apple-system,BlinkMacSystemFont,'SF Pro Display',Inter,system-ui,sans-serif}
 /* Light look: same layout, colours chosen for white cards. Picked under You → Appearance; Auto follows the iPhone. */
 :root[data-theme="light"]{color-scheme:light;--bg:#F2F2F7;--card:#FFFFFF;--card2:#E5E5EA;--card3:#D1D1D6;--line:#E5E5EA;--fg:#000000;--mut:#545458;--dim:#8E8E93;
---blue:#1A6FDB;--org:#A84F05;--yel:#846400;--pink:#C2386C;--teal:#0E8478;--vio:#6A4CD6;--grn:#147A3F;--amb:#A36500;--red:#B3261E;--ind:#4757D6;
+--blue:#1A6FDB;--org:#A84F05;--yel:#846400;--pink:#C2386C;--teal:#0E8478;--vio:#6A4CD6;--grn:#147A3F;--amb:#8A5400;--red:#B3261E;--ind:#4757D6;
 --warnbg:#FFF5D9;--goodbg:#E2F5E9;--bluebg:#E6F0FD;--redbg:#FDE4E2;--warnline:#E8D7A3;--onacc:#FFFFFF;--inpbg:#FFFFFF;--inv:#1C1C1E;--oninv:#FFFFFF;--tabbg:rgba(249,249,251,.94);--tabline:#D1D1D6;--tabon:#E5E5EA}
 @media (prefers-color-scheme:light){:root[data-theme="auto"]{color-scheme:light;--bg:#F2F2F7;--card:#FFFFFF;--card2:#E5E5EA;--card3:#D1D1D6;--line:#E5E5EA;--fg:#000000;--mut:#545458;--dim:#8E8E93;
---blue:#1A6FDB;--org:#A84F05;--yel:#846400;--pink:#C2386C;--teal:#0E8478;--vio:#6A4CD6;--grn:#147A3F;--amb:#A36500;--red:#B3261E;--ind:#4757D6;
+--blue:#1A6FDB;--org:#A84F05;--yel:#846400;--pink:#C2386C;--teal:#0E8478;--vio:#6A4CD6;--grn:#147A3F;--amb:#8A5400;--red:#B3261E;--ind:#4757D6;
 --warnbg:#FFF5D9;--goodbg:#E2F5E9;--bluebg:#E6F0FD;--redbg:#FDE4E2;--warnline:#E8D7A3;--onacc:#FFFFFF;--inpbg:#FFFFFF;--inv:#1C1C1E;--oninv:#FFFFFF;--tabbg:rgba(249,249,251,.94);--tabline:#D1D1D6;--tabon:#E5E5EA}}
 html{background:var(--bg)}
 body{background:var(--bg);color:var(--fg);font-family:var(--sys);font-size:15px;line-height:1.35;font-variant-numeric:tabular-nums;-webkit-text-size-adjust:100%}
@@ -131,11 +131,20 @@ svg{display:block;max-width:100%}
 .bub button.on i{background:var(--grn)}
 .wt{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:6px 8px;font-size:14px;font-variant-numeric:tabular-nums}
 .wt span{text-align:right}.wt span:nth-child(4n+1){text-align:left}
+.dpr{display:flex;align-items:center;gap:10px;min-height:52px;border-top:1px solid var(--line);padding-top:6px}
+.dpr .dpm{flex:1;min-width:0;line-height:1.3}.dpr .dpm b{font-variant-numeric:tabular-nums}
+.dpr.dn .dpm{color:var(--mut)}
+.dpk{width:34px;height:34px;flex:none;border-radius:50%;border:2px solid var(--dim);color:var(--onacc);font-weight:700;font-size:17px;display:flex;align-items:center;justify-content:center}
+.dpk.on{background:var(--grn);border-color:var(--grn)}.dpk.late{background:var(--amb);border-color:var(--amb)}.dpk.miss{border-color:var(--red);color:var(--red)}.dpk.over{border-color:var(--amb)}.dpk.skip{opacity:.4}
+.dpo{padding:2px 0 6px 44px}.dpin{padding-left:44px}
+.dpe{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);padding-top:10px}
+.card2.dt{background:var(--card2);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:4px}
+.strip i.r{background:var(--red)}
 </style>
 <main id="app"></main>
 <div class="tabs"><nav id="tabs" aria-label="Sections"></nav></div>
 <script>
-const BUILD='28 Nov 2026, 07:34';
+const BUILD='28 Nov 2026, 08:13';
 /* Project 72 analysis engine. Pure functions, no DOM. Runs in the browser and in node for tests. */
 const Engine = (() => {
   'use strict';
@@ -1057,6 +1066,7 @@ const DEF={v:1,profile:{name:'',heightCm:170,age:30,sex:'male',notes:''},start:{
  hkinds:['Tight band, both sides','Throbbing, one side','With nausea or light sensitivity','Behind the eyes','Other'],loopTrigs:['Stressed','Bored','Tired','Other'],tagPlans:{},
  sugarRule:'No sweets, no sugar in tea or coffee, no sweet drinks, juice or jaggery. Whole fruit and plain milk do not break it.',
  minDay:'Weigh in · 100 g protein · 3 L water · a 10-minute walk',plates:[{n:'Small plate',k:450},{n:'Normal plate',k:700},{n:'Feast',k:1000}],limits:{kcalMin:1600,proteinMax:150},hrMax:190,restDay:0,planUrl:'https://claude.ai/artifact/QhaYiDKrgvk2tDoNkcyGb9',
+ dp:{on:1,arrive:'09:15',travel:10,wake:'05:00',bedStart:'23:45',bedEnd:'22:30',step:15,start:'',call:90,good:9,items:[{id:'up',n:'Up · 500 ml water · no phone',b:'wake',o:0},{id:'gym',n:'At the gym (10 minutes counts on a low day)',b:'wake',o:30},{id:'home',n:'Back home from the gym',b:'arrive',o:-75},{id:'bath',n:'Bathed',b:'arrive',o:-55},{id:'bf',n:'Breakfast done',b:'arrive',o:-30},{id:'leave',n:'Leave for the hospital',b:'leave',o:0},{id:'p1',n:'Steps and water check',b:'fix',o:780,st:3500,wa:1500},{id:'p2',n:'Steps and water check',b:'fix',o:1080,st:6500,wa:2500},{id:'din',n:'Dinner done',b:'bed',o:-120},{id:'ph',n:'Phone on the charger, away from the bed',b:'bed',o:-30},{id:'rd',n:'Read 10 minutes',b:'bed',o:-25},{id:'off',n:'Lights off',b:'bed',o:0}]},
  kidneyTests:['Cystatin C','Urine albumin-creatinine ratio and routine urine test','Ultrasound of kidneys and bladder','Serum uric acid and calcium','24-hour urine test']};
 function merge(def,v){if(Array.isArray(def)||typeof def!=='object'||def===null)return v===undefined?clone(def):v;const o={...(v&&typeof v==='object'?v:{})};for(const k in def)o[k]=merge(def[k],v?v[k]:undefined);return o}
 const HOSTED=!!(window.claude&&window.claude.use);
@@ -1221,7 +1231,7 @@ function demoData(){let seed=7;const r=()=>(seed=(seed*16807)%2147483647)/214748
 
 /* ---------- shell ---------- */
 const V={},ACT={};
-const PARENT={day:'today',calendar:'today',switch:'today',streaks:'today',headaches:'log',weight:'trends',training:'trends',body:'trends',goals:'you',coach:'you',habits:'you',mind:'you',sources:'you'};
+const PARENT={plan:'today',day:'today',calendar:'today',switch:'today',streaks:'today',headaches:'log',weight:'trends',training:'trends',body:'trends',goals:'you',coach:'you',habits:'you',mind:'you',sources:'you'};
 const TABS=[['today','Today','<rect x="3" y="4" width="16" height="15" rx="4"/><path d="M3 9h16"/>'],['log','Log','<circle cx="11" cy="11" r="8"/><path d="M11 7v8M7 11h8"/>'],['trends','Trends','<path d="M3 16l5-5 4 3 7-8"/>'],['you','You','<circle cx="11" cy="8" r="3.500"/><path d="M4 19c1-4 4-5.500 7-5.500s6 1.500 7 5.500"/>']];
 const head=(title,ov,right='')=>`<header class="hd"><div>${ov?`<div class="ov">${ov}</div>`:''}<h1>${title}</h1></div><div class="rt">${right}<a class="circ av" href="#you" aria-label="You">${esc((Store.S.profile.name||'Y')[0].toUpperCase())}</a></div></header>`;
 const shead=(title,back)=>`<header class="sh"><a class="circ back" href="#${back||PARENT[U.view]}" aria-label="Back">‹</a><h1>${title}</h1></header>`;
@@ -1309,11 +1319,12 @@ const MODES=[['normal','Normal'],['maint','Maintenance'],['min','Minimum']];
 V.today=()=>{const k=U.day,d=dayOf(k),t=T(),S=Store.S,isT=k===today(),D=X.D();
  const cal=`<a class="circ av" style="background:var(--card)" href="#calendar" aria-label="Month view"><svg width="20" height="20" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="16" height="15" rx="4"/><path d="M3 9h16M8 13h1M13 13h1"/></svg></a>`;
  let o=head(isT?'Today':DOW[E.weekday(k)]+' '+dShort(k),`${isT?dLong(k)+' · ':''}Day ${dayNo(k)}`,cal)+weekStrip();
- if(!D.length)return o+H.card(`<div class="t">Start with one number</div><div class="sub">Type this morning's weight. The targets, trend and projection build up from what you log.</div><a class="btn pri" href="#log">Log today</a><button type="button" class="btn" data-act="demoOn">See it with example data</button>`);
+ if(!D.length)return o+(typeof dayPlanCard==='function'?dayPlanCard(k):'')+H.card(`<div class="t">Start with one number</div><div class="sub">Type this morning's weight. The targets, trend and projection build up from what you log.</div><a class="btn pri" href="#log">Log today</a><button type="button" class="btn" data-act="demoOn">See it with example data</button>`);
  const tr=X.trend(),rate=E.lossRate(tr,today()),m=E.byDate(D),rd=E.readiness(D,k,X.ST());
  const cl=E.coachLine({readinessToday:rd,verdictNow:E.verdict(rate),yesterdayLogged:!!m[E.addDays(today(),-1)],dayBeforeLogged:!!m[E.addDays(today(),-2)],proteinLeft:d.protein!=null?Math.max(0,t.protein-d.protein):null,daysIn:dayNo(today())});
  const mode=MODES.find(x=>x[0]===(d.mode||'normal'))[1];
  o+=`<div class="rowb" style="justify-content:flex-start"><a class="chip${d.mode&&d.mode!=='normal'?' won':''}" href="#switch" style="color:var(--fg)">${mode} day ▾</a><div class="sub" style="flex:1">${esc(cl.text)}</div></div>`;
+ if(typeof dayPlanCard==='function')o+=dayPlanCard(k);
  if(d.mode==='min')o+=H.card(H.ct('Minimum day')+`<div style="font-size:18px;font-weight:600;line-height:1.3">${esc(S.minDay||DEF.minDay)}</div>`+H.kv([['Weigh-in',d.weight!=null?`<span style="color:var(--grn)">done · ${N(d.weight,2)} kg</span>`:'not yet']])+H.sub('Calories, protein, carbs and fat are not counted today. Do only the line above. Tomorrow is a normal day.')+`<a class="btn sm" href="#switch">Change the day type</a>`,{cls:'warn'});
  else o+=H.card(H.ct(d.mode==='maint'?'Maintenance day targets':isT?"Today's targets":'Targets')+(d.mode==='maint'?H.sub(`Eating at your burn today: ${N(TD(d).kcal)} kcal instead of ${N(t.kcal)}. Protein and fat stay the same, carbs go up. No loss planned for today.`):'')+targetRows(d,true)+deficitLine(k,d),{go:'day'});
  if(isRest(k))o+=H.card(`<div class="rowb"><div><b>Rest day</b><div class="sub">Walk your ${N(t.steps)} steps, keep protein and water. No lifting.</div></div>${H.num(d.steps!=null?N(d.steps):'–','STEPS','grn',22)}</div>`);
@@ -1328,7 +1339,7 @@ V.today=()=>{const k=U.day,d=dayOf(k),t=T(),S=Store.S,isT=k===today(),D=X.D();
  if(c.phone)cards.push(H.card(H.ct('Screen time')+H.sub(`Limit ${N(t.phoneH,1)} h`)+H.num(d.phoneH!=null?N(d.phoneH,1):'–','H',d.phoneH!=null&&d.phoneH>t.phoneH?'red':'fg')+H.track(d.phoneH/t.phoneH*100,d.phoneH>t.phoneH?'red':'blue',8),{go:'log'}));
  if(c.headaches){const hs=X.headaches(k.slice(0,8)+'01',k.slice(0,8)+'31');cards.push(H.card(H.ct('Headaches')+H.sub(MON[+k.slice(5,7)-1])+H.num(hs.length,'','org')+H.sub(hs.length?`Last ${dShort(hs[hs.length-1].date)}`:'None logged'),{go:'headaches'}))}
  for(let i=0;i<cards.length;i+=2)o+=cards[i+1]?`<div class="g2">${cards[i]}${cards[i+1]}</div>`:cards[i];
- if(c.habits){const n=S.routine.filter((_,i)=>d.habits&&d.habits['r'+i]).length;o+=H.card(H.ct('Habits')+`<div class="rowb base"><div style="font-size:17px;font-weight:500">Night routine at ${esc(S.routineTime)}</div>${H.num(`${n}/${S.routine.length}`,'',n===S.routine.length?'grn':'mut',22)}</div>`,{go:'habits'})}
+ if(c.habits&&!(S.dp&&S.dp.on)){const n=S.routine.filter((_,i)=>d.habits&&d.habits['r'+i]).length;o+=H.card(H.ct('Habits')+`<div class="rowb base"><div style="font-size:17px;font-weight:500">Night routine at ${esc(S.routineTime)}</div>${H.num(`${n}/${S.routine.length}`,'',n===S.routine.length?'grn':'mut',22)}</div>`,{go:'habits'})}
  return o+`<a class="btn" href="#goals">Edit Today</a>`};
 /* ---------- DAY ---------- */
 V.day=()=>{const k=U.day,d=dayOf(k),w=X.nowWeight();let o=shead(dLong(k))+weekStrip();
@@ -1739,7 +1750,7 @@ ACT.syncOn=async()=>{const k=$('#sync-key').value.trim(),u=$('#sync-url').value.
 ACT.syncUse=d=>{const docs=d.docs||(U.syncChoice&&U.syncChoice.docs)||{};U.syncChoice=null;Store.mode='sync';Store.offline=false;if(d.v==='cloud'){Store.months={};Store.pending.clear();for(const id in docs)if(docs[id])Store.put(id,docs[id]);Store.S=merge(DEF,Store.S);Store._days=null;Store.cache();Store.savePending()}else for(const id of Store.allIds())Store.save(id);UI.toast('Sync is on');render()};
 ACT.syncOff=()=>{Store.key=Store.url=null;Store.mode='local';Store.pending.clear();try{localStorage.removeItem('p72key');localStorage.removeItem('p72url');localStorage.removeItem('p72pending')}catch(e){}render()};
 ACT.dlJson=()=>saveFile(`project72-${today()}.json`,JSON.stringify(exportData(),null,1));
-ACT.dlCsv=()=>{const cols=['date','weight','kcal','protein','carbs','fat','fibre','waterMl','steps','moveKcal','totalKcal','exMin','sleepH','hrv','rhr','knee','mode','sugar'];const rows=X.D().map(d=>[...cols.map(c=>d[c]??''),(d.tags||[]).join('; '),d.session?(d.session.name||''):'',(d.headaches||[]).length].map(v=>`"${String(v).replace(/"/g,'""')}"`).join(','));saveFile(`project72-log-${today()}.csv`,[...cols,'tags','session','headaches'].join(',')+'\n'+rows.join('\n'))};
+ACT.dlCsv=()=>{const cols=['date','weight','kcal','protein','carbs','fat','fibre','waterMl','steps','moveKcal','totalKcal','exMin','sleepH','hrv','rhr','knee','mode','sugar'];const rows=X.D().map(d=>[...cols.map(c=>d[c]??''),(d.tags||[]).join('; '),d.session?(d.session.name||''):'',(d.headaches||[]).length,(()=>{const s=typeof DPX!=='undefined'&&DPX.score(d.date);return s?`${s.done}/${s.n}`:''})()].map(v=>`"${String(v).replace(/"/g,'""')}"`).join(','));saveFile(`project72-log-${today()}.csv`,[...cols,'tags','session','headaches','dayplan'].join(',')+'\n'+rows.join('\n'))};
 /* ---------- GOALS ---------- */
 const stp=(label,path,step,lo,hi,o={})=>{const raw=path.split('.').reduce((a,k)=>a[k],Store.S),v=o.mul?raw/o.mul:raw,id='g-'+path.replace(/\./g,'-');return `<div class="kv" style="min-height:58px"><label for="${id}">${label}${o.note?`<div class="sub">${o.note}</div>`:''}</label><div class="stp"><button type="button" data-act="step" data-p="${path}" data-d="${-step*(o.mul||1)}" data-lo="${lo*(o.mul||1)}" data-hi="${hi*(o.mul||1)}" aria-label="Lower ${label}">−</button><input id="${id}" inputmode="decimal" value="${v}" data-s="${path}" data-lo="${lo}" data-hi="${hi}" ${o.mul?`data-mul="${o.mul}"`:''}><button type="button" data-act="step" data-p="${path}" data-d="${step*(o.mul||1)}" data-lo="${lo*(o.mul||1)}" data-hi="${hi*(o.mul||1)}" aria-label="Raise ${label}">+</button></div></div>`};
 ACT.step=d=>{const ks=d.p.split('.');let o=Store.S;for(let i=0;i<ks.length-1;i++)o=o[ks[i]];const k=ks[ks.length-1];o[k]=Math.min(+d.hi,Math.max(+d.lo,Math.round((o[k]+(+d.d))*100)/100));Store.save('settings');render()};
@@ -1781,7 +1792,7 @@ V.coach=()=>{const S=Store.S,D=X.D(),now=X.nowWeight(),st=S.start.weight,g=S.goa
  return o};
 ACT.ask=async()=>{if(U.ask&&U.ask.busy)return;const D=X.D().filter(d=>d.date>=E.addDays(today(),-27)),t=T(),mt=X.maint(),rate=E.lossRate(X.trend(),today());
  const rows=D.map(d=>[d.date.slice(5),d.weight??'',d.kcal??'',d.protein??'',d.carbs??'',d.fat??'',d.waterMl!=null?d.waterMl/1000:'',d.steps??'',d.sleepH??'',d.hrv??'',d.session?(d.session.name||'session'):'',(d.tags||[]).join('/'),(d.headaches||[]).length||''].join(',')).join('\n');
- const prompt=`You are reviewing a fat-loss log for a ${Store.S.profile.age}-year-old ${Store.S.profile.sex} (${Store.S.profile.heightCm} cm)${Store.S.profile.notes?'. About them: '+Store.S.profile.notes:''}. Goal: ${Store.S.start.weight} kg to ${Store.S.goal.weight} kg while keeping muscle. Targets: ${t.kcal} kcal, ${t.protein} g protein, ${t.carbs} g carbs, ${t.fat} g fat, ${t.waterMl/1000} L water, ${t.steps} steps, ${t.sleepH} h sleep. Estimated real daily burn: ${mt.value} kcal (${mt.source}). Loss rate last 14 days: ${rate?rate.pct+'% of body weight a week':'unknown'}.\n\nLast 28 days, CSV (date,weight kg,kcal,protein,carbs,fat,water L,steps,sleep h,HRV,session,tags,headaches):\n${rows}\n\nWrite a short review in plain text, no markdown: 1) what is working, 2) the one or two patterns that most threaten progress, with the numbers that show it, 3) one concrete change for next week. Be direct, no flattery, under 220 words. Never advise less than ${Store.S.limits.kcalMin} kcal, more than ${Store.S.limits.proteinMax} g protein, creatine, or NSAIDs. Do not diagnose.`;
+ const prompt=`You are reviewing a fat-loss log for a ${Store.S.profile.age}-year-old ${Store.S.profile.sex} (${Store.S.profile.heightCm} cm)${Store.S.profile.notes?'. About them: '+Store.S.profile.notes:''}. Goal: ${Store.S.start.weight} kg to ${Store.S.goal.weight} kg while keeping muscle. Targets: ${t.kcal} kcal, ${t.protein} g protein, ${t.carbs} g carbs, ${t.fat} g fat, ${t.waterMl/1000} L water, ${t.steps} steps, ${t.sleepH} h sleep. Estimated real daily burn: ${mt.value} kcal (${mt.source}). Loss rate last 14 days: ${rate?rate.pct+'% of body weight a week':'unknown'}.${(()=>{if(typeof DPX==='undefined'||!Store.S.dp.on)return'';const l=DPX.lastN(28);if(!l.n)return'';const w=Store.S.dp.items.map(it=>({it,r:DPX.itemRate(it.id,28)})).filter(x=>x.r&&x.r.n>=3).sort((a,b)=>a.r.ok/a.r.n-b.r.ok/b.r.n)[0];return ` Daily routine checkpoints, last 28 days: ${l.good} of ${l.n} scored days were good, ${Math.round(l.on/l.tot*100)}% of checkpoints on time${w?`; most missed: "${w.it.n}" (${w.r.ok} of ${w.r.n} days)`:''}. Wake ${Store.S.dp.wake}, lights off this week ${fmtM(DPX.bed(today()))}.`})()}\n\nLast 28 days, CSV (date,weight kg,kcal,protein,carbs,fat,water L,steps,sleep h,HRV,session,tags,headaches):\n${rows}\n\nWrite a short review in plain text, no markdown: 1) what is working, 2) the one or two patterns that most threaten progress, with the numbers that show it, 3) one concrete change for next week. Be direct, no flattery, under 220 words. Never advise less than ${Store.S.limits.kcalMin} kcal, more than ${Store.S.limits.proteinMax} g protein, creatine, or NSAIDs. Do not diagnose.`;
  U.ask={busy:true,text:''};render();
  try{const r=await Store.cap.sample(prompt,{cache:false,onText:({text})=>{U.ask.text=text;const n=$('#askout');if(n)n.textContent=text}});U.ask={busy:false,text:r.text+(r.truncated?'\n\n(The answer was cut short.)':'')}}
  catch(e){const c=e&&e.code;U.ask={busy:false,text:c==='rate_limited'?'Claude is busy or you have reached a usage limit. Try again later.':c==='not_granted'||c==='cancelled'?'':'The review could not be written just now.'}}render()};
@@ -1855,11 +1866,110 @@ V.sources=()=>shead('Studies behind each rule')+H.sub('What each number in the a
 /* ---------- boot ---------- */
 (async()=>{$('#app').innerHTML=`<header class="hd"><div><h1>Project 72</h1></div></header><div class="card"><div class="t">Opening your log</div><div class="sub">Loading your saved entries. Weight, food, training and trends appear here.</div></div>`;UI.tabs();
  try{const t=localStorage.getItem('p72tab');if(t)U.logTab=t}catch(e){}
- await Store.init();if(!Store.S.goal.date){Store.S.goal.date=DEF.goal.date;Store.save('settings')}if(Store.S.routine[0]==='Phone on charger, outside the bedroom')Store.S.routine[0]=DEF.routine[0];
+ await Store.init();if(!Store.S.goal.date){Store.S.goal.date=DEF.goal.date;Store.save('settings')}if(Store.S.dp&&Store.S.dp.on&&!Store.S.dp.start&&!Store.demo){Store.S.dp.start=today();Store.save('settings')}if(Store.S.routine[0]==='Phone on charger, outside the bedroom')Store.S.routine[0]=DEF.routine[0];
  if(!Store.demo)for(const mk in Store.months){let ch=false;const ds=Store.months[mk].days||{};for(const dd in ds)if(fillTotal(ds[dd]))ch=true;if(ch)Store.save('m_'+mk)}
  /* exercises renamed in the built-in list keep one history under the new name */
  for(const mk in Store.months){let ch=false;const ds=Store.months[mk].days||{};for(const dd in ds)for(const x of ((ds[dd].session||{}).exercises||[])){const a=!x.quick&&ALIAS[String(x.name||'').trim().toLowerCase()];if(a){x.name=findEx(a).name;ch=true}}if(ch)Store.save('m_'+mk)}
 window.addEventListener('hashchange',route);document.addEventListener('visibilitychange',()=>{if(document.hidden){commitActive();Store.flushAll()}else Store.retryPending()});window.addEventListener('online',()=>Store.retryPending());
  if(!HOSTED&&'serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('/sw.js').catch(()=>{});window.addEventListener('pagehide',()=>{commitActive();Store.flushAll()});route()})();
+
+/* ---------- DAY PLAN: done-by checkpoints with one-tap ticks ----------
+   Times hang off four anchors: wake time, hospital arrival (and leaving = arrival − travel), tonight's lights-off and fixed clock times.
+   Lights-off moves 15 min earlier each week from the week-1 time to the target, then holds. */
+const DP_ANCH=[['wake','After waking'],['arrive','Before arriving'],['leave','Leaving time'],['bed','Before lights off'],['fix','Fixed time']];
+const hm=s=>{const m=/^(\d{1,2}):(\d{2})/.exec(s||'');return m?(+m[1])*60+(+m[2]):null};
+const hmBed=s=>{const m=hm(s);return m==null?null:m<720?m+1440:m};
+const fmtM=m=>{m=((Math.round(m)%1440)+1440)%1440;const h=Math.floor(m/60),mi=m%60,ap=h<12?'am':'pm';return `${h%12||12}:${String(mi).padStart(2,'0')} ${ap}`};
+const toHM=m=>{m=((Math.round(m)%1440)+1440)%1440;return `${String(Math.floor(m/60)).padStart(2,'0')}:${String(m%60).padStart(2,'0')}`};
+const nowM=()=>{if(window.__nowM!=null)return window.__nowM;const n=new Date();return n.getHours()*60+n.getMinutes()};
+const DPX={
+ S:()=>Store.S.dp,
+ week(k){const st=DPX.S().start||k;return Math.max(0,Math.floor(E.diffDays(st,k)/7))},
+ bed(k){const p=DPX.S(),s=hmBed(p.bedStart),e=hmBed(p.bedEnd);if(s==null||e==null)return e??s??1410;return s<=e?e:Math.max(e,s-(+p.step||0)*DPX.week(k))},
+ /* the date lights-off first reaches the target */
+ bedReach(k){const p=DPX.S(),s=hmBed(p.bedStart),e=hmBed(p.bedEnd),st=p.start||k;if(s==null||e==null||s<=e||!(+p.step>0))return st;return E.addDays(st,Math.ceil((s-e)/+p.step)*7)},
+ due(it,k){const p=DPX.S(),d=dayOf(k),nc=!!d.nightCall,ar=hm(p.arrive)??555;
+  const a={wake:(hm(p.wake)??300)+(nc?(+p.call||0):0),arrive:ar,leave:ar-(+p.travel||0),bed:DPX.bed(k),fix:0}[it.b];return (a??0)+(+it.o||0)},
+ items(k){return (DPX.S().items||[]).map(it=>({...it,due:DPX.due(it,k)})).sort((a,b)=>a.due-b.due)},
+ isProg:it=>it.st!=null||it.wa!=null,
+ skipNC:(it,k)=>!!dayOf(k).nightCall&&it.id==='gym',
+ /* which day's plan Today shows: before 4 am it is still last night */
+ planDay(k){return k===today()&&nowM()<240?E.addDays(k,-1):k},
+ nowFor(k){const t=today();if(k===t)return nowM();if(k===E.addDays(t,-1)&&nowM()<240)return nowM()+1440;return k<t?Infinity:-Infinity},
+ rec:(k,id)=>((dayOf(k).dp)||{})[id],
+ state(it,k){const r=DPX.rec(k,it.id);if(DPX.skipNC(it,k))return'skip';if(r)return r.s;const n=DPX.nowFor(k);return n>it.due+10?'over':'open'},
+ /* null = not counted (before the plan started, night call, or today still running) */
+ score(k){const p=DPX.S();if(!p.on||(p.start&&k<p.start)||k>today())return null;const d=dayOf(k);const its=DPX.items(k).filter(it=>!DPX.skipNC(it,k)&&DPX.state(it,k)!=='skip');const n=its.length;if(!n)return null;
+  const done=its.filter(it=>{const s=DPX.state(it,k);return s==='on'||s==='late'}).length,on=its.filter(it=>DPX.state(it,k)==='on').length,need=Math.min(+p.good||n,n);
+  const fin=k<DPX.planDay(today());return{done,on,n,need,good:done>=need,fin,nc:!!d.nightCall}},
+ counted(k){const s=DPX.score(k);return s&&s.fin&&!s.nc?s:null},
+ /* days since the last two-in-a-row miss, counting finished, counted days */
+ neverTwice(){let run=0,prevBad=false;const st=DPX.S().start||today();for(let k=DPX.planDay(today()),i=0;i<400&&k>=st;i++,k=E.addDays(k,-1)){const s=DPX.counted(k);if(!s)continue;if(!s.good&&prevBad)break;prevBad=!s.good;run++}return run},
+ lastN(nd){const r={good:0,n:0,on:0,tot:0,done:0};for(let i=1;i<=nd;i++){const s=DPX.counted(E.addDays(DPX.planDay(today()),-i));if(!s)continue;r.n++;if(s.good)r.good++;r.on+=s.on;r.done+=s.done;r.tot+=s.n}return r},
+ itemRate(id,nd){let n=0,ok=0;for(let i=1;i<=nd;i++){const k=E.addDays(DPX.planDay(today()),-i),s=DPX.counted(k);if(!s)continue;const it=DPX.items(k).find(x=>x.id===id);if(!it||DPX.state(it,k)==='skip')continue;n++;const st=DPX.state(it,k);if(st==='on'||st==='late')ok++}return n?{ok,n}:null},
+ downtime(k){const it=DPX.items(k).find(x=>x.id==='ph');return it?it.due:DPX.bed(k)-30}
+};
+const dpStat={on:['On time','good'],late:['Late','warnp'],miss:['Missed','bad'],skip:['Skipped','mute'],over:['Overdue','warnp'],open:['','']};
+function dpRow(it,k,first){const st=DPX.state(it,k),r=DPX.rec(k,it.id),done=st==='on'||st==='late',op=U.dpOpen===it.id,d=dayOf(k);
+ let sub='';if(DPX.isProg(it)){const ws=d.steps,ww=d.waterMl;const bits=[];if(it.st!=null)bits.push(`${N(it.st)} steps`);if(it.wa!=null)bits.push(`${N(it.wa/1000,1)} L water`);sub=bits.join(' · ');
+  if(first&&!done&&st!=='skip'){const be=[];if(it.st!=null&&ws!=null&&ws<it.st)be.push(`${N(it.st-ws)} steps`);if(it.wa!=null&&ww!=null&&ww<it.wa)be.push(`${N((it.wa-ww)/1000,1)} L`);sub+=ws!=null||ww!=null?(be.length?` · behind by ${be.join(', ')}`:' · reached'):''}}
+ if(r&&r.t!=null&&st==='late')sub=(sub?sub+' · ':'')+`ticked ${fmtM(r.t)}`;
+ if(st==='skip'&&DPX.skipNC(it,k))sub=(sub?sub+' · ':'')+'night call: skipped';
+ const [pl,pc]=dpStat[st];
+ let o=`<div class="dpr${done?' dn':''}"><button type="button" class="dpk ${st}" data-act="dpTick" data-k="${k}" data-id="${esc(it.id)}" aria-pressed="${done}" aria-label="${done?'Undo ':'Tick '}${esc(it.n)}">${done?'✓':st==='miss'?'×':''}</button><div class="dpm"><div><b>${fmtM(it.due)}</b> ${esc(it.n)}</div>${sub||pl?`<div class="sub">${pl?H.pill(pl,pc)+' ':''}${sub}</div>`:''}</div><button type="button" class="x" data-act="setU" data-k="dpOpen" data-v="${op?'':esc(it.id)}" aria-label="More for ${esc(it.n)}" aria-expanded="${op}">⋯</button></div>`;
+ if(first&&k===U.day)o+=`<div class="g2 dpin">${it.st!=null?H.fld('dp-st-'+it.id,'Steps so far',d.steps,'data-fn="dpProg" data-f="steps" data-lo="0" data-hi="100000"'):'<div></div>'}${it.wa!=null?H.fld('dp-wa-'+it.id,'Water so far, L',d.waterMl!=null?d.waterMl/1000:null,'data-fn="dpProg" data-f="waterMl" data-lo="0" data-hi="15"'):'<div></div>'}</div>`;
+ if(op)o+=`<div class="chips dpo">${[['on','On time'],['late','Late'],['miss','Missed'],['skip','Skip today'],['','Clear']].map(([v,l])=>`<button type="button" class="chip${r&&r.s===v?' won':''}" data-act="dpSet" data-k="${k}" data-id="${esc(it.id)}" data-v="${v}">${l}</button>`).join('')}</div>`;
+ return o}
+function dayPlanCard(k0){const p=Store.S.dp;if(!p||!p.on)return'';const k=DPX.planDay(k0),d=dayOf(k),its=DPX.items(k),sc=DPX.score(k);
+ const nt=DPX.neverTwice(),y=DPX.counted(E.addDays(k,-1)),wk=DPX.lastN(7);
+ let top=sc?`${sc.done} of ${sc.n} done · a good day is ${sc.need}`:'';
+ let o=H.ct(k!==k0?'Day plan · last night':'Day plan',`<a class="btn sm" href="#plan">Edit</a>`)+H.sub(top+(d.nightCall?' · night call: waking and gym moved, today is not scored':''));
+ if(y&&!y.good&&!d.nightCall&&k===DPX.planDay(today()))o+=`<div class="sub" style="color:var(--amb);font-weight:600">Yesterday was a miss. Never miss twice: aim for ${sc?sc.need:''} today.</div>`;
+ const fp=its.find(it=>DPX.isProg(it)&&!['on','late','skip'].includes(DPX.state(it,k)));o+=its.map(it=>dpRow(it,k,it===fp)).join('');
+ o+=H.sub(`Last 7 days: ${wk.n?`${wk.good} of ${wk.n} good`:'nothing scored yet'}${nt?` · ${nt} day${nt===1?'':'s'} without missing twice`:''} · lights off this week ${fmtM(DPX.bed(k))}`);
+ return H.card(o,{cls:'dp'})}
+ACT.dpTick=d=>{const k=d.k,day=Store.day(k,true),it=DPX.items(k).find(x=>x.id===d.id);if(!it)return;day.dp=day.dp||{};const r=day.dp[d.id];
+ if(r&&(r.s==='on'||r.s==='late')){delete day.dp[d.id];UI.toast('Undone')}
+ else{const n=DPX.nowFor(k);if(Number.isFinite(n)){day.dp[d.id]={s:n<=it.due+10?'on':'late',t:n};UI.toast(day.dp[d.id].s==='on'?'Done, on time':'Done, late. Still counts.')}else day.dp[d.id]={s:'on'}}
+ if(!Object.keys(day.dp).length)delete day.dp;U.dpOpen='';Store.touch(k);render()};
+ACT.dpSet=d=>{const k=d.k,day=Store.day(k,true);day.dp=day.dp||{};if(!d.v)delete day.dp[d.id];else{const n=DPX.nowFor(k);day.dp[d.id]={s:d.v,...(Number.isFinite(n)&&d.v!=='miss'&&d.v!=='skip'?{t:n}:{})}}if(!Object.keys(day.dp).length)delete day.dp;U.dpOpen='';Store.touch(k);render()};
+/* typing steps or water so far: saved to the day, and a check whose numbers are reached ticks itself */
+ACT.dpProg=(v,el)=>{const f=el.dataset.f,n=num(v),lo=+el.dataset.lo,hi=+el.dataset.hi;if(v.trim()!==''&&(n==null||n<lo||n>hi)){UI.toast('That number does not look right. Check and type it again.');render();return}
+ const k=U.day;setDay(k,f,v.trim()===''?null:f==='waterMl'?Math.round(n*1000):Math.round(n));const day=Store.day(k,true),t=DPX.nowFor(k);
+ for(const it of DPX.items(k)){if(!DPX.isProg(it)||DPX.rec(k,it.id))continue;const okS=it.st==null||(day.steps!=null&&day.steps>=it.st),okW=it.wa==null||(day.waterMl!=null&&day.waterMl>=it.wa);
+  if(okS&&okW&&Number.isFinite(t)&&t<=it.due+10){day.dp=day.dp||{};day.dp[it.id]={s:'on',t};UI.toast(`${fmtM(it.due)} check reached`)}}
+ Store.touch(k);render()};
+/* settings */
+ACT.dpTime=(v,el)=>{const key=el.dataset.k;if(hm(v)==null){UI.toast('Pick a time');render();return}Store.S.dp[key]=v;Store.save('settings');render()};
+ACT.dpOn=()=>{const p=Store.S.dp;p.on=p.on?0:1;if(p.on&&!p.start)p.start=today();Store.save('settings');render()};
+ACT.dpRestart=()=>{Store.S.dp.start=today();Store.save('settings');UI.toast('Week 1 starts today');render()};
+ACT.dpItem=(v,el)=>{const it=Store.S.dp.items.find(x=>x.id===el.dataset.id),f=el.dataset.f;if(!it)return;
+ if(f==='n'){const t=v.trim().slice(0,70);if(t)it.n=t}
+ else if(f==='b'){const old=DPX.due(it,today());it.b=v;it.o=v==='fix'?((old%1440)+1440)%1440:0}
+ else if(f==='at'){const m=hm(v);if(m==null){UI.toast('Pick a time');render();return}it.o=m}
+ else if(f==='o'){const n=num(v);if(n==null||n<0||n>600){UI.toast('Minutes from 0 to 600');render();return}it.o=Math.round(n)*(it.b==='wake'?1:-1)}
+ else if(f==='st'||f==='wa'){const n=num(v);if(v.trim()===''){delete it[f]}else if(n==null||n<0||n>(f==='st'?100000:15)){UI.toast('That number does not look right.');render();return}else it[f]=f==='wa'?Math.round(n*1000):Math.round(n)}
+ Store.save('settings');render()};
+ACT.dpDel=d=>{const a=Store.S.dp.items;if(a.length<=1){UI.toast('Keep at least one');return}Store.S.dp.items=a.filter(x=>x.id!==d.id);Store.save('settings');render()};
+ACT.dpAdd=d=>{const a=Store.S.dp.items;if(a.length>=16){UI.toast('Sixteen is the limit');return}const id='c'+Date.now().toString(36);a.push(d.v==='prog'?{id,n:'Steps and water check',b:'fix',o:900,st:5000,wa:2000}:{id,n:'New checkpoint',b:'fix',o:720});U.dpEd=id;Store.save('settings');render()};
+V.plan=()=>{const S=Store.S,p=S.dp,k=today(),its=DPX.items(k);let o=shead('Day plan');
+ o+=H.card(`<div class="kv" style="min-height:52px"><div><b>Show on Today</b><div class="sub">Checkpoints with a done-by time and one tick each</div></div>${H.tog(p.on,'dpOn','','Show the day plan on Today')}</div>`);
+ const tin=(key,label,note)=>`<div class="kv" style="min-height:58px"><label for="dp-${key}">${label}${note?`<div class="sub">${note}</div>`:''}</label><input class="inp" type="time" id="dp-${key}" style="width:140px;flex:none;font-family:var(--sys);font-size:16px;font-weight:400" value="${esc(p[key]||'')}" data-fn="dpTime" data-k="${key}"></div>`;
+ o+=H.card(H.ct('Anchors','')+tin('arrive','At the hospital by',`Leave at ${fmtM((hm(p.arrive)??555)-(+p.travel||0))}`)+stp('Travel, minutes','dp.travel',5,0,120)+tin('wake','Wake time','Fixed. Moving bedtime is what adds sleep.')+stp('After a night call, wake later by (min)','dp.call',15,0,240,{note:'The gym checkpoint is skipped that day and the day is not scored'})+stp('A good day is this many done','dp.good',1,1,16,{note:`Out of ${p.items.length}. Late still counts as done.`}));
+ const wkn=DPX.week(k)+1,bedNow=DPX.bed(k),reach=DPX.bedReach(k),next=E.addDays(p.start||k,(DPX.week(k)+1)*7);
+ o+=H.card(H.ct('Bedtime shift','')+tin('bedStart','Lights off in week 1')+tin('bedEnd','Lights off, final target',`${N(((hm(p.wake)??300)+1440-((hmBed(p.bedEnd)??1350)))/60,1)} h in bed before your wake time`)+stp('Earlier each week, minutes','dp.step',5,0,60)
+  +H.kv([['This week',`Week ${wkn} · lights off ${fmtM(bedNow)}`],['Next change',bedNow>(hmBed(p.bedEnd)??0)?`${dShort(next)} → ${fmtM(Math.max(hmBed(p.bedEnd),bedNow-(+p.step||0)))}`:'At the target'],['Target reached',reach<=k?'Yes':dShort(reach)+' '+reach.slice(0,4)]])
+  +`<div class="card2 dt"><b>iPhone Downtime this week: from ${fmtM(DPX.downtime(k))}</b><div class="sub">Settings → Screen Time → App &amp; Website Activity (turn on) → Downtime → Scheduled → Every Day, then set the start time. Calls, messages and apps under Settings → Screen Time → Always Allowed stay available. Change the start time when this line changes.</div></div>`
+  +`<button type="button" class="btn sm" style="align-self:flex-start" data-act="dpRestart">Start week 1 again from today</button>`);
+ const ed=U.dpEd;
+ o+=H.card(H.ct('Checkpoints',`<button type="button" class="btn sm" data-act="setU" data-k="dpEd" data-v="${ed?'':'all'}">${ed?'Done':'Edit'}</button>`)+H.sub('In time order. Times follow the anchors above, so changing the arrival time moves breakfast, bath and leaving with it.')+its.map(it=>{const rt=DPX.itemRate(it.id,14);
+  if(!ed)return `<div class="kv" style="min-height:50px"><div><b>${fmtM(it.due)}</b> ${esc(it.n)}${DPX.isProg(it)?`<div class="sub">${[it.st!=null?N(it.st)+' steps':'',it.wa!=null?N(it.wa/1000,1)+' L water':''].filter(Boolean).join(' · ')}</div>`:''}</div><span class="sub">${rt?`${rt.ok} of ${rt.n} days`:''}</span></div>`;
+  const ofs=it.b==='fix'?`<div class="fld"><label for="dpi-at-${it.id}">Time</label><input class="inp" type="time" id="dpi-at-${it.id}" style="font-family:var(--sys);font-size:16px;font-weight:400" value="${toHM(it.o)}" data-fn="dpItem" data-id="${esc(it.id)}" data-f="at"></div>`:H.fld('dpi-o-'+it.id,{wake:'Minutes after waking',arrive:'Minutes before arriving',leave:'Minutes before leaving',bed:'Minutes before lights off'}[it.b],Math.abs(+it.o||0),`data-fn="dpItem" data-id="${esc(it.id)}" data-f="o"`);
+  return `<div class="dpe"><div class="rowb"><input class="inp" id="dpi-n-${it.id}" ${TI} aria-label="Checkpoint name" value="${esc(it.n)}" data-fn="dpItem" data-id="${esc(it.id)}" data-f="n"><button type="button" class="x" data-act="dpDel" data-id="${esc(it.id)}" aria-label="Remove ${esc(it.n)}">×</button></div><div class="g2">${H.sel('dpi-b-'+it.id,DP_ANCH,it.b,`data-fn="dpItem" data-id="${esc(it.id)}" data-f="b"`,'Timed from')}${ofs}</div>${DPX.isProg(it)?`<div class="g2">${H.fld('dpi-st-'+it.id,'Steps by then',it.st,`data-fn="dpItem" data-id="${esc(it.id)}" data-f="st"`)}${H.fld('dpi-wa-'+it.id,'Water by then, L',it.wa!=null?it.wa/1000:null,`data-fn="dpItem" data-id="${esc(it.id)}" data-f="wa"`)}</div>`:''}<div class="sub">Now ${fmtM(it.due)}</div></div>`}).join('')
+  +(ed?`<div class="g2"><button type="button" class="btn sm" style="width:100%" data-act="dpAdd" data-v="one">Add a checkpoint</button><button type="button" class="btn sm" style="width:100%" data-act="dpAdd" data-v="prog">Add a steps and water check</button></div>`:''));
+ const l28=DPX.lastN(28);let s='';for(let i=27;i>=0;i--){const x=DPX.counted(E.addDays(DPX.planDay(today()),-i-1));s+=`<i class="${x?(x.good?'g':'r'):''}"></i>`}
+ o+=H.card(H.ct('Last 28 days','')+`<div class="g3" style="text-align:center"><div>${H.num(l28.n?`${l28.good}/${l28.n}`:'–','','grn',24)}${H.sub('good days')}</div><div>${H.num(l28.tot?Math.round(l28.on/l28.tot*100)+'%':'–','','fg',24)}${H.sub('on time')}</div><div>${H.num(DPX.neverTwice(),'','fg',24)}${H.sub('days, never missed twice')}</div></div><div class="strip dps" role="img" aria-label="Last 28 days: green good, red missed, grey not scored">${s}</div>`
+  +H.sub('Night-call days and days before the plan started are grey. The checkpoint you miss most is the one to fix first; the counts are in the list above.'));
+ return o};
 
 </script>
