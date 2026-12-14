@@ -246,7 +246,7 @@ html.arena .tabs a.on,.tabs a.on{background:linear-gradient(180deg,#FFB070,#FF7A
 <main id="app"></main>
 <div class="tabs"><nav id="tabs" aria-label="Sections"></nav></div>
 <script>
-const BUILD='14 Dec 2026, 20:45';
+const BUILD='14 Dec 2026, 20:49';
 /* Project 72 analysis engine. Pure functions, no DOM. Runs in the browser and in node for tests. */
 const Engine = (() => {
   'use strict';
@@ -2350,6 +2350,7 @@ const gWrap=(cur,inner)=>`<div class="ar">${gNav(cur)}${inner}</div>`;
 /* ---------- the home screen: today's quests ---------- */
 V.quests=()=>{const p=G.me(),o=G.other(),k=today(),d=G.doc(p),n=G.dayNo(k),xp=G.xp(p),rk=G.rank(xp),dd=G.day(p,k);let h='';
  if(n<1)h+=`<div class="gcard" style="text-align:center"><div class="gsys" style="color:#FFD166">Campaign starts</div><div class="gdisp" style="font-size:26px">${dShort(G.START)} · ${E.diffDays(k,G.START)} day${E.diffDays(k,G.START)===1?'':'s'} to go</div><div class="sub">Everything works now as practice. Day 1 is ${dShort(G.START)}.</div></div>`;
+ if(p==='c'&&!Store.url&&!X.D().length&&!HOSTED)h+=gJoinCard();
  if(!d.profile.sealed)h+=gContract(p);
  h+=`<div class="rowb" style="align-items:center"><div>${gHead(`[System] Day ${Math.max(1,Math.min(n,G.DAYS))} / ${G.DAYS}`,'',GPC[p].l)}<div class="sub">${E.parseKey(k).toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'})} · Chapter ${G.chap(k)+1}</div></div>${G.has(o)?`<a class="gchip" href="#gplayers">${gAv(o,28)} ${esc(G.name(o))}</a>`:`<a class="gchip" href="#gplayers">+ Invite</a>`}</div>`;
  h+=`<h1 class="gdisp gmet" style="font-size:34px;line-height:1;margin:0">${GCHAP[G.chap(k)].toUpperCase()}</h1>`;
@@ -2490,6 +2491,11 @@ V.gplayers=()=>{const me=G.me(),o=G.other(),vp=U.gpv&&G.doc(U.gpv)?U.gpv:me;let 
   ${vp==='m'?fld('steps','Steps target',pr.steps,'inputmode="numeric" data-num')+fld('water','Water, ml',pr.water,'inputmode="numeric" data-num')+fld('wake','Wake time',pr.wake,'type="time" data-text')+fld('sleep','Lights off by',pr.sleep,'type="time" data-text'):`<div class="gkv"><span>Food, water, steps</span><b>From your Project 72 targets</b></div>`}
   ${fld('food','Food',pr.food,'maxlength="40" data-text placeholder="Veg / non-veg"')}${fld('avoid','Avoid (injuries etc.)',pr.avoid,'maxlength="60" data-text')}</div>`;
  return gWrap('gplayers',h)};
+/* a phone that was sent an invite: the Home Screen app has its own storage, so the link can be pasted here */
+function gJoinCard(){return `<div class="gcard" style="border-color:rgba(90,184,255,.5)"><div class="gsys" style="color:#7CC8FF">Got an invite link?</div><div style="font-size:14px;line-height:1.45">Paste the whole link you were sent on WhatsApp, then tap Join.</div><input class="ginp wide" id="gj-link" placeholder="Paste the invite link" autocomplete="off" aria-label="Invite link"><button type="button" class="gbtn sky" data-act="gJoinPaste">JOIN</button></div>`}
+ACT.gJoinPaste=()=>{const t=($('#gj-link').value||'').trim(),m=t.match(/#join=([A-Za-z0-9+\/=_-]+)/)||t.match(/^([A-Za-z0-9+\/=]{40,})$/);
+ try{const j=JSON.parse(atob(m[1]));if(!/^https:\/\/script\.google\.com\//.test(j.u)||!j.k)throw 0;localStorage.setItem('p72url',j.u);localStorage.setItem('p72key',j.k);localStorage.setItem('p72player',j.p==='m'?'m':'c');location.hash='gjoin';location.reload()}
+ catch(e){UI.toast('That link does not look right. Copy the whole link and try again.')}};
 function gInvite(){const ok=Store.url&&Store.key;return `<div class="gcard" style="border-color:rgba(90,184,255,.5)"><div class="gsys" style="color:#7CC8FF">Invite Meghana</div><div style="font-size:14px;line-height:1.45">${ok?'Send her this link on WhatsApp. She opens it on her phone, fills her player file and seals the contract. Her phone gets only the game, not your log.':'First turn on Google Sheet sync under You. The game uses the same Sheet for both phones.'}</div>${ok?`<button type="button" class="gbtn sky" data-act="gInvite">SHARE THE INVITE LINK</button><div class="sub">The link carries your Sheet's sync key. Send it only to her.</div>`:'<a class="gbtn" href="#you">Open sync settings</a>'}</div>`}
 /* ---------- edit everything ---------- */
 V.gedit=()=>{const me=G.me(),d=G.doc(me),qs=G.quests(me);let h=gHead('[System] Game settings','EDIT<br>EVERYTHING','#7CF0C0');
