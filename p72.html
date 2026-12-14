@@ -140,11 +140,113 @@ svg{display:block;max-width:100%}
 .dpe{display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--line);padding-top:10px}
 .card2.dt{background:var(--card2);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:4px}
 .strip i.r{background:var(--red)}
+/* ---------- Project 72 Duo: the game screens. Always the dark, raised look. ---------- */
+html.arena,html.arena body{background:#07070B;color-scheme:dark}
+html.arena body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(80% 30% at 10% 0%,rgba(255,122,26,.26),transparent 70%),radial-gradient(70% 26% at 100% 30%,rgba(90,184,255,.16),transparent 70%),radial-gradient(80% 24% at 0% 70%,rgba(167,139,250,.14),transparent 70%),radial-gradient(70% 22% at 100% 100%,rgba(255,111,174,.12),transparent 70%)}
+.ar{display:flex;flex-direction:column;gap:14px;color:#F7F4FA;--mut:#A9A6B8}
+.ar .sub{color:#A9A6B8}
+.ar .rowb{display:flex;justify-content:space-between;gap:10px}
+.gsys{font-family:'Chakra Petch',ui-monospace,monospace;font-weight:700;letter-spacing:.2em;text-transform:uppercase;font-size:11px}
+.gdisp{font-family:Archivo,var(--sys);font-stretch:125%;font-weight:900;letter-spacing:-.01em;margin:0}
+.gmet{background:linear-gradient(180deg,#FFFFFF 0%,#FFE3C4 55%,#FF9A4D 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gmet2{background:linear-gradient(180deg,#FFFFFF 0%,#FFF1C2 45%,#F0B323 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gbub{margin:0 -16px;padding:0 16px}.gbub a{white-space:nowrap}
+.gcard{display:flex;flex-direction:column;gap:10px;border-radius:22px;padding:14px;background:linear-gradient(180deg,#1A1A24,#111118);border:1px solid rgba(255,255,255,.08);box-shadow:0 22px 40px -20px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.06);color:#F7F4FA}
+a.gcard{text-decoration:none}
+.ghero{padding:1.5px;border-radius:26px;box-shadow:0 30px 50px -20px rgba(255,122,26,.45),0 20px 40px -20px rgba(90,184,255,.35)}
+.ghero .in{border-radius:24.5px;background:linear-gradient(160deg,#1E1622 0%,#101018 60%);padding:16px;display:flex;gap:12px}
+.gart{flex:none;border-radius:18px;border:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px;box-sizing:border-box;overflow:hidden;text-align:center}
+.gart small{font-size:10px;color:#A9A6B8;font-family:'Chakra Petch',monospace;letter-spacing:.12em;text-transform:uppercase}
+.gtilt{width:100%;padding:2px;border-radius:20px}.gtilt .gart{width:100%!important;border-radius:18px}
+.gquote{border-radius:22px;padding:16px;background:linear-gradient(135deg,rgba(167,139,250,.28),rgba(255,111,174,.18));border:1px solid rgba(255,255,255,.12);box-shadow:0 20px 36px -18px rgba(167,139,250,.6),inset 0 1px 0 rgba(255,255,255,.15);display:flex;flex-direction:column;gap:10px}
+.gquote .q{font-size:19px;font-weight:700;line-height:1.3}
+.gquote .tip{display:flex;gap:10px;align-items:flex-start;background:rgba(7,7,11,.45);border-radius:14px;padding:10px;font-size:13px;line-height:1.4;color:#E6E1F0}
+.gquote .tip .gic{width:32px;height:32px;border-radius:10px}
+.gchal{position:relative;overflow:hidden;border-radius:24px;padding:18px;color:#1A0A04;display:flex;flex-direction:column;gap:8px}
+.gchal>*{position:relative}.gchal .gblob{position:absolute;right:-30px;top:-30px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.18)}
+.ghd{align-items:baseline;margin-top:6px}.ghd h2{font-size:20px}
+.gq{display:flex;align-items:center;gap:12px;padding:12px;border-radius:18px;background:linear-gradient(180deg,#1B1B25,#121219);border:1px solid rgba(255,255,255,.07);box-shadow:0 16px 28px -16px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.06)}
+.gq.dn{border-color:rgba(61,220,151,.35)}.gq.sel{border-color:#FFD166;box-shadow:0 0 22px -6px rgba(255,209,102,.6)}
+.gq .tx{flex:1;min-width:0}.gq .nm{font-weight:600;font-size:15px}.gq .mt{font-size:12px;color:#A9A6B8;margin-top:2px}
+.gic{width:44px;height:44px;flex:none;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -3px 0 rgba(0,0,0,.22),0 10px 18px -8px var(--g)}
+.gtk,.gib{width:44px;height:44px;flex:none;border-radius:14px;border:0;background:linear-gradient(180deg,#2C2C39,#1B1B24);box-shadow:0 3px 0 #08080C,inset 0 1px 0 rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;color:#fff}
+.gib{width:40px;height:40px;border-radius:12px;font-size:18px}
+.gtk.on{background:linear-gradient(180deg,#6CF5BB,#1FB877);box-shadow:0 3px 0 #0C6040,0 0 18px rgba(61,220,151,.45),inset 0 1px 0 rgba(255,255,255,.55);color:#06301F}
+.gtk:active,.gbtn:active,.gmini:active,.gib:active{transform:translateY(2px)}
+.gpb{height:9px;border-radius:5px;background:#0A0A10;box-shadow:inset 0 2px 3px rgba(0,0,0,.85);overflow:hidden;margin-top:7px}
+.gpb i{display:block;height:100%;border-radius:5px;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 0 10px var(--g)}
+.gxp{font-family:'Chakra Petch',monospace;font-weight:700;font-size:12px;padding:4px 8px;border-radius:8px;white-space:nowrap;background:rgba(255,255,255,.06);color:#FFD166}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.gstat{border-radius:18px;padding:12px 8px;background:linear-gradient(180deg,#1A1A24,#111118);border:1px solid;text-align:center}
+.gav{border-radius:50%;flex:none;display:inline-flex;align-items:center;justify-content:center;font-family:Archivo,sans-serif;font-weight:900}
+.gchip{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px 0 6px;border-radius:14px;background:#121219;border:1px solid rgba(255,255,255,.1);font-size:13px;font-weight:700}
+.gsplit{display:flex;gap:3px;height:12px;border-radius:6px;overflow:hidden;background:#0A0A10;box-shadow:inset 0 2px 3px rgba(0,0,0,.85)}.gsplit i{box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}.gsplit b{width:0}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 16px;border:0;border-radius:16px;font-family:Archivo,sans-serif;font-stretch:125%;font-weight:900;font-size:15px;letter-spacing:.05em;text-decoration:none;color:#1A0C02;background:linear-gradient(180deg,#FFB070,#FF7A1A);box-shadow:0 5px 0 #9A3D08,0 14px 26px -10px rgba(255,122,26,.6),inset 0 1px 0 rgba(255,255,255,.55);text-align:center}
+.gbtn.dark{background:#14070A;color:#FFD166;box-shadow:0 4px 0 #000,inset 0 1px 0 rgba(255,255,255,.15);min-height:50px}
+.gbtn.ghost{background:rgba(255,255,255,.22);color:#1A0A04;border:2px solid rgba(0,0,0,.6);box-shadow:none;font-family:var(--sys);font-stretch:100%;font-size:14px;min-height:50px}
+.gbtn.ghost2{background:linear-gradient(180deg,#2C2C39,#1B1B24);color:#F7F4FA;box-shadow:0 4px 0 #08080C,inset 0 1px 0 rgba(255,255,255,.1);font-family:var(--sys);font-stretch:100%;font-size:14px}
+.gbtn.jade{background:linear-gradient(180deg,#7CF0C0,#1FB877);color:#062A1A;box-shadow:0 5px 0 #0C6040,0 14px 26px -10px rgba(61,220,151,.6),inset 0 1px 0 rgba(255,255,255,.55)}
+.gbtn.rose{background:linear-gradient(180deg,#FFB3D3,#EB4C93);color:#2A0416;box-shadow:0 5px 0 #8A1E52,0 16px 28px -10px rgba(235,76,147,.7),inset 0 1px 0 rgba(255,255,255,.6)}
+.gbtn.sky{background:linear-gradient(180deg,#A6DAFF,#3E9BEA);color:#06233F;box-shadow:0 5px 0 #1B5A99,0 16px 28px -10px rgba(90,184,255,.7),inset 0 1px 0 rgba(255,255,255,.6)}
+.gbtn.sunset{background:linear-gradient(135deg,#FFD166,#FF8A3D 50%,#FF6FAE);color:#2A0A02;box-shadow:0 6px 0 #8E2A10,0 20px 34px -12px rgba(255,138,61,.7),inset 0 1px 0 rgba(255,255,255,.6);min-height:56px}
+.gbtn.gold{background:linear-gradient(180deg,#FFE08A,#F0B323);color:#2A1A00;box-shadow:0 6px 0 #8A6200,0 18px 30px -10px rgba(255,209,102,.7),inset 0 1px 0 rgba(255,255,255,.7)}
+.gmini{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 12px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.06);color:#F7F4FA;font-weight:700;font-size:13px;white-space:nowrap;text-decoration:none}
+.gmini.on{background:linear-gradient(180deg,#FFE08A,#F0B323);color:#2A1A00;border:0;box-shadow:0 3px 0 #8A6200}
+.ginp{min-height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:#0A0A10;box-shadow:inset 0 2px 4px rgba(0,0,0,.7);color:#F7F4FA;font-size:16px;padding:0 10px;width:96px;box-sizing:border-box;font-family:var(--sys)}
+.ginp.wide{width:100%}.ginp.xs{width:58px;min-height:36px;font-size:16px}
+.gcontract{border-radius:24px;padding:20px;background:linear-gradient(160deg,#F7EEDF,#E9DAC2);color:#14100A;display:flex;flex-direction:column;gap:10px;box-shadow:0 8px 0 #B8A584,0 30px 50px -16px rgba(90,184,255,.45),inset 0 1px 0 #FFF}
+.gseal{width:96px;height:96px;align-self:center;border-radius:50%;border:0;background:radial-gradient(circle at 40% 30%,#3E9BEA,#0C2F57 80%);color:#D9F3FF;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 0 #061A33,0 0 0 6px #E9DAC2,0 0 0 8px #5AB8FF,inset 0 2px 0 rgba(255,255,255,.35);margin-top:6px}
+.gfcard{border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:8px;border:2px solid rgba(255,255,255,.55);box-shadow:0 26px 40px -18px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.6)}
+.gvs{width:44px;height:44px;border-radius:50%;background:linear-gradient(180deg,#FFF,#C9C4D6);color:#14121A;display:flex;align-items:center;justify-content:center;font-family:Archivo,sans-serif;font-stretch:125%;font-weight:900;font-size:14px;box-shadow:0 4px 0 #6B6680,0 0 24px rgba(255,255,255,.35)}
+.grow5{display:grid;grid-template-columns:48px minmax(0,1fr) 36px minmax(0,1fr) 36px;align-items:center;gap:6px;font-size:13px}.grow5 .gpb{margin:0}
+.gkv{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.04);font-size:14px}.gkv span{color:#A9A6B8}.gkv b{text-align:right}
+.g7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center;font-size:11px;color:#A9A6B8}.g7 i{display:block;margin-top:6px;height:38px;border-radius:10px}
+.gfan{position:relative;height:250px;margin:6px 0}
+.gfc{position:absolute;top:10px;width:150px;height:220px;border-radius:20px;padding:14px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;text-align:left;border:2px solid rgba(255,255,255,.55);box-shadow:0 30px 40px -18px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.6);transition:transform .2s}
+.gfc.on{box-shadow:0 40px 50px -16px rgba(0,0,0,.95),0 0 0 3px #fff,inset 0 1px 0 rgba(255,255,255,.7)}
+.gseg2{display:flex;gap:4px;background:#121219;border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:4px;box-shadow:inset 0 2px 4px rgba(0,0,0,.6)}
+.gseg2 button{flex:1;min-height:44px;border:0;border-radius:12px;background:none;color:#A9A6B8;font-weight:700;font-size:14px}
+.gseg2 button.on{background:linear-gradient(180deg,#FFB070,#FF7A1A);color:#1A0C02;box-shadow:0 3px 0 #9A3D08,inset 0 1px 0 rgba(255,255,255,.55)}
+.gseg2 button.on.jade{background:linear-gradient(180deg,#7CF0C0,#1FB877);color:#062A1A;box-shadow:0 3px 0 #0C6040}
+.gseg2 button:disabled{opacity:.4}
+.gday{border-radius:20px;padding:12px;background:linear-gradient(180deg,#1B1B25,#121219);border:1px solid rgba(255,255,255,.08);box-shadow:0 16px 28px -16px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.06);display:flex;flex-direction:column;gap:8px}
+.gday.lk{border-color:rgba(255,209,102,.45);box-shadow:0 0 24px -8px rgba(255,209,102,.5)}.gday.boss{background:linear-gradient(135deg,rgba(167,139,250,.24),rgba(255,111,174,.12));border-color:rgba(167,139,250,.45)}
+.gday .rowb{align-items:center}
+.git{display:flex;align-items:center;gap:8px;min-height:44px;padding:4px 4px 4px 10px;border-radius:14px;background:rgba(255,255,255,.04);font-size:14px}.git .n{flex:1;min-width:0}
+.gk{font-family:'Chakra Petch',monospace;font-weight:700;font-size:10px;letter-spacing:.1em;padding:3px 7px;border-radius:7px;text-transform:uppercase;flex:none}
+.gcats{display:flex;gap:6px;overflow-x:auto;margin:0 -16px;padding:2px 16px 6px;scrollbar-width:none}
+.gcats button{flex:none;min-height:40px;padding:0 12px;border-radius:12px;border:1px solid;background:rgba(255,255,255,.04);font-weight:800;font-size:13px}
+.gcats small{opacity:.7}
+.glv{display:flex;align-items:center;gap:3px;margin-top:5px;font-size:11px;color:#A9A6B8}.glv i{width:14px;height:5px;border-radius:3px;background:#2A2A36}.glv i.on{background:var(--c)}.glv span{margin-left:6px}
+.ggrid{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:5px}.ggrid i{aspect-ratio:1;border-radius:6px;background:#15151D}
+.gpath{display:flex;flex-direction:column;gap:12px;position:relative}
+.gch{display:flex;align-items:center;gap:10px}.gcc{flex:1;min-width:0;border-radius:18px;padding:10px 12px;background:linear-gradient(180deg,#1B1B25,#121219);border:1px solid rgba(255,255,255,.08)}
+.gcc.cur{border-color:rgba(255,138,61,.6);box-shadow:0 0 24px -6px rgba(255,122,26,.6)}.gcc b{font-size:15px}.gcc div{font-size:12px;color:#A9A6B8;margin-top:2px}
+.g3b{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 6px}.grk{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center}.grk b{font-size:13px}.grk span{font-size:11px;color:#A9A6B8}
+.g4b{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 4px}.gbd{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;font-size:11px;line-height:1.2;color:#E6E1F0}
+.gpf{border-radius:16px;padding:12px;background:linear-gradient(180deg,#20202C,#15151D);border:1px solid rgba(255,255,255,.08);box-shadow:0 12px 20px -12px rgba(0,0,0,.95),inset 0 1px 0 rgba(255,255,255,.08)}
+.gfld{display:flex;flex-direction:column;gap:6px}.gfld label{font-size:13px;color:#A9A6B8}
+.gchip2{display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border-radius:12px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);color:#F7F4FA;font-size:13px;font-weight:700}
+.gmt{width:100%;border-collapse:separate;border-spacing:0;overflow:clip;border-radius:14px;font-size:14px}
+.gmt th,.gmt td{padding:10px 8px;border-bottom:1px solid rgba(255,255,255,.07);text-align:left;font-weight:600}
+.gmt thead th{font-family:'Chakra Petch',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#A9A6B8;background:rgba(255,255,255,.03)}
+.gmt tbody tr:last-child th,.gmt tbody tr:last-child td{border-bottom:0}
+.ger{display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:14px;background:rgba(255,255,255,.04)}.ger .n{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
+.gdot{width:12px;height:12px;border-radius:4px;flex:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+.grank{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:30px 20px;text-align:center;color:#F7F4FA;background:radial-gradient(circle at 50% 38%,#5A3A08 0%,#1E1408 40%,#07070B 75%)}
+.grank[hidden]{display:none}
+/* the floating tab bar, raised */
+.tabs nav{background:linear-gradient(180deg,rgba(38,38,50,.94),rgba(20,20,28,.97));border:1px solid rgba(255,255,255,.1);box-shadow:0 24px 40px -10px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.1);color:#A9A6B8}
+html.arena .tabs a.on,.tabs a.on{background:linear-gradient(180deg,#FFB070,#FF7A1A);color:#1A0C02;box-shadow:0 3px 0 #9A3D08,0 0 18px rgba(255,122,26,.45),inset 0 1px 0 rgba(255,255,255,.5)}
+:root[data-theme="light"]:not(.arena) .tabs nav{background:rgba(249,249,251,.96);border-color:#D1D1D6;color:#545458}
+.gbub{background:rgba(7,7,11,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.gbub a{flex:none;min-height:40px;padding:0 14px;border-radius:999px;display:inline-flex;align-items:center;font-size:14px;font-weight:700;color:#C9C5D6;background:linear-gradient(180deg,#22222E,#16161E);border:1px solid rgba(255,255,255,.08);box-shadow:0 3px 0 #050508,inset 0 1px 0 rgba(255,255,255,.08)}
+.gbub a.on{background:linear-gradient(180deg,#FFB070,#FF7A1A);color:#1A0C02;border-color:transparent;box-shadow:0 3px 0 #9A3D08,0 0 14px rgba(255,122,26,.45),inset 0 1px 0 rgba(255,255,255,.5)}
 </style>
 <main id="app"></main>
 <div class="tabs"><nav id="tabs" aria-label="Sections"></nav></div>
 <script>
-const BUILD='28 Nov 2026, 08:28';
+const BUILD='14 Dec 2026, 20:45';
 /* Project 72 analysis engine. Pure functions, no DOM. Runs in the browser and in node for tests. */
 const Engine = (() => {
   'use strict';
@@ -1071,19 +1173,19 @@ const DEF={v:1,profile:{name:'',heightCm:170,age:30,sex:'male',notes:''},start:{
 function merge(def,v){if(Array.isArray(def)||typeof def!=='object'||def===null)return v===undefined?clone(def):v;const o={...(v&&typeof v==='object'?v:{})};for(const k in def)o[k]=merge(def[k],v?v[k]:undefined);return o}
 const HOSTED=!!(window.claude&&window.claude.use);
 const timeout=(p,ms)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r({code:'unavailable',message:'timeout'}),ms))]);
-const Store={mode:'loading',col:null,S:clone(DEF),months:{},body:{measures:[],labs:[]},mind:{notes:[],books:[]},demo:false,keep:null,lastSaved:null,err:null,key:null,url:null,offline:false,pending:new Set(),_t:{},_busy:{},_again:{},_days:null,cap:{},
- put(id,data){if(id==='settings')this.S=data;else if(id==='body')this.body=merge({measures:[],labs:[]},data);else if(id==='mind')this.mind=merge({notes:[],books:[]},data);else if(id.startsWith('m_'))this.months[id.slice(2)]=merge({days:{}},data)},
- docData(id){return id==='settings'?this.S:id==='body'?this.body:id==='mind'?this.mind:this.months[id.slice(2)]},
- loadLocal(){try{const j=JSON.parse(localStorage.getItem('p72')||'null');if(j){this.S=j.S;this.months=j.months||{};this.body=j.body||this.body;this.mind=j.mind||this.mind}}catch(e){}},
- cache(){if(this.demo)return;try{localStorage.setItem('p72',JSON.stringify({S:this.S,months:this.months,body:this.body,mind:this.mind}))}catch(e){}},
+const Store={mode:'loading',col:null,S:clone(DEF),months:{},game:{},me:'c',body:{measures:[],labs:[]},mind:{notes:[],books:[]},demo:false,keep:null,lastSaved:null,err:null,key:null,url:null,offline:false,pending:new Set(),_t:{},_busy:{},_again:{},_days:null,cap:{},
+ put(id,data){if(id.startsWith('g_')){this.game[id.slice(2)]=data;return}if(this.me==='m')return;if(id==='settings')this.S=data;else if(id==='body')this.body=merge({measures:[],labs:[]},data);else if(id==='mind')this.mind=merge({notes:[],books:[]},data);else if(id.startsWith('m_'))this.months[id.slice(2)]=merge({days:{}},data)},
+ docData(id){return id.startsWith('g_')?this.game[id.slice(2)]:id==='settings'?this.S:id==='body'?this.body:id==='mind'?this.mind:this.months[id.slice(2)]},
+ loadLocal(){try{const j=JSON.parse(localStorage.getItem('p72')||'null');if(j){this.S=j.S;this.months=j.months||{};this.game=j.game||{};this.body=j.body||this.body;this.mind=j.mind||this.mind}}catch(e){}},
+ cache(){if(this.demo)return;try{localStorage.setItem('p72',JSON.stringify({S:this.S,months:this.months,body:this.body,mind:this.mind,game:this.game}))}catch(e){}},
  /* Google Sheet sync: an Apps Script web app. GET returns every document; POST saves one. Plain-text POST avoids a CORS preflight. */
  async api(id,data){const u=this.url;const r=id?await timeout(fetch(u,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({key:this.key,id,data})}),30000):await timeout(fetch(u+(u.includes('?')?'&':'?')+'key='+encodeURIComponent(this.key)+'&t='+Date.now()),30000);return r.json()},
  savePending(){try{localStorage.setItem('p72pending',JSON.stringify([...this.pending]))}catch(e){}},
- allIds(){return['settings','body','mind',...Object.keys(this.months).map(m=>'m_'+m)]},
+ allIds(){const g=this.game[this.me]?['g_'+this.me]:[];if(this.me==='m')return g;return['settings','body','mind',...Object.keys(this.months).map(m=>'m_'+m),...g]},
  async pull(){try{const j=await this.api();if(j.error==='unauthorized'){this.err='The sync key on this device no longer matches the one in your Google Sheet script. Enter it again under You.';this.mode='local';return false}if(!j.ok)throw 0;
-   for(const id in j.docs||{})if(!this.pending.has(id)&&j.docs[id])this.put(id,j.docs[id]);this.S=merge(DEF,this.S);this._days=null;this.mode='sync';this.offline=false;this.err=null;this.cache();for(const id of this.pending)this.flush(id);return true}
+   for(const id in j.docs||{})if(!this.pending.has(id)&&j.docs[id]&&(this.me!=='m'||id.startsWith('g_')))this.put(id,j.docs[id]);this.S=merge(DEF,this.S);this._days=null;this.mode='sync';this.offline=false;this.err=null;this.cache();for(const id of this.pending)this.flush(id);return true}
   catch(e){this.mode='sync';this.offline=true;return false}},
- async init(){const c=window.claude;let db=null,user=null,uid=null;
+ async init(){const c=window.claude;let db=null,user=null,uid=null;try{this.me=localStorage.getItem('p72player')==='m'?'m':'c'}catch(e){}
   if(!HOSTED){this.loadLocal();this.mode='local';this.S=merge(DEF,this.S);try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
    try{this.key=localStorage.getItem('p72key')||null;this.url=localStorage.getItem('p72url')||null;this.pending=new Set(JSON.parse(localStorage.getItem('p72pending')||'[]'))}catch(e){}
    if(this.key&&this.url)await this.pull();return}
@@ -1097,7 +1199,7 @@ const Store={mode:'loading',col:null,S:clone(DEF),months:{},body:{measures:[],la
  day(k,create){const mk=k.slice(0,7),dd=k.slice(8);let m=this.months[mk];if(!m){if(!create)return null;m=this.months[mk]={days:{}}}if(!m.days[dd]&&create)m.days[dd]={};return m.days[dd]||null},
  days(){if(this._days)return this._days;const out=[];for(const mk of Object.keys(this.months).sort()){const ds=this.months[mk].days||{};for(const dd of Object.keys(ds).sort()){const d=ds[dd];if(d&&Object.keys(d).length)out.push({...d,date:mk+'-'+dd})}}return this._days=out},
  touch(k){this._days=null;this.save('m_'+k.slice(0,7))},
- save(id){this._days=null;if(this.demo)return;this.cache();if(this.mode==='sync'){this.pending.add(id);this.savePending()}else if(this.mode!=='cloud')return;clearTimeout(this._t[id]);this._t[id]=setTimeout(()=>this.flush(id),700)},
+ save(id){this._days=null;if(this.demo)return;this.cache();if((this.me==='m'&&!id.startsWith('g_'))||(id.startsWith('g_')&&id!=='g_'+this.me))return;if(this.mode==='sync'){this.pending.add(id);this.savePending()}else if(this.mode!=='cloud')return;clearTimeout(this._t[id]);this._t[id]=setTimeout(()=>this.flush(id),700)},
  async flush(id,retry){clearTimeout(this._t[id]);this._t[id]=null;if(this.demo||(this.mode!=='cloud'&&this.mode!=='sync'))return;if(this._busy[id]){this._again[id]=1;return}this._busy[id]=1;
   if(this.mode==='sync'){const data=this.docData(id);try{if(!data)throw 0;const j=await this.api(id,data);if(!j.ok)throw 0;if(!this._again[id]){this.pending.delete(id);this.savePending()}this.lastSaved=Date.now();this.offline=false}catch(e){this.offline=true}
    this._busy[id]=0;if(this._again[id]){this._again[id]=0;this.flush(id)}UI.status();return}
@@ -1241,7 +1343,7 @@ const UI={
   if(Store.err)o+=`<div class="banner err" role="alert"><span>${esc(Store.err)}</span>${Store.mode==='down'?'<button type="button" class="btn sm" data-act="retry">Retry</button>':''}</div>`;
   else if(HOSTED&&Store.mode==='local'&&!Store.demo)o+=`<div class="banner demo"><span>Saving to your Claude account is not available here. It needs you signed in on a paid Claude plan. Entries stay in this browser only.</span></div>`;return o},
  banner(){render()},status(){const n=$('#savestate');if(n)n.textContent=saveState()},
- tabs(){const root=PARENT[U.view]||U.view;$('#tabs').innerHTML=TABS.map(([id,l,ic])=>`<a href="#${id}" class="${id===root?'on':''}"${id===root?' aria-current="page"':''}><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic}</svg>${l}</a>`).join('')}
+ tabs(){const TB=typeof gTabs==='function'?gTabs():TABS,root=TB.some(t=>t[0]===U.view)?U.view:PARENT[U.view]||U.view;const nv=$('#tabs');nv.style.gridTemplateColumns=`repeat(${TB.length},minmax(0,1fr))`;nv.innerHTML=TB.map(([id,l,ic])=>`<a href="#${id}" class="${id===root?'on':''}"${id===root?' aria-current="page"':''}><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic}</svg>${l}</a>`).join('')}
 };
 const saveState=()=>Store.demo?'Example data, not saved':Store.mode==='cloud'?(Store.lastSaved?`Saved to your Claude account at ${new Date(Store.lastSaved).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})}`:'Saved to your Claude account'):Store.mode==='down'?'Not saving: your account could not be reached':Store.mode==='sync'?(Store.offline?`Kept on this device. ${Store.pending.size} change${Store.pending.size===1?'':'s'} will sync when you are online`:Store.pending.size?'Syncing…':`Synced to your Google Sheet${Store.lastSaved?' at '+new Date(Store.lastSaved).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}):''}`):'Kept on this device only';
 /* A number box saves when you leave it. If you left it by tapping something else, redrawing the screen at that
@@ -1265,9 +1367,9 @@ function render(keepScroll=true){
  commitActive();clearTimeout(defT);stale=false;const a=document.activeElement,id=a&&a.id,y=window.scrollY;const v=V[U.view]?U.view:'today';let html;
  const keep={};if(v===lastView)document.querySelectorAll('#app input[id],#app textarea[id],#app select[id]').forEach(n=>{const ds=n.dataset;if(n.type!=='file'&&!ds.day&&!ds.s&&!ds.u&&!ds.fn)keep[n.id]=n.value});lastView=v;
  try{html=V[v]()}catch(e){console.error(e);html=`<div class="card warn"><div class="t">This screen hit an error</div><div class="sub">${esc(e.message)}</div></div>`}
- $('#app').innerHTML=UI.bannerHtml()+html;UI.tabs();{const bb=$('#app .bub'),on=bb&&bb.querySelector('.on');if(on)bb.scrollLeft=Math.max(0,on.offsetLeft-(bb.clientWidth-on.offsetWidth)/2)}for(const i in keep){const n=document.getElementById(i);if(n&&n.value!==keep[i])n.value=keep[i]}if(id){const n=document.getElementById(id);if(n&&n!==document.activeElement&&(n.tagName==='TEXTAREA'||(n.tagName==='INPUT'&&n.type!=='file')))n.focus({preventScroll:true})}window.scrollTo(0,keepScroll?y:0)}
+ const ar=typeof GVIEWS!=='undefined'&&GVIEWS.includes(v);document.documentElement.classList.toggle('arena',ar);$('#app').innerHTML=UI.bannerHtml()+html;UI.tabs();if(ar&&typeof gRankCheck==='function')try{gRankCheck()}catch(e){console.error(e)}{const bb=$('#app .bub'),on=bb&&bb.querySelector('.on');if(on)bb.scrollLeft=Math.max(0,on.offsetLeft-(bb.clientWidth-on.offsetWidth)/2)}for(const i in keep){const n=document.getElementById(i);if(n&&n.value!==keep[i])n.value=keep[i]}if(id){const n=document.getElementById(id);if(n&&n!==document.activeElement&&(n.tagName==='TEXTAREA'||(n.tagName==='INPUT'&&n.type!=='file')))n.focus({preventScroll:true})}window.scrollTo(0,keepScroll?y:0)}
 const TRV=['weight','training','body','habits','mind','streaks','headaches','coach'];
-function route(){let h=(location.hash||'#today').slice(1),sub=false;if(TRV.includes(h)){sub=U.trTab!==h;U.trTab=h;h='trends'}else if(h==='switch'){sub=U.logTab!=='day';U.logTab='day';h='log'}const nv=V[h]?h:'today';const changed=nv!==U.view||sub;U.view=nv;if(changed){U.confirm='';U.cx=null;U.pe=null}render(!changed)}
+function route(){let h=(location.hash||'#'+(typeof gTabs==='function'?'quests':'today')).slice(1),sub=false;if(h.startsWith('gforfeit/')){U.gfk=h.slice(9);h='gforfeit'}if(Store.me==='m'&&!(typeof GVIEWS!=='undefined'&&GVIEWS.includes(h)))h='quests';if(TRV.includes(h)){sub=U.trTab!==h;U.trTab=h;h='trends'}else if(h==='switch'){sub=U.logTab!=='day';U.logTab='day';h='log'}const nv=V[h]?h:'today';const changed=nv!==U.view||sub;U.view=nv;if(changed){U.confirm='';U.cx=null;U.pe=null}render(!changed)}
 document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el)return;const f=ACT[el.dataset.act];if(f){e.preventDefault();commitActive();f(el.dataset,el)}});
 document.addEventListener('change',e=>{inChange=e.target;try{onChange(e)}finally{inChange=null}});
 document.addEventListener('input',e=>{const ds=e.target.dataset;if(ds&&ds.live&&ACT[ds.live])ACT[ds.live](e.target.value,e.target)});
@@ -1866,11 +1968,16 @@ V.sources=()=>shead('Studies behind each rule')+H.sub('What each number in the a
 /* ---------- boot ---------- */
 (async()=>{$('#app').innerHTML=`<header class="hd"><div><h1>Project 72</h1></div></header><div class="card"><div class="t">Opening your log</div><div class="sub">Loading your saved entries. Weight, food, training and trends appear here.</div></div>`;UI.tabs();
  try{const t=localStorage.getItem('p72tab');if(t)U.logTab=t}catch(e){}
+ /* an invite link from the other player: #join=<sync address, key, player> */
+ try{if(location.hash.startsWith('#join=')){const j=JSON.parse(atob(location.hash.slice(6)));if(j&&/^https:\/\/script\.google\.com\//.test(j.u)&&j.k){localStorage.setItem('p72url',j.u);localStorage.setItem('p72key',j.k);localStorage.setItem('p72player',j.p==='m'?'m':'c')}history.replaceState(null,'',location.pathname+'#quests')}}catch(e){}
  await Store.init();if(!Store.S.goal.date){Store.S.goal.date=DEF.goal.date;Store.save('settings')}if(Store.S.dp&&Store.S.dp.on&&!Store.S.dp.start&&!Store.demo){Store.S.dp.start=today();Store.save('settings')}if(Store.S.routine[0]==='Phone on charger, outside the bedroom')Store.S.routine[0]=DEF.routine[0];
  if(!Store.demo)for(const mk in Store.months){let ch=false;const ds=Store.months[mk].days||{};for(const dd in ds)if(fillTotal(ds[dd]))ch=true;if(ch)Store.save('m_'+mk)}
  /* exercises renamed in the built-in list keep one history under the new name */
  for(const mk in Store.months){let ch=false;const ds=Store.months[mk].days||{};for(const dd in ds)for(const x of ((ds[dd].session||{}).exercises||[])){const a=!x.quick&&ALIAS[String(x.name||'').trim().toLowerCase()];if(a){x.name=findEx(a).name;ch=true}}if(ch)Store.save('m_'+mk)}
-window.addEventListener('hashchange',route);document.addEventListener('visibilitychange',()=>{if(document.hidden){commitActive();Store.flushAll()}else Store.retryPending()});window.addEventListener('online',()=>Store.retryPending());
+if(Store.me==='m'&&!((Store.game.m||{}).profile||{}).name)location.hash='gjoin';
+ /* the other player's progress: fetched again every minute while the app is open */
+ setInterval(()=>{if(Store.mode==='sync'&&!document.hidden&&!isField(document.activeElement)&&!Store.pending.size)Store.pull().then(()=>render())},60000);
+window.addEventListener('hashchange',route);document.addEventListener('visibilitychange',()=>{if(document.hidden){commitActive();Store.flushAll()}else{Store.retryPending();if(Store.mode==='sync'&&!Store.pending.size)Store.pull().then(()=>render())}});window.addEventListener('online',()=>Store.retryPending());
  if(!HOSTED&&'serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('/sw.js').catch(()=>{});window.addEventListener('pagehide',()=>{commitActive();Store.flushAll()});route()})();
 
 /* ---------- DAY PLAN: done-by checkpoints with one-tap ticks ----------
@@ -1971,5 +2078,499 @@ V.plan=()=>{const S=Store.S,p=S.dp,k=today(),its=DPX.items(k);let o=shead('Day p
  o+=H.card(H.ct('Last 28 days','')+`<div class="g3" style="text-align:center"><div>${H.num(l28.n?`${l28.good}/${l28.n}`:'–','','grn',24)}${H.sub('good days')}</div><div>${H.num(l28.tot?Math.round(l28.on/l28.tot*100)+'%':'–','','fg',24)}${H.sub('on time')}</div><div>${H.num(DPX.neverTwice(),'','fg',24)}${H.sub('days, never missed twice')}</div></div><div class="strip dps" role="img" aria-label="Last 28 days: green good, red missed, grey not scored">${s}</div>`
   +H.sub('Night-call days and days before the plan started are grey. The checkpoint you miss most is the one to fix first; the counts are in the list above.'));
  return o};
+
+/* ---------- GAME CONTENT: challenge library, quotes, tips, forfeit cards. All of it can be added to from the app. ---------- */
+const GCAT={body:{n:'Body',c:'#FF5E57',c2:'#FF8E88',d:'#8E1A16'},move:{n:'Move',c:'#FF8A3D',c2:'#FFB070',d:'#9A3D08'},fuel:{n:'Fuel',c:'#3DDC97',c2:'#7CF0C0',d:'#0C6040'},rest:{n:'Rest',c:'#A78BFA',c2:'#C7B4FF',d:'#3E2A9A'},mind:{n:'Mind',c:'#FFD166',c2:'#FFE08A',d:'#8A6200'},bond:{n:'Bond',c:'#FF6FAE',c2:'#FF9CC6',d:'#8A1E52'}};
+/* [id, category, name, detail, level 1 easy · 2 medium · 3 hard] */
+const GLIB=[
+['b1','body','Plank 3 × 30 s','Rest 30 s between holds. Knees down is fine on a bad day.',1],
+['b2','body','Plank 3 × 45 s','Keep hips level with shoulders.',2],
+['b3','body','Wall sit 2 × 45 s','Thighs parallel to the floor if you can.',2],
+['b4','body','20 push-ups','Knee push-ups count. Split into sets.',1],
+['b5','body','40 push-ups through the day','Any sets, any time, before dinner.',2],
+['b6','body','20 lunges each leg','Slow down, knee over the ankle.',2],
+['b7','body','Glute bridges 3 × 15','Squeeze at the top for one second.',1],
+['b8','body','Mountain climbers 3 × 20','Count each leg.',2],
+['b9','body','Calf raises 3 × 20','On a stair edge for a bigger stretch.',1],
+['b10','body','Side plank 2 × 30 s each side','Knee down is fine.',2],
+['b11','body','Superman hold 3 × 20 s','Lift arms and legs off the floor together.',1],
+['b12','body','100 jumping jacks','Split it into 4 × 25.',1],
+['b13','body','Squat hold 3 × 30 s','Sit low, chest up.',2],
+['b14','body','Step-ups 3 × 15 each leg','On a stair or a sturdy step.',2],
+['b15','body','Burpee ladder 1 → 8','1 burpee, rest, 2, rest … up to 8. That is 36.',3],
+['b16','body','100 squats through the day','10 sets of 10 is easiest.',3],
+['b17','body','Dead bug 3 × 10 each side','Back flat on the floor the whole time.',1],
+['b18','body','Chair dips 3 × 10','Sturdy chair, elbows straight back.',2],
+['b19','body','Bear crawl 3 × 20 steps','Knees just off the floor.',2],
+['b20','body','Plank to push-up 3 × 8','Hard. Knees down is fine.',3],
+['b21','body','Hollow hold 3 × 20 s','Lower back pressed to the floor.',2],
+['b22','body','Wall push-ups 3 × 15','An easy day that still counts.',1],
+['m1','move','Stairs only today','No lifts anywhere, hospital included.',1],
+['m2','move','12,000 steps','2,000 more than the daily quest.',2],
+['m3','move','15,000 steps','Walk after every meal to get there.',3],
+['m4','move','Sunrise walk','15 minutes outside before 8 am.',1],
+['m5','move','Skipping 200','Any number of breaks.',1],
+['m6','move','Skipping 500','Sets of 50.',3],
+['m7','move','Walk after every meal','10 minutes after breakfast, lunch and dinner.',2],
+['m8','move','Badminton 30 min','Singles or doubles.',2],
+['m9','move','Brisk walk 30 min','Fast enough that you can talk but not sing.',2],
+['m10','move','Walk on every phone call','Stand up and walk for each call today.',1],
+['m11','move','Park far, walk in','Add the extra walk to every trip.',1],
+['m12','move','Dance to 3 songs','Loud music, no one watching.',1],
+['m13','move','Cycle 20 minutes','Any bike, any speed.',2],
+['m14','move','Stand up every hour','9 am to 6 pm, a minute each time.',1],
+['m15','move','Swim or water-walk 20 min','Pool day.',2],
+['m16','move','1 km jog-walk','Jog 1 min, walk 1 min.',2],
+['m17','move','Climb 10 floors','Any stairs, any number of trips.',3],
+['m18','move','45-minute evening walk','Long and slow is fine.',3],
+['m19','move','2,000 steps before breakfast','Get them in early.',1],
+['m20','move','Rounds on foot','Every ward visit by stairs and on foot.',1],
+['f1','fuel','Two fruits, zero packaged food','Whole fruit, not juice.',1],
+['f2','fuel','Vegetables in 2 meals','A full katori each time.',1],
+['f3','fuel','Protein in every meal','Egg, dal, paneer, curd, chicken, sprouts.',2],
+['f4','fuel','No fried food today','Bhaji, chips and puri included.',2],
+['f5','fuel','Kitchen closes at 8:30 pm','Nothing to eat after that.',2],
+['f6','fuel','A glass of water before every meal','Three glasses at least.',1],
+['f7','fuel','Home food only','No outside food today.',2],
+['f8','fuel','Salad before lunch','Cucumber, carrot, tomato. Eat it first.',1],
+['f9','fuel','No juice, no soft drinks','Water, buttermilk or lemon water.',1],
+['f10','fuel','The plate rule','Half vegetables, a quarter protein, a quarter carbs.',2],
+['f11','fuel','Cook a high-protein dinner together','At least 30 g protein each.',2],
+['f12','fuel','Log every bite','Everything goes into HealthifyMe today.',2],
+['f13','fuel','No biscuits, no namkeen','Swap for roasted chana or nuts.',2],
+['f14','fuel','Sprouts or dal at lunch','A full katori.',1],
+['f15','fuel','Curd instead of a sweet','When the craving hits.',1],
+['f16','fuel','20-minute meals','Put the spoon down between bites.',1],
+['f17','fuel','No second helping','One plate, done.',2],
+['f18','fuel','Prep tomorrow\'s lunch tonight','Packed and in the fridge.',2],
+['f19','fuel','3.5 L water','A bottle on your desk all day.',2],
+['f20','fuel','No sugar in milk or coffee','Not even a spoon.',1],
+['r1','rest','Phone away 30 min before bed','On the charger across the room.',2],
+['r2','rest','Lights off 15 min early','Earlier than this week\'s time.',1],
+['r3','rest','No caffeine after 2 pm','Coffee, cola and green tea count.',1],
+['r4','rest','10-minute stretch before bed','Slow, no bouncing.',1],
+['r5','rest','No screens in bed','Read paper or talk instead.',2],
+['r6','rest','Wake on time, no snooze','Feet on the floor at the first alarm.',2],
+['r7','rest','10 minutes of morning sunlight','Outside, within an hour of waking.',1],
+['r8','rest','Dim the lights after 9 pm','Warm lamps only.',1],
+['r9','rest','Cool, dark bedroom','Curtains shut, fan on.',1],
+['r10','rest','4-7-8 breathing in bed','Breathe in 4, hold 7, out 8. Four rounds.',1],
+['r11','rest','Nap 20 minutes, not more','Set a timer.',1],
+['r12','rest','Write tomorrow\'s top 3 before bed','Clears the head.',1],
+['r13','rest','No reels or news after 9 pm','Nothing that keeps you scrolling.',2],
+['r14','rest','Warm shower before bed','An hour before lights off.',1],
+['r15','rest','10 minutes of foam roll or massage','Legs and back.',1],
+['r16','rest','7 hours in bed','Lights off early enough for it.',3],
+['d1','mind','Read 10 pages','Paper book, not the phone.',1],
+['d2','mind','Read 20 pages','Paper book.',2],
+['d3','mind','10 minutes of quiet breathing','Sit, eyes closed, count breaths.',1],
+['d4','mind','Screen time under 3 hours','Check Screen Time at night.',2],
+['d5','mind','No social media till noon','Mornings are yours.',2],
+['d6','mind','Write 3 wins of the day','Small ones count.',1],
+['d7','mind','One hour of deep work','Phone in another room.',2],
+['d8','mind','Learn one thing, teach it','Explain it to your partner at dinner.',1],
+['d9','mind','Journal 5 minutes','Anything on your mind.',1],
+['d10','mind','Delete one time-wasting app','For the rest of the week at least.',2],
+['d11','mind','No phone for 30 min after waking','Water, light, bathroom first.',2],
+['d12','mind','3 lines of gratitude','Write them, don\'t just think them.',1],
+['d13','mind','Plan the day at breakfast','Three things that must happen.',1],
+['d14','mind','A walk without earphones','Just you and your thoughts.',1],
+['d15','mind','Say no to one thing that drains you','Politely, once.',2],
+['d16','mind','Tidy one drawer or shelf','Ten minutes.',1],
+['d17','mind','Call someone you love','Not a text. A call.',1],
+['d18','mind','Comment shield','Hear a comment about your body? Say nothing back. Do 10 squats instead.',2],
+['o1','bond','3 things you love about each other','Write them, then read them out.',1],
+['o2','bond','Cook a meal together','Healthy, from scratch.',2],
+['o3','bond','Phone-free dinner','Phones in another room.',1],
+['o4','bond','30-minute walk, holding hands','Slow is fine.',1],
+['o5','bond','Plan a date night','Healthy food, set a day.',1],
+['o6','bond','Praise each other\'s effort','Out loud, specific.',1],
+['o7','bond','20 high-five squats','Face to face, high-five at the top.',2],
+['o8','bond','Massage swap','10 minutes each.',1],
+['o9','bond','Recreate an old photo','Same pose, same place if you can.',1],
+['o10','bond','Learn a dance together','One short routine from a video.',2],
+['o11','bond','Badminton together','First to 21.',2],
+['o12','bond','Sunrise together, no phones','Just the two of you and the sky.',2],
+['o13','bond','Make a playlist for each other','10 songs for the other\'s workouts.',1],
+['o14','bond','5 deep questions each','Ask, listen, don\'t fix.',1],
+['o15','bond','Healthy grocery run together','Only what is on the list.',1],
+['o16','bond','Face-to-face plank','First to drop does the dishes.',2],
+['o17','bond','Hide a note for the other','Somewhere they\'ll find it tomorrow.',1],
+['o18','bond','Stretch together 15 min','Help each other reach.',1],
+['o19','bond','Cook something new and healthy','A recipe neither of you has made.',2],
+['o20','bond','Sunset and the week\'s best moment','Each of you shares one.',1]
+];
+/* the three quests the two of you do together every day; reps climb with the chapter */
+const GDUO=[{id:'burpees',n:'Burpees together',cat:'bond',xp:30,ramp:'burpees'},{id:'walk',n:'20-minute walk together',cat:'bond',xp:30},{id:'talk',n:'20 minutes phone-free talk',cat:'bond',xp:30}];
+/* reps for each chapter (week) of the 66 days */
+const GRAMP={burpees:[10,12,14,16,18,20,22,25,30,30],squats:[50,55,60,65,70,75,80,90,100,100]};
+const GCHAP=['Awakening','Ignition','Iron Will','Momentum','The Forge','Breakthrough','Ascent','Unbreakable','Final Arc','Legend Days'];
+const GQUOTES=[
+'Nobody has to believe in you today. You only have to show up today.','Small, boring, daily. That is how bodies change.','Your future self is watching what you do at 9 pm.','Motivation starts it. Routine finishes it.','One good day is luck. Seven is a habit forming.','The plan works when you work the plan.','Comments fade. Results stay.','Don\'t break the chain. Never miss twice.','You are not behind. You are on Day {n}.','Sweat now, explain nothing later.',
+'The scale is one number. Your habits are a hundred.','Win the morning, and the day follows.','Discipline is choosing what you want most over what you want now.','Strong is built in the reps nobody sees.','Tired is allowed. Quitting isn\'t.','Progress, not perfection.','Every rep is a vote for the person you are becoming.','Do it together. Finish together.','Hard days count double.','You\'ve survived every bad day so far.',
+'A walk is never wasted.','Eat like you love the body you live in.','Let your results do the talking.','Fall, laugh, get up. Repeat.','Two players. One team.','Consistency beats intensity.','The best workout is the one you actually do.','Sleep is training too.','Your body hears everything your mind says.','Be stubborn about the goal, flexible about the method.',
+'Halfway there? Start counting down.','What you do today is the before photo for tomorrow.','You don\'t need a perfect day. You need a finished one.','Stop waiting for Monday.','Earn the cheat meal.','One more set. Then decide.','The mirror is slow. The tape is honest. Keep going.','Choose the stairs. Choose yourself.','Strong people are built, not born.','The habit is the prize.',
+'Make yourself proud before you make anyone else quiet.','Ignore the noise. Track the numbers.','Your partner is your best spotter.','Every streak starts at one.','Doubt kills more dreams than failure.','You can\'t out-train a bad night\'s sleep.','The first 10 minutes are the hardest. Start the timer.','Bad days build better days.','You are allowed to be both a work in progress and proud.','Today\'s pain, tomorrow\'s power.',
+'Water first. Phone later.','Win the week by winning the next hour.','Rest. Don\'t quit.','The finish line is closer than the start line now.','Do it for the version of you that wanted this on Day 1.','Champions are made in the boring middle.','Effort is the only thing nobody can take from you.','Make it a lifestyle, not a phase.','Your story isn\'t what they say. It\'s what you do.','Ten days left. Empty the tank.',
+'The last week shows who you\'ve become.','Almost legend.','Finish what you started.','Look back at Day 1. Then look in the mirror.','66 days. Two people. One new life.','This isn\'t the end. It\'s the new normal.'
+];
+const GTIPS=[
+'Split the squats into sets of 10 across the day. Same win, easier on the knees.','Drink a glass of water as soon as you wake up, before the phone.','Protein at breakfast keeps you fuller through the morning.','Put your shoes by the door tonight. Tomorrow\'s walk starts there.','A 10-minute walk after meals lowers the sugar spike from that meal.','Keep the phone charger outside arm\'s reach of the bed.','Weigh in at the same time daily: after the bathroom, before food.','Daily weight jumps with water and salt. Watch the trend, not the day.','Burpees too hard today? Step back instead of jumping. Still counts.','Craving sweet after dinner? Brush your teeth. It usually passes.',
+'Eat vegetables first, then protein, then rice or roti.','Most hunger at night is tiredness. Sleep earlier.','Use a smaller plate. You eat less without trying.','Count protein, not just calories.','Sore after squats? Walk. Gentle movement eases it faster than rest.','Morning daylight helps you fall asleep earlier at night.','Plan the cheat meal in advance so it\'s a choice, not a slip.','Fruit beats juice. The fibre keeps you full.','Hold a plank with ribs down and glutes squeezed. Quality over time.','Stuck at a weight? Check sleep and the weekend before cutting food.',
+'Breathe out on the hard part of every rep.','Stairs count. Every floor is about 10–15 steps of effort.','Buttermilk is a great swap for sweets after a meal.','Keep cut fruit at eye level in the fridge.','Salt makes you hold water. A salty dinner shows up on the morning scale.','Train together, but compare against yourselves.','Water target hard? Drink one glass with every meal and every toilet trip.','Phone in another room doubles your focus time.','Never miss twice. One slip is life; two is a new habit.','Caffeine stays in the body for hours. Stop it by early afternoon.',
+'Measure your waist weekly. It moves when the scale is stuck.','Take a progress photo every 2 weeks, same light, same spot.','A bad day ends at midnight. Start fresh.','Sit less: stand for phone calls.','Dal and curd together give good protein for vegetarians.','Low on energy? Check water and sleep before blaming the diet.','Keep healthy snacks visible and junk out of the house.','Rest days help muscles grow back stronger.','Walk while you talk. Calls become steps.','Eat slowly. Fullness takes about 20 minutes to reach the brain.',
+'Write down why you started. Read it on hard days.','Two people keep each other honest. Check in nightly.','Late dinners hurt sleep. Finish 2–3 hours before bed.','Skipping is fast cardio. Start with sets of 50.','Strength keeps metabolism up while you lose fat.','Celebrate streaks with non-food rewards.','Weekend eating undoes weekday work. Plan Saturday.','Lift a little heavier, or do a few more reps, each week.','Fibre keeps you full. Add sprouts, veg and fruit.','Feel hungry? Drink water and wait 10 minutes.',
+'Stretch your hips daily if you sit a lot.','Track one thing perfectly rather than ten things badly.','Make your bedroom dark and cool for deeper sleep.','Swap one rice serving for extra dal or vegetables.','Good form first, speed second.','A full stomach at bedtime means worse sleep.','Keep a water bottle where you work.','When you slip, log it anyway. Honest data wins.','Ten minutes beats zero minutes.','Visualise Day 66 before you sleep.',
+'Look at your proof card on hard days.','You\'re close. Don\'t change the plan now.','Finish strong: no new diets, just the same habits.','Book the Day 66 prize now.','Plan Phase 2 together this week.','Keep the habits that worked. Drop the ones that didn\'t.'
+];
+/* forfeit cards: [kind, task, small print] */
+const GDECK=[
+['sweet','10-minute foot massage','Tonight, before lights off.'],['sweet','Say 3 things you love about the winner','Out loud, looking at them.'],['sweet','Plan a surprise date night','Healthy food only.'],['sweet','Write the winner a short letter','Handwritten.'],['sweet','Make the winner\'s favourite healthy breakfast','Served, not just made.'],['sweet','A 10-minute head massage','No phones.'],['sweet','Pick a song and dedicate it','Play it for them.'],['sweet','Carry the winner\'s bag all day','Anywhere you go together.'],
+['sweaty','20 burpees while the winner counts','Out loud. They can slow-count.'],['sweaty','1 km extra walk','The winner picks the route.'],['sweaty','Plank until the winner says stop','Two minutes at most.'],['sweaty','50 squats before dinner','Winner watches.'],['sweaty','Wall sit while the winner chooses dinner','Hold until they decide.'],['sweaty','30 jumping jacks every hour','From 6 to 9 pm.'],['sweaty','Skipping 300','Winner counts.'],['sweaty','Do the winner\'s squats too','Double tomorrow.'],
+['silly','Sing one full song to the winner','Loud. No lyrics app.'],['silly','Dance for 1 minute to the winner\'s song','Full effort.'],['silly','Talk like a cricket commentator for 10 minutes','Commentate everything.'],['silly','Wear what the winner picks for the evening walk','Within reason.'],['silly','Do your best Bollywood dialogue','Winner picks the movie.'],['silly','Speak only in Kannada for an hour','No English words.'],['silly','Let the winner set your phone wallpaper','For a whole day.'],['silly','Narrate your day like a documentary','Five minutes at dinner.'],
+['service','Cook tomorrow\'s breakfast','High protein. Winner\'s choice.'],['service','Do the dishes tonight','All of them.'],['service','The winner picks the movie','No complaints.'],['service','Fill the winner\'s water bottle all day','Keep it full.'],['service','Make the bed for 3 days','Neat.'],['service','Pack the winner\'s gym bag','Tonight.'],['service','Iron the winner\'s clothes for tomorrow','Crease-free.'],['service','Plan and shop next week\'s groceries','Healthy list only.']
+];
+const GKIND={sweet:{n:'Sweet',c:'#FF6FAE',g:'linear-gradient(160deg,#FFB3D3,#EB4C93)',ink:'#3A0620'},sweaty:{n:'Sweaty',c:'#FF5E57',g:'linear-gradient(160deg,#FFB0AA,#E8403A)',ink:'#3A0604'},silly:{n:'Silly',c:'#FFD166',g:'linear-gradient(160deg,#FFE08A,#F0B323)',ink:'#3A2600'},service:{n:'Service',c:'#3DDC97',g:'linear-gradient(160deg,#7CF0C0,#1FB877)',ink:'#063020'}};
+
+/* ---------- PROJECT 72 DUO: the game layer for Chiruda and Meghana ----------
+   Each player's game data is one document, g_c or g_m, saved to the same Google Sheet. Each phone writes only its own
+   document and reads the other's, so nothing is overwritten. Meghana's phone keeps only the two game documents. */
+/* game fonts: added here too, so a phone with the older Cloudflare page still gets them */
+try{if(!document.querySelector('link[href*="Chakra+Petch"]')){const l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Chakra+Petch:wght@500;600;700&display=swap';document.head.appendChild(l)}}catch(e){}
+const GPDEF={profile:{name:'',title:'',goals:[],level:'regular',targetW:null,why:'',food:'',avoid:'',wake:'06:00',sleep:'23:00',water:2500,steps:10000,meas:{},measNames:['Weight, kg','Waist, cm','Hips, cm','Chest, cm','Arm, cm','Thigh, cm'],sealed:''},
+ days:{},quests:null,duo:null,duoT:0,plan:{days:{},ok:{}},forf:{given:{},paid:{},conf:{}},deck:[],lib:[],quotes:[],stakes:null,stakesT:0,rankSeen:'',mode:'mix'};
+const GQDEF={
+ c:[{id:'steps',n:'10,000 steps',cat:'move',xp:30,src:'steps',target:10000},{id:'squats',n:'Squats',cat:'body',xp:25,src:'sets',ramp:'squats'},{id:'sugar',n:'No sugar',cat:'fuel',xp:20,src:'sugar'},
+  {id:'kcal',n:'Calories under target',cat:'fuel',xp:20,src:'kcal'},{id:'protein',n:'Protein target',cat:'fuel',xp:20,src:'protein'},{id:'water',n:'Water target',cat:'fuel',xp:15,src:'water'},
+  {id:'lights',n:'Lights off on time',cat:'rest',xp:30,src:'lights'},{id:'weigh',n:'Weigh in',cat:'mind',xp:10,src:'weight'}],
+ m:[{id:'steps',n:'10,000 steps',cat:'move',xp:30,src:'steps',target:10000},{id:'squats',n:'Squats',cat:'body',xp:25,src:'sets',ramp:'squats'},{id:'sugar',n:'No sugar',cat:'fuel',xp:20,src:'sugar'},
+  {id:'protein',n:'Protein in every meal',cat:'fuel',xp:20,src:'tick'},{id:'water',n:'Water target',cat:'fuel',xp:15,src:'water'},{id:'lights',n:'Lights off on time',cat:'rest',xp:30,src:'lights'},{id:'weigh',n:'Weigh in',cat:'mind',xp:10,src:'weight'}]};
+const GSTAKES={day:'Loser draws a forfeit card',week:'Winner of the week picks Sunday\'s cheat meal',final:''};
+const GTIERS=[['bronze','Bronze',0,2000],['silver','Silver',2000,4500],['gold','Gold',4500,7500],['platinum','Platinum',7500,10500],['diamond','Diamond',10500,13000],['legend','Legend',13000,Infinity]];
+const GPC={c:{n:'Chiruda',c:'#FF8A3D',g:'linear-gradient(180deg,#FFB070,#FF7A1A)',d:'#9A3D08',ink:'#1A0C02',l:'#FF9A4D'},m:{n:'Meghana',c:'#5AB8FF',g:'linear-gradient(180deg,#A6DAFF,#3E9BEA)',d:'#1B5A99',ink:'#06233F',l:'#7CC8FF'}};
+const GLEVEL={beginner:.6,regular:1,fit:1.3};
+const G={
+ START:'2026-12-15',DAYS:66,_oc:{},
+ me:()=>Store.me||'c',other:()=>(Store.me||'c')==='c'?'m':'c',
+ doc(p){const raw=Store.game[p];if(p===G.me()){if(!raw||!raw._f){Store.game[p]=merge(GPDEF,raw||{});Store.game[p]._f=1}return Store.game[p]}
+  if(!raw)return null;if(G._oc[p]&&G._oc[p].raw===raw)return G._oc[p].d;const d=merge(GPDEF,raw);G._oc[p]={raw,d};return d},
+ has:p=>!!G.doc(p)&&(p===G.me()||!!(G.doc(p).profile.name||Object.keys(G.doc(p).days).length)),
+ save(){Store.save('g_'+G.me())},
+ name(p){const d=G.doc(p);return(d&&d.profile.name)||(p==='c'?(Store.S.profile.name||'Chiruda'):'Meghana')},
+ title(p){const d=G.doc(p);return(d&&d.profile.title)||(p==='c'?'The Iron Doctor':'The Heart Specialist')},
+ dayNo(k){return E.diffDays(G.START,k)+1},
+ inCamp(k){const n=G.dayNo(k);return n>=1&&n<=G.DAYS},
+ chap(k){return Math.min(9,Math.max(0,Math.floor((G.dayNo(k)-1)/7)))},
+ week:k=>E.addDays(k,-((E.parseKey(k).getDay()+6)%7)),
+ lvl(p){const d=G.doc(p);return GLEVEL[(d&&d.profile.level)||'regular']||1},
+ reps(kind,p,k){return Math.max(1,Math.round(GRAMP[kind][G.chap(k)]*G.lvl(p)))},
+ quests(p){const d=G.doc(p);return(d&&d.quests)||GQDEF[p]},
+ duos(){const a=G.doc('c'),b=G.doc('m');const pick=[a,b].filter(x=>x&&x.duo).sort((x,y)=>(y.duoT||0)-(x.duoT||0))[0];return pick?pick.duo:GDUO},
+ stakes(){const a=G.doc('c'),b=G.doc('m');const pick=[a,b].filter(x=>x&&x.stakes).sort((x,y)=>(y.stakesT||0)-(x.stakesT||0))[0];return pick?pick.stakes:GSTAKES},
+ lib(){const out=GLIB.map(r=>({id:r[0],cat:r[1],n:r[2],d:r[3],lv:r[4]}));for(const p of['c','m']){const d=G.doc(p);if(d)for(const x of d.lib||[])out.push({...x,own:p})}return out},
+ item(id){return G.lib().find(x=>x.id===id)||null},
+ deck(){const out=GDECK.map(r=>({k:r[0],n:r[1],s:r[2]}));for(const p of['c','m']){const d=G.doc(p);if(d)for(const x of d.deck||[])out.push({...x,own:p})}return out},
+ day(p,k,create){const d=G.doc(p);if(!d)return{};if(!d.days[k]){if(!create)return{};d.days[k]={}}return d.days[k]},
+ /* numbers: Chiruda's come from his Project 72 log, Meghana's from her game file */
+ val(p,k,f){if(p==='c'){const d=dayOf(k);return{steps:d.steps,water:d.waterMl,weight:d.weight,kcal:d.kcal,protein:d.protein}[f]??null}const v=(G.day(p,k).v||{})[f];return v??null},
+ setVal(k,f,v){const p=G.me();if(p==='c'){setDay(k,{water:'waterMl',steps:'steps',weight:'weight'}[f]||f,v);return}const d=G.day(p,k,true);d.v=d.v||{};if(v==null)delete d.v[f];else d.v[f]=v;G.save()},
+ target(p,k,q){const d=G.doc(p);if(q.src==='steps')return q.target||(p==='m'?d.profile.steps:10000)||10000;if(q.src==='water')return p==='c'?T().waterMl:Math.round((+d.profile.water||2500));
+  if(q.src==='kcal')return T().kcal;if(q.src==='protein')return T().protein;if(q.src==='sets')return q.ramp?G.reps(q.ramp,p,k):(q.target||50);return q.target||null},
+ lightsDue(p,k){if(p==='c'&&typeof DPX!=='undefined'&&Store.S.dp&&Store.S.dp.on)return DPX.bed(k);const s=G.doc(p).profile.sleep||'23:00';return hmBed?hmBed(s):1380},
+ sugar(p,k){const g=G.day(p,k).sugar;if(g)return g;if(p==='c'){const s=dayOf(k).sugar;return s==='none'?'none':s==='had'?'had':null}return null},
+ cheatsUsed(p,k){const w=G.week(k);let n=0;for(let i=0;i<7;i++){const kk=E.addDays(w,i);if(G.day(p,kk).sugar==='cheat')n++}return n},
+ /* one quest on one day: is it done, how far along, how much XP */
+ qs(p,k,q){const t=G.target(p,k,q);let done=false,part=0,txt='',v=null;
+  if(q.src==='steps'||q.src==='water'||q.src==='protein'){v=G.val(p,k,q.src);part=v!=null&&t?Math.min(1,v/t):0;done=v!=null&&v>=t;
+   txt=q.src==='water'?`${v!=null?N(v/1000,1):'0'} of ${N(t/1000,1)} L`:q.src==='steps'?`${v!=null?N(v):'0'} of ${N(t)}`:`${v!=null?N(v):'0'} of ${N(t)} g`}
+  else if(q.src==='kcal'){v=G.val(p,k,'kcal');done=v!=null&&v>=800&&v<=t;part=v!=null?Math.min(1,v/t):0;txt=v!=null?`${N(v)} of ${N(t)} kcal${v>t?' · over':''}`:'Log food totals in Today'}
+  else if(q.src==='weight'){v=G.val(p,k,'weight');done=v!=null;part=done?1:0;txt=done?`${N(v,1)} kg logged`:'Not yet'}
+  else if(q.src==='sets'){const s=(G.day(p,k).sets||{})[q.id]||0;v=s*10;part=Math.min(1,v/t);done=v>=t;txt=`${v} of ${t}`}
+  else if(q.src==='sugar'){const s=G.sugar(p,k);done=s==='none'||s==='cheat';part=done?1:0;txt=s==='cheat'?'Cheat meal used':s==='had'?'Had sugar':s==='none'?'Sugar-free':'Tick at night'}
+  else if(q.src==='lights'){const tk=(G.day(p,k).t||{})[q.id];let dp=false;if(p==='c'&&typeof DPX!=='undefined'){const r=DPX.rec(k,'off');dp=!!r&&(r.s==='on'||r.s==='late')}done=!!tk||dp;part=done?1:0;txt=`By ${fmtM(G.lightsDue(p,k))}`}
+  else{done=!!(G.day(p,k).t||{})[q.id];part=done?1:0;txt=q.d||''}
+  const half=!done&&q.src==='steps'&&part>=.75;return{done,part,t,v,txt,xp:done?q.xp:half?Math.round(q.xp/2):0,half}},
+ /* challenge of the day and the planned duo extra: the newer of the two players' plans wins */
+ plan(k){let best=null;for(const p of['c','m']){const d=G.doc(p);const e=d&&d.plan.days[k];if(e&&(!best||(e.t||0)>(best.t||0)))best=e}return best||G.auto(k)},
+ auto(k){const n=Math.max(1,G.dayNo(k)),cats=['body','fuel','move','mind','bond','rest'],cat=cats[(n-1)%6],max=G.chap(k)<2?2:3;
+  const h=s=>{let x=0;for(const c of s)x=(x*31+c.charCodeAt(0))>>>0;return x};const pool=GLIB.filter(r=>r[1]===cat&&r[4]<=max&&(cat!=='bond'));const b=GLIB.filter(r=>r[1]==='bond');
+  const ch=(pool.length?pool:GLIB.filter(r=>r[1]==='body'))[h(k)%(pool.length||22)][0];return{ch,duo:b[h(k+'d')%b.length][0],auto:1}},
+ chOf(p,k){return G.day(p,k).ch||''},
+ /* the day's score: share of your own possible XP that you earned */
+ score(p,k){if(!G.has(p))return null;const qs=G.quests(p).filter(q=>q.on!==0);let av=0,ea=0;for(const q of qs){const s=G.qs(p,k,q);av+=q.xp;ea+=s.xp}
+  const dd=G.day(p,k);for(const q of G.duos().filter(x=>x.on!==0)){av+=q.xp;if((dd.duo||{})[q.id])ea+=q.xp}
+  av+=50;const ch=dd.ch;if(ch==='done'||ch==='hard')ea+=50;av+=30;if(dd.pduo)ea+=30;return{av,ea,pct:av?ea/av:0}},
+ bonus(p,k){const o=p==='c'?'m':'c';if(!G.has(o))return 0;let b=0;const a=G.day(p,k),c=G.day(o,k);for(const q of G.duos())if((a.duo||{})[q.id]&&(c.duo||{})[q.id])b+=q.xp;if(a.pduo&&c.pduo)b+=30;if(a.ch==='hard')b+=20;return b},
+ xpDay(p,k){const s=G.score(p,k);return s?s.ea+G.bonus(p,k):0},
+ xp(p){if(!G.has(p))return 0;let x=0;const end=today();for(let k=G.START;k<=end&&G.dayNo(k)<=G.DAYS+30;k=E.addDays(k,1))x+=G.xpDay(p,k);
+  const o=p==='c'?'m':'c',od=G.doc(o);if(od)for(const k in od.forf.conf)if(G.loser(k)===p&&G.doc(p).forf.paid[k])x+=20;return x},
+ rank(xp){const t=GTIERS.find(r=>xp>=r[2]&&xp<r[3])||GTIERS[0];if(t[0]==='legend')return{tier:'legend',name:'Legend',div:'',key:'legend',next:null,lo:t[2],hi:null};
+  const step=(t[3]-t[2])/4,i=Math.min(3,Math.floor((xp-t[2])/step)),dv=['IV','III','II','I'][i],nx=t[2]+step*(i+1),ti=GTIERS.indexOf(t);
+  return{tier:t[0],name:t[1],div:dv,key:t[0]+'-'+dv,next:nx,lo:t[2]+step*i,nextName:i<3?`${t[1]} ${['IV','III','II','I'][i+1]}`:`${GTIERS[ti+1][1]}${GTIERS[ti+1][0]==='legend'?'':' IV'}`}},
+ /* who lost a finished day: the challenge decides first, then the duel score (5 points or more apart) */
+ loser(k){if(!G.has('c')||!G.has('m')||k>=today()||!G.inCamp(k))return null;const a=G.chOf('c',k),b=G.chOf('m',k),ad=a==='done'||a==='hard',bd=b==='done'||b==='hard';
+  if(ad&&!bd)return'm';if(bd&&!ad)return'c';const sa=G.score('c',k).pct,sb=G.score('m',k).pct;if(Math.abs(sa-sb)>=.05)return sa<sb?'c':'m';return null},
+ good:(p,k)=>{const s=G.score(p,k);return!!s&&s.pct>=.7},
+ streak(p){let st=0,sh=0,run=0;const end=today();for(let k=G.START;k<=end;k=E.addDays(k,1)){if(!G.inCamp(k))break;const g=G.good(p,k);if(k===end&&!g)break;if(g){st++;run++;if(run%7===0)sh=Math.min(2,sh+1)}else if(sh>0){sh--;run=0}else{st=0;run=0}}return{streak:st,shields:sh}},
+ teamStreak(){let n=0;let k=today();if(!(G.good('c',k)&&G.good('m',k)))k=E.addDays(k,-1);for(;k>=G.START;k=E.addDays(k,-1)){if(G.good('c',k)&&G.good('m',k))n++;else break}return n},
+ sugarRun(p){let n=0;let k=today();const s0=G.sugar(p,k);if(!(s0==='none'||s0==='cheat'))k=E.addDays(k,-1);for(;k>=E.addDays(G.START,-60);k=E.addDays(k,-1)){const s=G.sugar(p,k);if(s==='none'||s==='cheat')n++;else break}return n},
+ totals(p){const o={burpees:0,squats:0,steps:0,sugar:0,days:0,walks:0,team:0,lights:0,paid:0};if(!G.has(p))return o;const end=today();
+  for(let k=G.START;k<=end&&G.inCamp(k);k=E.addDays(k,1)){const d=G.day(p,k);if((d.duo||{}).burpees)o.burpees+=G.reps('burpees',p,k);o.squats+=((d.sets||{}).squats||0)*10;o.steps+=G.val(p,k,'steps')||0;const s=G.sugar(p,k);if(s==='none'||s==='cheat')o.sugar++;
+   if(G.good(p,k))o.days++;const oth=G.day(p==='c'?'m':'c',k);if((d.duo||{}).walk&&(oth.duo||{}).walk)o.walks++;if(G.good('c',k)&&G.good('m',k))o.team++;const lq=G.quests(p).find(q=>q.src==='lights');if(lq&&G.qs(p,k,lq).done)o.lights++}
+  o.paid=Object.keys(G.doc(p).forf.paid).length;return o},
+ weightLost(p){if(p==='c'){const D=X.D().filter(d=>d.weight!=null&&d.date>=E.addDays(G.START,-3));if(D.length<2)return null;return Math.round((D[0].weight-D[D.length-1].weight)*10)/10}
+  const ds=Object.keys(G.doc(p).days).sort().map(k=>G.doc(p).days[k].v&&G.doc(p).days[k].v.weight).filter(v=>v!=null);if(ds.length<2)return null;return Math.round((ds[0]-ds[ds.length-1])*10)/10},
+ stats(p){const cats={body:[0,0],fuel:[0,0],rest:[0,0],mind:[0,0],bond:[0,0],move:[0,0]};const end=today();
+  for(let i=0;i<7;i++){const k=E.addDays(end,-i);if(!G.inCamp(k))continue;for(const q of G.quests(p).filter(q=>q.on!==0)){const c=cats[q.cat]||cats.mind;c[1]++;c[0]+=G.qs(p,k,q).part}
+   const d=G.day(p,k);for(const q of G.duos()){cats.bond[1]++;if((d.duo||{})[q.id])cats.bond[0]++}cats.mind[1]++;if(d.ch==='done'||d.ch==='hard')cats.mind[0]++}
+  const f=c=>c[1]?Math.round(c[0]/c[1]*100):0;return{Body:Math.round((f(cats.body)+f(cats.move))/((cats.move[1]?1:0)+(cats.body[1]?1:0)||1)),Fuel:f(cats.fuel),Rest:f(cats.rest),Mind:f(cats.mind),Bond:f(cats.bond)}},
+ achievements(p){const t=G.totals(p),s=G.streak(p),x=G.xp(p),wl=G.weightLost(p);let wk=0;const w0=G.week(today());for(let i=0;i<7;i++)wk+=G.val(p,E.addDays(w0,i),'steps')||0;
+  return[['ember','1','First good day',t.days>=1],['jade','7','7-day streak',s.streak>=7],['jade','14','Sugar-free 14',G.sugarRun(p)>=14],['sky','70k','70k-step week',wk>=70000],['rose','10','10 duo walks',t.walks>=10],['ember','1k','1,000 squats',t.squats>=1000],
+   ['ember','500','500 burpees',t.burpees>=500],['violet','21','21 nights on time',t.lights>=21],['gold','−3','First 3 kg',wl!=null&&wl>=3],['rose','5','5 forfeits paid',t.paid>=5],['platinum','30','30 team days',t.team>=30],['legend','66','Legend',x>=13000]]}
+};
+/* ---------- drawing ---------- */
+let _bid=0;
+function badgeSVG(tier,size,o={}){const P={bronze:['#FFD9B0','#B8692F','#4A1E06','#E9A066','#7A3A12','#FFF0DC','#B0581E'],silver:['#FFFFFF','#A9B3C1','#343B46','#EEF2F7','#6F7A88','#FFFFFF','#8A95A4'],gold:['#FFF6C2','#DDA622','#5E3B00','#FFDB5E','#A66F00','#FFFBE6','#C08A00'],platinum:['#F2FFFD','#7FD6CC','#174C48','#BFF5EE','#2F7F78','#FFFFFF','#3D9A92'],diamond:['#EEF7FF','#6FA8FF','#142A63','#B3D8FF','#2A4FA8','#FFFFFF','#4A78D6'],legend:['#FFE6C2','#FF7A1A','#4E1200','#FFA552','#8A2400','#FFF4E3','#D04A00'],ember:['#FFD0C2','#FF5E57','#4E0A08','#FF8A80','#9E1C18','#FFF1EE','#E0403A'],jade:['#D4FFEC','#3DDC97','#0A3D27','#8EF0C4','#16875A','#F2FFF8','#2BB57A'],violet:['#EDE6FF','#A78BFA','#261A57','#C9B8FF','#5B3FC4','#FBF9FF','#8E6EF2'],sky:['#E2F2FF','#5AB8FF','#0C2F57','#A6DAFF','#1E6FC0','#F6FBFF','#3E9BEA'],rose:['#FFE0EE','#FF6FAE','#560A2E','#FFA6CD','#B4246A','#FFF4F9','#EB4C93']};
+ const c=P[tier]||P.gold,u='b'+(++_bid),h=Math.round(size*136/156),mk=o.mark||'',fs=mk.length>2?22:30;
+ return `<svg viewBox="-18 -6 156 136" width="${size}" height="${h}" role="img" aria-label="${esc((o.label||tier+' badge')+(mk?' '+mk:''))}" style="flex:none;${o.locked?'filter:grayscale(1) brightness(.45)':''}"><defs><linearGradient id="r${u}" x1="0" y1="0" x2=".2" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset=".45" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[2]}"/></linearGradient><linearGradient id="v${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c[2]}"/><stop offset=".6" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[0]}"/></linearGradient><radialGradient id="f${u}" cx=".45" cy=".3" r=".8"><stop offset="0" stop-color="${c[3]}"/><stop offset="1" stop-color="${c[4]}"/></radialGradient><linearGradient id="s${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c[5]}"/><stop offset="1" stop-color="${c[6]}"/></linearGradient><linearGradient id="g${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".65"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><filter id="h${u}" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3.5"/></filter></defs>
+<ellipse cx="60" cy="122" rx="42" ry="5" fill="#000" opacity=".55" filter="url(#h${u})"/>${tier==='legend'?`<path d="M18,44 C2,32 -12,38 -16,50 C-7,50 -1,52 4,55 C-9,58 -14,67 -13,74 C-5,69 3,68 10,70 C1,76 -1,85 1,92 C8,85 14,81 18,78 Z" fill="url(#r${u})" stroke="${c[2]}" stroke-width="1.5"/><path d="M102,44 C118,32 132,38 136,50 C127,50 121,52 116,55 C129,58 134,67 133,74 C125,69 117,68 110,70 C119,76 121,85 119,92 C112,85 106,81 102,78 Z" fill="url(#r${u})" stroke="${c[2]}" stroke-width="1.5"/>`:''}
+<polygon points="60,12 106,38 106,90 60,118 14,90 14,38" fill="${c[2]}"/><polygon points="60,6 106,32 106,84 60,112 14,84 14,32" fill="url(#r${u})" stroke="${c[2]}" stroke-width="1.5"/><polygon points="60,13.4 99.6,35.8 99.6,80.5 60,104.6 20.4,80.5 20.4,35.8" fill="url(#v${u})"/><polygon points="60,19.8 94,39 94,77.5 60,98.2 26,77.5 26,39" fill="url(#f${u})" stroke="${c[2]}" stroke-opacity=".6"/>
+${mk?`<text x="60" y="70.5" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" font-size="${fs}" fill="${c[2]}" opacity=".7">${esc(mk)}</text><text x="60" y="69" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" font-size="${fs}" fill="url(#s${u})" stroke="${c[2]}" stroke-width=".8">${esc(mk)}</text>`:`<polygon points="60,43 64.7,54.5 77.1,55.4 67.6,63.5 70.6,75.6 60,69 49.4,75.6 52.4,63.5 42.9,55.4 55.3,54.5" fill="${c[2]}" opacity=".6"/><polygon points="60,41 64.7,52.5 77.1,53.4 67.6,61.5 70.6,73.6 60,67 49.4,73.6 52.4,61.5 42.9,53.4 55.3,52.5" fill="url(#s${u})" stroke="${c[2]}"/>`}
+<polygon points="60,19.8 94,39 94,50 60,44 26,50 26,39" fill="url(#g${u})"/><circle cx="33" cy="30" r="3" fill="#fff" opacity=".8" filter="url(#h${u})"/>${o.num?`<rect x="38" y="100" width="44" height="18" rx="6" fill="url(#r${u})" stroke="${c[2]}" stroke-width="1.2"/><text x="60" y="113.5" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" font-size="12" fill="${c[2]}">${o.num}</text>`:''}</svg>`}
+const gIcon={move:'<ellipse cx="7" cy="6" rx="3" ry="4" fill="currentColor"/><ellipse cx="13" cy="13" rx="3" ry="4" fill="currentColor"/>',body:'<path d="M3 7v6M6 5v10M14 5v10M17 7v6M6 10h8"/>',fuel:'<path d="M10 2c1 4 5 5 5 10a5 5 0 0 1-10 0c0-3 2-4 2-6 2 1 3 2 3 4 1-2 1-5 0-8z"/>',rest:'<path d="M15 13A7 7 0 0 1 7 3a7 7 0 1 0 8 10z"/>',mind:'<path d="M7 16h6M8 19h4M10 1a6 6 0 0 0-4 10v2h8v-2a6 6 0 0 0-4-10z"/>',bond:'<path d="M10 17s-7-4-7-9a4 4 0 0 1 7-2 4 4 0 0 1 7 2c0 5-7 9-7 9z"/>',water:'<path d="M10 2s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/>',sugar:'<rect x="4" y="4" width="12" height="12" rx="3"/><path d="M3 17L17 3"/>',weight:'<rect x="3" y="4" width="14" height="13" rx="3"/><path d="M7 8l3 3 3-3"/>',bolt:'<path d="M11 2L4 11h5l-1 7 7-9h-5z"/>',chat:'<path d="M3 4h14v9H8l-4 3v-3H3z"/>'};
+const gIc=(cat,key)=>{const c=GCAT[cat]||GCAT.mind;const ic=gIcon[key]||gIcon[cat]||gIcon.mind;return `<span class="gic" style="background:linear-gradient(180deg,${c.c2},${c.c});--g:${c.c};${cat==='mind'?'color:#3A2600':''}"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ic}</svg></span>`};
+const gTick=(on,act,data,label)=>`<button type="button" class="gtk${on?' on':''}" data-act="${act}" ${data} aria-pressed="${!!on}" aria-label="${esc(label)}">${on?'<svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M4 10l4 4 8-8"/></svg>':''}</button>`;
+const gBar=(pct,cat,h)=>{const c=GCAT[cat]||GCAT.move;return `<div class="gpb"${h?` style="height:${h}px"`:''}><i style="width:${Math.max(pct>0?3:0,Math.min(100,pct*100))}%;background:linear-gradient(90deg,${c.c},${c.c2});--g:${c.c}"></i></div>`};
+const gAv=(p,size=40)=>`<span class="gav" style="width:${size}px;height:${size}px;background:${GPC[p].g};color:${GPC[p].ink};font-size:${Math.round(size*.42)}px;box-shadow:0 0 16px ${GPC[p].c}80">${esc(G.name(p)[0]||'?')}</span>`;
+const gArt=(p,w,h)=>`<div class="gart" style="width:${w};height:${h};background:radial-gradient(80% 60% at 50% 30%,${GPC[p].c}55,transparent 70%),linear-gradient(180deg,#1E1622,#101018)"><span class="disp" style="font-size:64px;color:${GPC[p].c};opacity:.85;text-shadow:0 0 30px ${GPC[p].c}">${esc(G.name(p)[0]||'?')}</span><small>${esc(G.title(p))}</small></div>`;
+const gHead=(sys,title,met)=>`<div class="gsys" style="color:${met||'#FF9A4D'}">${sys}</div>${title?`<h1 class="gdisp gmet" style="font-size:32px;line-height:1;margin:2px 0 0">${title}</h1>`:''}`;
+const GNAV=[['quests','Today'],['gduel','Duel'],['gweek','Week plan'],['glib','Challenges'],['gjourney','Journey'],['gbadges','Badges'],['gstats','Stats'],['gplayers','Players'],['gedit','Edit']];
+const gNav=cur=>`<nav class="bub gbub" aria-label="Game screens">${GNAV.map(([v,l])=>`<a href="#${v}" class="${v===cur?'on':''}"${v===cur?' aria-current="page"':''}>${l}</a>`).join('')}</nav>`;
+const gWrap=(cur,inner)=>`<div class="ar">${gNav(cur)}${inner}</div>`;
+/* ---------- the home screen: today's quests ---------- */
+V.quests=()=>{const p=G.me(),o=G.other(),k=today(),d=G.doc(p),n=G.dayNo(k),xp=G.xp(p),rk=G.rank(xp),dd=G.day(p,k);let h='';
+ if(n<1)h+=`<div class="gcard" style="text-align:center"><div class="gsys" style="color:#FFD166">Campaign starts</div><div class="gdisp" style="font-size:26px">${dShort(G.START)} · ${E.diffDays(k,G.START)} day${E.diffDays(k,G.START)===1?'':'s'} to go</div><div class="sub">Everything works now as practice. Day 1 is ${dShort(G.START)}.</div></div>`;
+ if(!d.profile.sealed)h+=gContract(p);
+ h+=`<div class="rowb" style="align-items:center"><div>${gHead(`[System] Day ${Math.max(1,Math.min(n,G.DAYS))} / ${G.DAYS}`,'',GPC[p].l)}<div class="sub">${E.parseKey(k).toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'})} · Chapter ${G.chap(k)+1}</div></div>${G.has(o)?`<a class="gchip" href="#gplayers">${gAv(o,28)} ${esc(G.name(o))}</a>`:`<a class="gchip" href="#gplayers">+ Invite</a>`}</div>`;
+ h+=`<h1 class="gdisp gmet" style="font-size:34px;line-height:1;margin:0">${GCHAP[G.chap(k)].toUpperCase()}</h1>`;
+ h+=gHero(p,xp,rk);
+ h+=gForfeitBanner();
+ const qi=(Math.max(1,n)-1)%GQUOTES.length,qs=[...GQUOTES,...(d.quotes||[])];
+ h+=`<div class="gquote"><div class="gsys" style="color:#D9CCFF">Quote of the day</div><div class="q">${esc(qs[(Math.max(1,n)-1)%qs.length].replace('{n}',Math.max(1,n)))}</div><div class="tip">${gIc('mind','mind')}<div><b>Tip:</b> ${esc(GTIPS[qi%GTIPS.length])}</div></div></div>`;
+ if(G.has(o)){const a=G.score('c',k),b=G.score('m',k),pa=Math.round(a.pct*100),pb=Math.round(b.pct*100);h+=`<a class="gcard" href="#gduel"><div class="rowb"><div class="gsys" style="color:#FFD166">Today's duel</div><span class="sub">${esc(G.stakes().day)}</span></div><div class="rowb" style="align-items:center">${gAv('c')}<span class="gdisp" style="font-size:26px;color:${GPC.c.l}">${pa}%</span><span style="flex:1"></span><span class="gdisp" style="font-size:26px;color:${GPC.m.l}">${pb}%</span>${gAv('m')}</div><div class="gsplit"><i style="flex:${pa||1};background:${GPC.c.g}"></i><b></b><i style="flex:${pb||1};background:${GPC.m.g}"></i></div></a>`}
+ const pl=G.plan(k),ch=G.item(pl.ch),cat=ch?GCAT[ch.cat]:GCAT.body,cs=dd.ch||'',ochs=G.has(o)?G.chOf(o,k):'';
+ if(ch)h+=`<div class="gchal" style="background:linear-gradient(135deg,${cat.c} 0%,${cat.c2} 70%,#FFD166 130%);box-shadow:0 8px 0 ${cat.d},0 30px 50px -16px ${cat.c}AA,inset 0 1px 0 rgba(255,255,255,.5)"><i class="gblob"></i><div class="rowb"><div class="gsys" style="color:rgba(0,0,0,.65)">Challenge of the day · ${cat.n}</div><span class="gxp" style="background:#1A0A04;color:#FFD166">+50 XP</span></div>
+  <div class="gdisp" style="font-size:26px;line-height:1.02">${esc(ch.n)}</div><div style="font-size:13px;font-weight:600">${esc(ch.d||'')}</div><div style="font-size:12px;font-weight:700;opacity:.8">${G.has(o)?`${esc(G.name(o))}: ${ochs==='done'||ochs==='hard'?'done ✓':ochs==='fail'?'gave up':'not yet'} · whoever doesn't finish draws a forfeit`:'Both of you get the same challenge'}</div>
+  <div style="display:flex;gap:8px;margin-top:4px">${cs==='done'||cs==='hard'?`<button type="button" class="gbtn dark" data-act="gCh" data-v="">${cs==='hard'?'Done in hard mode ✓':'Done ✓'} · undo</button>`:`<button type="button" class="gbtn dark" style="flex:1" data-act="gCh" data-v="done">I DID IT</button><button type="button" class="gbtn ghost" data-act="gCh" data-v="hard">Hard mode</button>`}</div></div>`;
+ h+=`<div class="rowb ghd"><h2 class="gdisp">Duo quests</h2><span class="sub">Both tick = 2× XP</span></div>`;
+ const od=G.has(o)?G.day(o,k):{};
+ for(const q of G.duos().filter(x=>x.on!==0)){const on=!!(dd.duo||{})[q.id],oo=!!(od.duo||{})[q.id],nm=q.ramp?`${G.reps(q.ramp,p,k)} ${q.n.toLowerCase()}`:q.n;
+  h+=`<div class="gq">${gIc('bond',q.id==='burpees'?'bolt':q.id==='talk'?'chat':'bond')}<div class="tx"><div class="nm">${esc(nm)}</div><div class="mt">${G.has(o)?`You ${on?'✓':'·'} · ${esc(G.name(o))} ${oo?'✓':'not yet'}`:'Tick when done'}</div></div><span class="gxp">+${q.xp}</span>${gTick(on,'gDuo',`data-id="${q.id}"`,q.n)}</div>`}
+ const pd=G.item(pl.duo);if(pd){const on=!!dd.pduo,oo=!!od.pduo;h+=`<div class="gq" style="border-color:rgba(255,111,174,.35)">${gIc('bond')}<div class="tx"><div class="nm">${esc(pd.n)}</div><div class="mt">Today's extra from the week plan${G.has(o)?` · ${esc(G.name(o))} ${oo?'✓':'not yet'}`:''}</div></div><span class="gxp">+30</span>${gTick(on,'gPDuo','',pd.n)}</div>`}
+ h+=`<div class="rowb ghd"><h2 class="gdisp">Your quests</h2><span class="sub">${p==='c'?'From your Project 72 log':'Tap to log'}</span></div>`;
+ for(const q of G.quests(p).filter(x=>x.on!==0))h+=gQuestRow(p,k,q);
+ const st=G.streak(p),cl=1-G.cheatsUsed(p,k);
+ h+=`<div class="g3">${gStat(G.teamStreak(),'team streak','#FF9A4D')}${gStat(`${st.shields}/2`,'shields','#7CC8FF')}${gStat(Math.max(0,cl),'cheat meal left','#6CF5BB')}</div>`;
+ if(E.parseKey(k).getDay()===0)h+=`<a class="gcard" href="#gweek" style="border-color:rgba(167,139,250,.5);background:linear-gradient(135deg,rgba(167,139,250,.28),rgba(255,111,174,.16))"><div class="gsys" style="color:#D9CCFF">Sunday boss day</div><div class="gdisp" style="font-size:20px">Weigh in · measure · plan next week</div><div class="sub" style="color:#E6E1F0">Open the week planner ›</div></a>`;
+ return gWrap('quests',h)};
+function gQuestRow(p,k,q){const s=G.qs(p,k,q),cat=q.cat;let right='';
+ if(q.src==='sets')right=`<button type="button" class="gtk" data-act="gSet" data-id="${q.id}" aria-label="Add a set of 10 ${esc(q.n)}" style="font-size:22px;font-weight:800">+</button>`;
+ else if(q.src==='sugar'){const sv=G.sugar(p,k);right=`<div style="display:flex;gap:6px">${gTick(sv==='none','gSugar','data-v="none"','No sugar today')}</div>`}
+ else if(q.src==='water')right=`<button type="button" class="gtk" data-act="gWater" aria-label="Add 250 ml water" style="font-size:11px;font-weight:800;flex-direction:column;line-height:1">+250<br>ml</button>`;
+ else if(q.src==='lights'||q.src==='tick')right=gTick(s.done,'gTick',`data-id="${q.id}"`,q.n);
+ else if(q.src==='steps'&&p!=='c')right=`<input class="ginp" inputmode="numeric" aria-label="Steps so far" placeholder="steps" value="${s.v??''}" data-fn="gVal" data-f="steps">`;
+ else if(q.src==='weight'&&p!=='c')right=`<input class="ginp" inputmode="decimal" aria-label="Weight in kg" placeholder="kg" value="${s.v??''}" data-fn="gVal" data-f="weight">`;
+ else right=`<span class="gxp">+${q.xp}</span>${s.done?gTick(true,'gNoop','',q.n+' done'):''}`;
+ const extra=q.src==='sugar'?`<button type="button" class="gmini" data-act="gSugar" data-v="cheat">Cheat meal</button><button type="button" class="gmini" data-act="gSugar" data-v="had">Had sugar</button>`:'';
+ const nm=q.src==='sets'?`${s.t} ${q.n.toLowerCase()}`:q.n;
+ return `<div class="gq${s.done?' dn':''}">${gIc(cat,q.src==='water'?'water':q.src==='sugar'?'sugar':q.src==='weight'?'weight':cat)}<div class="tx"><div class="nm">${esc(nm)}</div><div class="mt">${esc(s.txt)}${s.half?' · half XP':''}</div>${['steps','water','protein','sets','kcal'].includes(q.src)?gBar(s.part,cat):''}${extra?`<div style="display:flex;gap:6px;margin-top:6px">${extra}</div>`:''}</div>${right}</div>`}
+const gStat=(v,l,c)=>`<div class="gstat" style="border-color:${c}40;box-shadow:0 14px 24px -14px ${c}80"><div class="gdisp" style="font-size:24px;color:${c}">${v}</div><div class="sub">${l}</div></div>`;
+function gHero(p,xp,rk){const pct=rk.next?(xp-rk.lo)/(rk.next-rk.lo):1;
+ return `<div class="ghero" style="background:linear-gradient(135deg,${GPC[p].c},#FFD166 35%,#A78BFA 70%,#5AB8FF)"><div class="in"><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:8px">
+ <div style="display:flex;align-items:center;gap:10px">${badgeSVG(rk.tier,74,{num:rk.div})}<div style="min-width:0"><div class="gdisp" style="font-size:20px;line-height:1;overflow-wrap:anywhere">${esc(G.name(p).toUpperCase())}</div><div class="gsys" style="color:${GPC[p].l};font-size:10px;margin-top:4px">${esc(G.title(p))}</div></div></div>
+ <div style="display:flex;gap:6px;flex-wrap:wrap"><span class="gxp" style="color:#F7F4FA">LV ${Math.floor(xp/250)+1}</span><span class="gxp" style="color:#FFC79A">${esc((rk.name+' '+rk.div).trim().toUpperCase())}</span><span class="gxp" style="color:#6CF5BB">+${G.xpDay(p,today())} today</span></div>
+ <div class="gdisp" style="font-size:28px;line-height:1">${N(xp)}<small style="font-size:13px;color:#A9A6B8"> ${rk.next?`/ ${N(rk.next)} XP`:'XP'}</small></div>${gBar(pct,'move',12)}<div class="sub">${rk.next?`${N(rk.next-xp)} XP to ${rk.nextName}`:'Top rank'}</div></div>
+ ${gArt(p,'98px','176px')}</div></div>`}
+function gContract(p){const o=p==='c'?'m':'c';return `<div class="gcontract"><div class="gsys" style="color:#5A4A30">The contract</div><div class="gdisp" style="font-size:22px">Seal the 66 days</div><div style="font-size:15px;line-height:1.5">I, <b>${esc(G.name(p))}</b>, commit to 66 days with <b>${esc(G.name(o))}</b>, ${dShort(G.START)} to ${dShort(E.addDays(G.START,G.DAYS-1))}. I will show up when it is easy and when it is not. If I stumble, I come back the next day. Never miss twice.</div>
+ <button type="button" class="gseal" data-act="gSeal" aria-label="Seal the contract"><svg width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 30c-2-4-2-9 1-13s9-6 14-3 7 9 5 14"/><path d="M17 33c-2-4-2-8 0-11s6-3 8 0 2 7 0 11"/><path d="M22 22v6c0 3-1 6-3 8"/><path d="M8 24c0-9 6-15 14-15 3 0 6 1 8 3"/></svg></button><div class="gsys" style="color:#14100A;text-align:center">Tap to seal</div></div>`}
+/* forfeits: yesterday's (or any unsettled) result, as the winner or the loser sees it */
+function gForfeits(){const out=[];if(!G.has('c')||!G.has('m'))return out;for(let k=G.START;k<today();k=E.addDays(k,1)){if(!G.inCamp(k))break;const l=G.loser(k);if(!l)continue;const w=l==='c'?'m':'c',wd=G.doc(w),ld=G.doc(l);const gv=wd.forf.given[k],pd=ld.forf.paid[k],cf=wd.forf.conf[k];if(cf)continue;out.push({k,l,w,card:gv&&gv.card,paid:!!pd})}return out}
+function gForfeitBanner(){const me=G.me(),f=gForfeits().filter(x=>x.w===me?(!x.card||x.paid):true).slice(-2);let h='';
+ for(const x of f){const kd=GKIND[(x.card||{}).k]||GKIND.sweet;
+  if(x.w===me&&!x.card)h+=`<a class="gcard" href="#gforfeit/${x.k}" style="border-color:#FF6FAE80;background:linear-gradient(135deg,rgba(255,111,174,.3),rgba(255,209,102,.14))"><div class="gsys" style="color:#FF9CC6">You won ${dShort(x.k)}</div><div class="gdisp" style="font-size:20px">Pick ${esc(G.name(x.l))}'s forfeit ›</div></a>`;
+  else if(x.w===me&&x.paid)h+=`<div class="gcard" style="border-color:#3DDC9780"><div class="gsys" style="color:#7CF0C0">${esc(G.name(x.l))} says the forfeit is done</div><div style="font-size:15px;font-weight:600">${esc(x.card.n)}</div><button type="button" class="gbtn jade" data-act="gConf" data-k="${x.k}">Confirm · they earn 20 XP back</button></div>`;
+  else if(x.l===me&&!x.card)h+=`<div class="gcard" style="border-color:#FFD16680"><div class="gsys" style="color:#FFD166">You lost ${dShort(x.k)}</div><div style="font-size:14px">Waiting for ${esc(G.name(x.w))} to pick your forfeit…</div></div>`;
+  else if(x.l===me&&x.card&&!x.paid)h+=`<div class="gfcard" style="background:${kd.g};color:${kd.ink}"><div class="gsys" style="color:${kd.ink}">Your forfeit · ${kd.n}</div><div class="gdisp" style="font-size:22px;line-height:1.05">${esc(x.card.n)}</div><div style="font-size:13px;font-weight:700">${esc(x.card.s||'')}</div><button type="button" class="gbtn dark" data-act="gPaid" data-k="${x.k}">I DID IT</button></div>`;
+  else if(x.l===me&&x.paid)h+=`<div class="gcard"><div class="sub">Forfeit done. Waiting for ${esc(G.name(x.w))} to confirm.</div></div>`}
+ return h}
+/* ---------- duel ---------- */
+V.gduel=()=>{const k=today(),o=G.other();let h=gHead('[System] Daily duel · Day '+Math.max(1,G.dayNo(k)),'DUEL','#FFD166');
+ if(!G.has(o))return gWrap('gduel',h+`<div class="gcard"><div class="gdisp" style="font-size:20px">Waiting for ${esc(G.name(o))}</div><div class="sub">The duel starts when the other player joins from their phone.</div><a class="gbtn" href="#gplayers">Invite</a></div>`);
+ const a=G.score('c',k),b=G.score('m',k),pa=Math.round(a.pct*100),pb=Math.round(b.pct*100),xa=G.xp('c'),xb=G.xp('m'),ra=G.rank(xa),rb=G.rank(xb);
+ const side=(p,pc,s,r,rot)=>`<div style="display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0"><div class="gtilt" style="transform:perspective(700px) rotateY(${rot}deg);background:${GPC[p].g};box-shadow:${rot>0?-10:10}px 24px 40px -14px ${GPC[p].c}B0">${gArt(p,'100%','auto;aspect-ratio:3/4')}</div>${badgeSVG(r.tier,52,{num:r.div})}<div class="gdisp" style="font-size:34px;color:${GPC[p].l};text-shadow:0 0 20px ${GPC[p].c}99">${pc}%</div><div class="sub">${s.ea} of ${s.av} XP</div></div>`;
+ h+=`<div style="display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr);align-items:center;gap:6px">${side('c',pa,a,ra,10)}<div class="gvs">VS</div>${side('m',pb,b,rb,-10)}</div>`;
+ h+=`<div class="sub" style="text-align:center">Score = share of <b style="color:#F7F4FA">your own</b> quests done. Different targets, fair fight. Closes at midnight.</div>`;
+ const sa=G.stats('c'),sb=G.stats('m');h+=`<div class="gcard"><div class="gsys" style="color:#FFD166">Last 7 days by kind</div>${[['Body','body'],['Fuel','fuel'],['Rest','rest'],['Mind','mind'],['Bond','bond']].map(([l,c])=>`<div class="grow5"><span style="color:${GCAT[c].c2};font-weight:600">${l}</span>${gBar(sa[l]/100,c)}<span>${sa[l]}%</span>${gBar(sb[l]/100,c)}<span>${sb[l]}%</span></div>`).join('')}<div class="grow5 sub"><span></span><span style="color:${GPC.c.l}">${esc(G.name('c'))}</span><span></span><span style="color:${GPC.m.l}">${esc(G.name('m'))}</span><span></span></div></div>`;
+ const team=a.ea+b.ea,tav=a.av+b.av;h+=`<div class="gcard" style="background:linear-gradient(135deg,rgba(255,209,102,.22),rgba(255,122,26,.12) 50%,rgba(90,184,255,.18));border-color:rgba(255,255,255,.14)"><div class="rowb"><div class="gsys" style="color:#FFE08A">Team score</div><span class="sub" style="color:#E6E1F0">Win or lose together</span></div><div class="gdisp" style="font-size:30px">${team} <small style="font-size:14px;color:#E6E1F0">/ ${tav} XP</small></div><div class="gsplit" style="height:14px"><i style="flex:${a.ea||0.01};background:${GPC.c.g}"></i><i style="flex:${b.ea||0.01};background:${GPC.m.g}"></i><i style="flex:${Math.max(0.01,tav-team)};background:transparent;box-shadow:none"></i></div><div class="sub" style="color:#E6E1F0">Team day = both above 70%. Team streak: ${G.teamStreak()} day${G.teamStreak()===1?'':'s'}.</div></div>`;
+ let wa=0,wb=0,owC=0,owM=0;for(let kk=G.START;kk<k;kk=E.addDays(kk,1)){const l=G.loser(kk);if(l==='c')wb++;if(l==='m')wa++}for(const f of gForfeits())if(!f.paid){if(f.l==='c')owC++;else owM++}
+ h+=`<div class="g2">${gStat(`<span style="color:${GPC.c.l}">${wa}</span> – <span style="color:${GPC.m.l}">${wb}</span>`,'duels won','#FFD166')}${gStat(`<span style="color:${GPC.c.l}">${owC}</span> – <span style="color:${GPC.m.l}">${owM}</span>`,'forfeits owed','#FF6FAE')}</div>`;
+ const st=G.stakes();h+=`<div class="gcard"><div class="rowb"><div class="gsys" style="color:#FF9CC6">The stakes</div><a class="gmini" href="#gedit">Edit</a></div><div class="gkv"><span>Each day</span><b>${esc(st.day)}</b></div><div class="gkv"><span>Each week</span><b>${esc(st.week)}</b></div><div class="gkv"><span>Day 66</span><b>${esc(st.final||'Set your big prize under Edit')}</b></div><div class="sub">The daily loser: whoever didn't finish the challenge. If both did or both didn't, the lower score loses (5 points or more apart).</div></div>`;
+ const w=G.week(k);h+=`<div class="gcard"><div class="gsys" style="color:#A9A6B8">This week</div><div class="g7">${[0,1,2,3,4,5,6].map(i=>{const kk=E.addDays(w,i),l=kk<k?G.loser(kk):null,tm=kk<=k&&G.good('c',kk)&&G.good('m',kk);return `<div>${['M','T','W','T','F','S','S'][i]}<i style="background:${tm?'linear-gradient(180deg,#FFE08A,#F0B323)':l==='m'?GPC.c.g:l==='c'?GPC.m.g:kk===k?'rgba(255,209,102,.08)':'#15151D'};${kk===k?'border:1.5px dashed #FFD166':''}"></i></div>`}).join('')}</div><div class="sub">Orange: ${esc(G.name('c'))} won · Blue: ${esc(G.name('m'))} won · Gold: team day</div></div>`;
+ return gWrap('gduel',h)};
+/* ---------- forfeit: the winner draws three cards and sends one ---------- */
+V.gforfeit=()=>{const k=U.gfk||E.addDays(today(),-1),l=G.loser(k),me=G.me();let h=gHead('[System] Forfeit · '+dShort(k),'','#FF9CC6');
+ if(!l||l===me)return gWrap('quests',h+`<div class="gcard"><div class="sub">No forfeit for you to pick here.</div><a class="gbtn" href="#quests">Back</a></div>`);
+ const deck=G.deck();if(!U.gfDraw||U.gfDraw.k!==k){const ix=[];while(ix.length<3&&ix.length<deck.length){const i=Math.floor(Math.random()*deck.length);if(!ix.includes(i))ix.push(i)}U.gfDraw={k,ix,pick:ix[0]}}
+ const cards=U.gfDraw.ix.map(i=>deck[i]).filter(Boolean),pick=deck[U.gfDraw.pick]||cards[0];
+ h+=`<h1 class="gdisp" style="font-size:28px;line-height:1.02;margin:0">${esc(G.name(l))} lost<br>${dShort(k)}.</h1><div class="sub" style="color:#E6E1F0;font-size:14px">Pick one card to send, draw again, or write your own.</div>`;
+ h+=`<div class="gfan">${cards.map((c,i)=>{const kd=GKIND[c.k]||GKIND.sweet,on=c===pick,rot=[-12,0,12][i];return `<button type="button" class="gfc${on?' on':''}" data-act="gFPick" data-i="${U.gfDraw.ix[i]}" aria-pressed="${on}" style="background:${kd.g};color:${kd.ink};transform:rotate(${on?0:rot}deg) translateY(${on?-8:14}px);left:${['0px','calc(50% - 75px)','calc(100% - 150px)'][i]};z-index:${on?3:i===1?2:1}"><span class="gsys" style="color:${kd.ink}">${kd.n}</span><span class="gdisp" style="font-size:16px;line-height:1.1">${esc(c.n)}</span><span style="font-size:12px;font-weight:700">${esc(c.s||'')}</span></button>`}).join('')}</div>`;
+ h+=`<div style="display:flex;gap:8px"><button type="button" class="gbtn rose" style="flex:1" data-act="gFSend" data-k="${k}">SEND THIS ONE</button><button type="button" class="gbtn ghost2" data-act="gFDraw">Draw again</button></div>`;
+ h+=`<div class="gcard"><label class="sub" for="gf-own">Or write your own forfeit</label><input class="ginp wide" id="gf-own" placeholder="e.g. Cook dinner on Friday" maxlength="80"><select class="ginp wide" id="gf-kind" aria-label="Kind of forfeit">${Object.entries(GKIND).map(([v,x])=>`<option value="${v}">${x.n}</option>`).join('')}</select><button type="button" class="gbtn" data-act="gFOwn" data-k="${k}">Send my own</button></div>`;
+ return gWrap('quests',h)};
+/* ---------- week planner ---------- */
+V.gweek=()=>{const me=G.me(),o=G.other(),k=today(),d=G.doc(me);const base=U.gwk==='next'||E.parseKey(k).getDay()===0?E.addDays(G.week(k),7):G.week(k);const mode=d.mode||'mix';
+ let h=gHead('[System] Plan the week','PLAN THE<br>WEEK','#7CF0C0');
+ h+=`<div class="sub" style="font-size:14px;color:#E6E1F0">${dShort(base)} → ${dShort(E.addDays(base,6))}. Let the app mix it, or choose each day together. Swap or lock any day.</div>`;
+ h+=`<div class="gseg2">${[['this','This week'],['next','Next week']].map(([v,l])=>`<button type="button" class="${(v==='next')===(base>G.week(k))?'on':''}" data-act="setU" data-k="gwk" data-v="${v}">${l}</button>`).join('')}</div>`;
+ h+=`<div class="gseg2">${[['mix','Mix it for us'],['choose','We choose']].map(([v,l])=>`<button type="button" class="${mode===v?'on jade':''}" data-act="gMode" data-v="${v}" aria-pressed="${mode===v}">${l}</button>`).join('')}</div>`;
+ if(mode==='mix')h+=`<button type="button" class="gbtn sunset" data-act="gShuffle" data-k="${base}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="8" cy="8" r="1.4" fill="currentColor"/><circle cx="16" cy="16" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="16" cy="8" r="1.4" fill="currentColor"/><circle cx="8" cy="16" r="1.4" fill="currentColor"/></svg> SHUFFLE THE WEEK</button><div class="sub" style="text-align:center">Mixes Body, Move, Fuel, Rest, Mind and Bond, never two hard days in a row. Locked days stay.</div>`;
+ else{const sel=U.gpick?G.item(U.gpick):null;h+=`<a class="gcard" href="#glib" style="border-color:rgba(255,209,102,.45)"><div class="gsys" style="color:#FFD166">${sel?'Selected':'Step 1'}</div><div style="font-size:15px;font-weight:600">${sel?esc(sel.n)+' — now tap "Put here" on a day':'Pick a challenge from the library ›'}</div><div class="sub">${G.lib().length} challenges in 6 kinds</div></a>`}
+ for(let i=0;i<7;i++){const kk=E.addDays(base,i),pl=G.plan(kk),ch=G.item(pl.ch),du=G.item(pl.duo),boss=i===6;const c=ch?GCAT[ch.cat]:GCAT.body,past=kk<k;
+  const slot=(it,slot,label)=>`<div class="git"><span class="gk" style="background:${(GCAT[it?it.cat:'body']||GCAT.body).c}2E;color:${(GCAT[it?it.cat:'body']||GCAT.body).c2}">${label||(it?GCAT[it.cat].n:'–')}</span><div class="n">${esc(it?it.n:'Not set')}${it&&it.lv===3?' <span class="sub">· hard</span>':''}</div>${past?'':mode==='choose'&&U.gpick?`<button type="button" class="gmini" data-act="gPlace" data-k="${kk}" data-slot="${slot}">Put here</button>`:`<button type="button" class="gib" data-act="gSwap" data-k="${kk}" data-slot="${slot}" aria-label="Swap ${esc(it?it.n:'')}"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 6h10l-3-3M14 10H4l3 3"/></svg></button>`}</div>`;
+  h+=`<div class="gday${pl.lock?' lk':''}${boss?' boss':''}"><div class="rowb"><b class="gdisp" style="font-size:15px">${E.parseKey(kk).toLocaleDateString('en-IN',{weekday:'short'})}${boss?' · Boss day':''}</b><span style="display:flex;align-items:center;gap:8px"><span class="sub">${dShort(kk)}${pl.auto?' · auto':''}</span>${past?'':`<button type="button" class="gib" data-act="gLock" data-k="${kk}" aria-pressed="${!!pl.lock}" aria-label="${pl.lock?'Unlock':'Lock'} ${dShort(kk)}" style="${pl.lock?'color:#FFD166':''}"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="2"/><path d="M5 7V5a3 3 0 0 1 6 ${pl.lock?'0v2':'-1'}"/></svg></button>`}</span></div>${slot(ch,'ch')}${slot(du,'duo','Duo')}${boss?`<div class="git"><span class="gk" style="background:rgba(167,139,250,.25);color:#D9CCFF">Boss</span><div class="n">Weigh-in, measurements, plan next week</div></div>`:''}</div>`}
+ const okA=(G.doc('c')||{plan:{ok:{}}}).plan.ok[base],okB=G.has('m')?G.doc('m').plan.ok[base]:null;
+ h+=`<div class="rowb" style="font-size:13px"><span style="color:${okA?'#6CF5BB':'#A9A6B8'}">${esc(G.name('c'))} ${okA?'✓ approved':'· not yet'}</span><span style="color:${okB?'#6CF5BB':'#A9A6B8'}">${esc(G.name('m'))} ${okB?'✓ approved':'· not yet'}</span></div>`;
+ h+=`<button type="button" class="gbtn jade" data-act="gApprove" data-k="${base}">${d.plan.ok[base]?'APPROVED ✓ · TAP TO UNDO':'APPROVE THE WEEK'}</button><div class="sub" style="text-align:center">Each morning that day's challenge shows on the home screen.</div>`;
+ return gWrap('gweek',h)};
+V.glib=()=>{const cat=U.glc||'body',items=G.lib().filter(x=>x.cat===cat),me=G.me();let h=gHead('[System] Challenge library','CHALLENGES','#FFD166');
+ h+=`<div class="sub" style="font-size:14px;color:#E6E1F0">${G.lib().length} challenges in 6 kinds. Tap one to select it, then put it on a day in the week plan.</div>`;
+ h+=`<nav class="gcats" aria-label="Kinds">${Object.entries(GCAT).map(([v,c])=>`<button type="button" class="${v===cat?'on':''}" data-act="setU" data-k="glc" data-v="${v}" aria-pressed="${v===cat}" style="${v===cat?`background:linear-gradient(180deg,${c.c2},${c.c});color:#111;box-shadow:0 3px 0 ${c.d}`:`color:${c.c2};border-color:${c.c}66`}">${c.n} <small>${G.lib().filter(x=>x.cat===v).length}</small></button>`).join('')}</nav>`;
+ for(const it of items){const on=U.gpick===it.id;h+=`<div class="gq${on?' sel':''}">${gIc(it.cat)}<div class="tx"><div class="nm">${esc(it.n)}</div><div class="mt">${esc(it.d||'')}</div><div class="glv">${[1,2,3].map(i=>`<i class="${i<=it.lv?'on':''}" style="--c:${GCAT[it.cat].c}"></i>`).join('')} <span>${['','Easy','Medium','Hard'][it.lv]||''}${it.own?` · added by ${esc(G.name(it.own))}`:''}</span></div></div>${it.own===me?`<button type="button" class="gib" data-act="gLibDel" data-id="${it.id}" aria-label="Delete ${esc(it.n)}">×</button>`:''}<button type="button" class="gmini${on?' on':''}" data-act="gPick" data-id="${it.id}" aria-pressed="${on}">${on?'Selected':'Select'}</button></div>`}
+ h+=`<div class="gcard"><div class="gsys" style="color:#7CF0C0">Add your own ${GCAT[cat].n} challenge</div><input class="ginp wide" id="gl-n" placeholder="Name, e.g. 30 burpees" maxlength="60" aria-label="Challenge name"><input class="ginp wide" id="gl-d" placeholder="How to do it (optional)" maxlength="90" aria-label="Details"><select class="ginp wide" id="gl-lv" aria-label="Level"><option value="1">Easy</option><option value="2" selected>Medium</option><option value="3">Hard</option></select><button type="button" class="gbtn jade" data-act="gLibAdd" data-v="${cat}">Add to library</button></div>`;
+ if(U.gpick)h+=`<a class="gbtn sunset" href="#gweek">Back to the week plan</a>`;
+ return gWrap('glib',h)};
+/* ---------- journey, badges, stats ---------- */
+V.gjourney=()=>{const me=G.me(),k=today();let h=gHead('[System] The journey','66 DAYS.<br>TWO PLAYERS.','#7CC8FF');
+ h+=`<div class="sub" style="font-size:13px">${dShort(G.START)} → ${dShort(E.addDays(G.START,65))}. A UCL study found new habits took a median of 66 days to become automatic. Quests repeat; reps climb every chapter.</div>`;
+ let cells='';for(let i=1;i<=66;i++){const kk=E.addDays(G.START,i-1),past=kk<=k,tm=past&&G.good('c',kk)&&G.good('m',kk),gd=past&&G.good(me,kk),miss=kk<k&&!gd;cells+=`<i title="Day ${i}" style="${tm?'background:linear-gradient(180deg,#FFE08A,#F0B323)':gd?`background:${GPC[me].g}`:miss?'background:#5A1C1A':kk===k?'box-shadow:inset 0 0 0 1.5px #FFD166':i===66?'box-shadow:inset 0 0 0 1.5px #A78BFA':''}"></i>`}
+ h+=`<div class="gcard"><div class="rowb"><div class="gsys" style="color:#FFD166">Your 66 days</div><span class="sub">Day ${Math.max(0,Math.min(66,G.dayNo(k)))}</span></div><div class="ggrid">${cells}</div><div class="sub">Colour: good day · Gold: team day · Dark red: missed · Purple ring: Day 66</div></div>`;
+ if(me==='c'){const xe=X.exp(E.addDays(G.START,65)),v=xe&&xe.line?xe.line[E.addDays(G.START,65)]:null;h+=`<div class="gcard" style="background:linear-gradient(135deg,rgba(61,220,151,.22),rgba(90,184,255,.14));flex-direction:row;justify-content:space-between;align-items:center"><div><div class="gsys" style="color:#7CF0C0">Phase 1 weight goal</div><div class="sub" style="color:#E6E1F0">Expected on ${dShort(E.addDays(G.START,65))}, from what you eat</div></div><div class="gdisp" style="font-size:24px">${v!=null?N(v,1)+' kg':'–'}</div></div>`}
+ h+=`<h2 class="gdisp" style="font-size:20px;margin:4px 0 0">Chapters</h2><div class="gpath">`;
+ const tiers=['ember','rose','violet','sky','jade','gold','silver','platinum','diamond','legend'];
+ for(let c=0;c<10;c++){const from=c*7+1,to=c<9?Math.min(66,from+6):66,cur=G.chap(k)===c&&G.dayNo(k)>=1,done=G.dayNo(k)>to;const fr=c<9?from:64;
+  h+=`<div class="gch">${badgeSVG(tiers[c],62,{mark:c<9?String(c+1):'',locked:!cur&&!done})}<div class="gcc${cur?' cur':''}"><b>${GCHAP[c]}</b><div>Days ${fr}–${to} · ${GRAMP.burpees[c]} burpees · ${GRAMP.squats[c]} squats${c===1?' · harder challenges unlock':''}</div></div></div>`}
+ h+=`</div><div class="sub">Reps scale with each player's level. Every Sunday is boss day.</div>`;return gWrap('gjourney',h)};
+V.gbadges=()=>{const me=G.me(),xp=G.xp(me),rk=G.rank(xp),ach=G.achievements(me),next=ach.find(a=>!a[3]);let h=gHead('[System] Trophy room','BADGES','#FFD166');
+ if(next)h+=`<div class="gcard" style="align-items:center;text-align:center;background:radial-gradient(70% 70% at 50% 30%,rgba(255,209,102,.25),transparent 70%),linear-gradient(180deg,#1C1A14,#100F0C);border-color:rgba(255,209,102,.25)"><div class="gsys" style="color:#FFE08A">Next badge</div>${badgeSVG(next[0],140,{mark:next[1]})}<div class="gdisp" style="font-size:20px">${esc(next[2])}</div></div>`;
+ h+=`<div class="gcard"><div class="rowb"><div class="gsys" style="color:#FFD166">Ranks</div><span class="sub">You: ${esc((rk.name+' '+rk.div).trim())} · ${N(xp)} XP</span></div><div class="g3b">${GTIERS.map(t=>`<div class="grk">${badgeSVG(t[0],88,{locked:xp<t[2]})}<b>${t[1]}</b><span>${N(t[2])} XP</span></div>`).join('')}</div><div class="sub">A full day is about 300 XP. Legend takes about 80% of the 66 days.</div></div>`;
+ h+=`<div class="gcard"><div class="rowb"><div class="gsys" style="color:#FF9CC6">Achievements</div><span class="sub">${ach.filter(a=>a[3]).length} of ${ach.length}</span></div><div class="g4b">${ach.map(a=>`<div class="gbd">${badgeSVG(a[0],68,{mark:a[1],locked:!a[3]})}${esc(a[2])}</div>`).join('')}</div></div>`;
+ return gWrap('gbadges',h)};
+V.gstats=()=>{const me=G.me(),s=G.stats(me),t=G.totals(me),wl=G.weightLost(me);let h=gHead('[System] Player stats','BUILT FROM<br>REAL NUMBERS','#C7B4FF');
+ const ax=[['Body','#FF5E57',-90],['Fuel','#3DDC97',-18],['Rest','#A78BFA',54],['Mind','#FFD166',126],['Bond','#FF6FAE',198]],P=(v,a)=>[150+Math.cos(a*Math.PI/180)*v,140+Math.sin(a*Math.PI/180)*v].map(x=>x.toFixed(1)).join(',');
+ const poly=ax.map(([l,,a])=>P(Math.max(4,s[l]),a)).join(' ');
+ h+=`<div class="gcard"><div class="rowb"><div class="gsys" style="color:#FFD166">Your 5 stats · last 7 days</div></div><svg viewBox="0 0 300 270" width="100%" role="img" aria-label="Radar: ${ax.map(([l])=>l+' '+s[l]).join(', ')}"><polygon points="${ax.map(([,,a])=>P(100,a)).join(' ')}" fill="rgba(255,255,255,.02)" stroke="#2C2C3A" stroke-width="1.5"/><polygon points="${ax.map(([,,a])=>P(50,a)).join(' ')}" fill="none" stroke="#22222E"/>${ax.map(([,c,a])=>`<line x1="150" y1="140" x2="${P(100,a).split(',')[0]}" y2="${P(100,a).split(',')[1]}" stroke="${c}" stroke-opacity=".5"/>`).join('')}<polygon points="${poly}" fill="rgba(255,209,102,.35)" stroke="#FFD166" stroke-width="2.5" stroke-linejoin="round"/>${ax.map(([l,c,a])=>{const [x,y]=P(Math.max(4,s[l]),a).split(',');const [lx,ly]=P(118,a).split(',');return `<circle cx="${x}" cy="${y}" r="5" fill="${c}" stroke="#07070B" stroke-width="2"/><text x="${lx}" y="${+ly+4}" text-anchor="middle" fill="${c}" font-family="Chakra Petch,monospace" font-weight="700" font-size="12">${l.toUpperCase()} ${s[l]}</text>`}).join('')}</svg><div class="sub">Body: steps, squats. Fuel: sugar, food, water. Rest: lights-off. Mind: challenges and weigh-ins. Bond: duo quests.</div></div>`;
+ h+=`<div class="gcard" style="background:linear-gradient(135deg,rgba(255,122,26,.2),rgba(255,94,87,.12));border-color:rgba(255,255,255,.12)"><div class="gsys" style="color:#FFB070">Proof, not opinions</div><div class="sub" style="color:#E6E1F0;font-size:14px">What people say is their opinion. This is your record.</div><div class="g2">${[[wl!=null?(wl>=0?'−':'+')+N(Math.abs(wl),1)+' kg':'–','since '+dShort(G.START),'#6CF5BB'],[t.days+' / 66','good days','#FFD166'],[N(t.burpees),'burpees','#FF8E88'],[N(t.squats),'squats','#FF8E88'],[N(t.steps),'steps','#8FD4FF'],[t.sugar,'sugar-free days','#7CF0C0']].map(([v,l,c])=>`<div class="gpf"><b class="gdisp" style="font-size:21px;color:${c}">${v}</b><div class="sub">${l}</div></div>`).join('')}</div></div>`;
+ return gWrap('gstats',h)};
+/* ---------- players: both files, each editable only on its own phone ---------- */
+V.gplayers=()=>{const me=G.me(),o=G.other(),vp=U.gpv&&G.doc(U.gpv)?U.gpv:me;let h=gHead('[System] Player files','','#7CC8FF');
+ h+=`<div class="gseg2">${['c','m'].map(p=>`<button type="button" class="${p===vp?'on':''}" data-act="setU" data-k="gpv" data-v="${p}" ${!G.has(p)&&p!==me?'disabled':''}>${esc(G.name(p))}</button>`).join('')}</div>`;
+ if(!G.has(o)&&me==='c')h+=gInvite();
+ if(vp!==me&&!G.has(vp))return gWrap('gplayers',h);
+ const d=G.doc(vp),pr=d.profile,ed=vp===me,xp=G.xp(vp),rk=G.rank(xp);
+ h+=`<div class="ghero" style="background:linear-gradient(135deg,${GPC[vp].c},#A78BFA 60%,#FF6FAE)"><div class="in">${gArt(vp,'100px','150px')}<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:8px"><div class="gdisp" style="font-size:22px;line-height:1">${esc(G.name(vp).toUpperCase())}</div><div class="gsys" style="color:${GPC[vp].l};font-size:10px">${esc(G.title(vp))}</div><div style="display:flex;align-items:center;gap:8px">${badgeSVG(rk.tier,54,{num:rk.div})}<div style="font-size:13px;color:#E6E1F0">Level ${Math.floor(xp/250)+1}<br>${esc((rk.name+' '+rk.div).trim())}</div></div><div class="sub">${ed?'You can edit everything below':'Read-only · '+esc(G.name(vp))+' edits on their phone'}</div></div></div></div>`;
+ const fld=(key,label,val,attr='')=>ed?`<div class="gfld"><label for="gp-${key}">${label}</label><input class="ginp wide" id="gp-${key}" value="${esc(val??'')}" data-fn="gProf" data-k="${key}" ${attr}></div>`:`<div class="gkv"><span>${label}</span><b>${esc(val??'–')||'–'}</b></div>`;
+ h+=`<div class="gcard"><div class="gsys" style="color:#FF9CC6">Name and goals</div>${ed?fld('name','Name',pr.name||G.name(vp),'maxlength="30" data-text')+fld('title','Title',pr.title||G.title(vp),'maxlength="30" data-text'):''}
+  <div style="display:flex;flex-wrap:wrap;gap:8px">${['Lose fat','Get toned','More energy','Get stronger','Better sleep','Build stamina','Feel confident'].map((g,i)=>{const on=(pr.goals||[]).includes(g),c=Object.values(GCAT)[i%6];return ed?`<button type="button" class="gchip2${on?' on':''}" data-act="gGoal" data-v="${esc(g)}" aria-pressed="${on}" style="${on?`background:linear-gradient(180deg,${c.c2},${c.c});color:#111;box-shadow:0 3px 0 ${c.d}`:''}">${g}</button>`:on?`<span class="gchip2 on" style="background:linear-gradient(180deg,${c.c2},${c.c});color:#111">${g}</span>`:''}).join('')}${!ed&&!(pr.goals||[]).length?'<span class="sub">No goals picked yet</span>':''}</div>
+  ${fld('targetW','Target weight, kg',pr.targetW,'inputmode="decimal" data-num')}${fld('why','Why I\'m doing this',pr.why,'maxlength="120" data-text')}</div>`;
+ const names=pr.measNames||[],meas=pr.meas||{};
+ h+=`<div class="gcard"><div class="rowb"><div class="gsys" style="color:#7CF0C0">Measurements</div><span class="sub">Update every Sunday</span></div><table class="gmt"><thead><tr><th scope="col" style="width:34%">What</th><th scope="col" style="width:22%;text-align:right">First</th><th scope="col" style="width:22%;text-align:right">Now</th><th scope="col" style="width:22%;text-align:right">Change</th></tr></thead><tbody>${names.map(nm=>{let ent=Object.entries(meas[nm]||{}).sort((a,b)=>a[0]<b[0]?-1:1);if(vp==='c'&&/^Weight/.test(nm)){const D=X.D().filter(x=>x.weight!=null&&x.date>=E.addDays(G.START,-3));ent=D.map(x=>[x.date,x.weight])}const f=ent[0],l=ent[ent.length-1],ch=f&&l&&ent.length>1?l[1]-f[1]:null;return `<tr><th scope="row">${esc(nm)}</th><td style="text-align:right">${f?N(f[1],1):'–'}</td><td style="text-align:right">${l?N(l[1],1):'–'}</td><td style="text-align:right;color:${ch==null?'#A9A6B8':ch<=0?'#6CF5BB':'#FF8E88'}">${ch==null?'–':(ch>0?'+':'')+N(ch,1)}</td></tr>`}).join('')}</tbody></table>
+  ${ed?`<div class="sub">Today's numbers (${dShort(today())}):</div><div class="g2">${names.filter(nm=>!(vp==='c'&&/^Weight/.test(nm))).map((nm,i)=>`<div class="gfld"><label for="gm-${i}">${esc(nm)}</label><input class="ginp wide" id="gm-${i}" inputmode="decimal" value="${(meas[nm]||{})[today()]??''}" data-fn="gMeas" data-k="${esc(nm)}"></div>`).join('')}</div><div style="display:flex;gap:8px"><input class="ginp wide" id="gm-new" placeholder="Add a measurement, e.g. Neck, cm" maxlength="24" aria-label="New measurement name"><button type="button" class="gmini" data-act="gMeasAdd">Add</button></div>${vp==='c'?'<div class="sub">Your weight comes from your Project 72 log.</div>':''}`:''}</div>`;
+ h+=`<div class="gcard"><div class="gsys" style="color:#FFD166">Daily targets</div>${ed?`<div class="gfld"><span class="sub">Level (sets reps)</span><div class="gseg2">${[['beginner','Beginner'],['regular','Regular'],['fit','Fit']].map(([v,l])=>`<button type="button" class="${(pr.level||'regular')===v?'on':''}" data-act="gLevel" data-v="${v}">${l}</button>`).join('')}</div></div>`:`<div class="gkv"><span>Level</span><b>${esc(pr.level||'regular')}</b></div>`}
+  <div class="gkv"><span>Today's reps</span><b>${G.reps('burpees',vp,today())} burpees · ${G.reps('squats',vp,today())} squats</b></div>
+  ${vp==='m'?fld('steps','Steps target',pr.steps,'inputmode="numeric" data-num')+fld('water','Water, ml',pr.water,'inputmode="numeric" data-num')+fld('wake','Wake time',pr.wake,'type="time" data-text')+fld('sleep','Lights off by',pr.sleep,'type="time" data-text'):`<div class="gkv"><span>Food, water, steps</span><b>From your Project 72 targets</b></div>`}
+  ${fld('food','Food',pr.food,'maxlength="40" data-text placeholder="Veg / non-veg"')}${fld('avoid','Avoid (injuries etc.)',pr.avoid,'maxlength="60" data-text')}</div>`;
+ return gWrap('gplayers',h)};
+function gInvite(){const ok=Store.url&&Store.key;return `<div class="gcard" style="border-color:rgba(90,184,255,.5)"><div class="gsys" style="color:#7CC8FF">Invite Meghana</div><div style="font-size:14px;line-height:1.45">${ok?'Send her this link on WhatsApp. She opens it on her phone, fills her player file and seals the contract. Her phone gets only the game, not your log.':'First turn on Google Sheet sync under You. The game uses the same Sheet for both phones.'}</div>${ok?`<button type="button" class="gbtn sky" data-act="gInvite">SHARE THE INVITE LINK</button><div class="sub">The link carries your Sheet's sync key. Send it only to her.</div>`:'<a class="gbtn" href="#you">Open sync settings</a>'}</div>`}
+/* ---------- edit everything ---------- */
+V.gedit=()=>{const me=G.me(),d=G.doc(me),qs=G.quests(me);let h=gHead('[System] Game settings','EDIT<br>EVERYTHING','#7CF0C0');
+ h+=`<div class="sub" style="font-size:13px">Your quests are yours. Duo quests, stakes, cards and challenges are shared: the latest change from either phone wins.</div>`;
+ h+=`<div class="gcard"><div class="gsys" style="color:#FF8E88">My daily quests</div>${qs.map((q,i)=>`<div class="ger"><span class="gdot" style="background:${(GCAT[q.cat]||GCAT.mind).c}"></span><div class="n"><input class="ginp wide" value="${esc(q.n)}" aria-label="Quest name" data-fn="gQ" data-i="${i}" data-f="n" maxlength="40"><div class="sub">${(GCAT[q.cat]||GCAT.mind).n} · <label>XP <input class="ginp xs" inputmode="numeric" value="${q.xp}" aria-label="XP for ${esc(q.n)}" data-fn="gQ" data-i="${i}" data-f="xp"></label>${q.src==='steps'?` · <label>target <input class="ginp xs" style="width:76px" inputmode="numeric" value="${q.target||10000}" aria-label="Steps target" data-fn="gQ" data-i="${i}" data-f="target"></label>`:''}</div></div>${H.tog(q.on!==0,'gQTog',`data-i="${i}"`,'Use '+q.n)}${q.src==='tick'&&q.custom?`<button type="button" class="gib" data-act="gQDel" data-i="${i}" aria-label="Delete ${esc(q.n)}">×</button>`:''}</div>`).join('')}
+  <div class="ger"><input class="ginp wide" id="gq-new" placeholder="Add a quest, e.g. 10 pages" maxlength="40" aria-label="New quest"><select class="ginp" id="gq-cat" aria-label="Kind">${Object.entries(GCAT).map(([v,c])=>`<option value="${v}">${c.n}</option>`).join('')}</select><button type="button" class="gmini" data-act="gQAdd">Add</button></div></div>`;
+ const du=G.duos();h+=`<div class="gcard"><div class="gsys" style="color:#FF9CC6">Duo quests (shared)</div>${du.map((q,i)=>`<div class="ger"><span class="gdot" style="background:#FF6FAE"></span><div class="n"><input class="ginp wide" value="${esc(q.n)}" aria-label="Duo quest name" data-fn="gDuoE" data-i="${i}" data-f="n" maxlength="40"><div class="sub">+${q.xp} XP${q.ramp?' · reps climb each chapter':''}</div></div>${H.tog(q.on!==0,'gDuoTog',`data-i="${i}"`,'Use '+q.n)}</div>`).join('')}<div class="ger"><input class="ginp wide" id="gd-new" placeholder="Add a duo quest" maxlength="40" aria-label="New duo quest"><button type="button" class="gmini" data-act="gDuoAdd">Add</button></div></div>`;
+ const st=G.stakes();h+=`<div class="gcard"><div class="gsys" style="color:#FFD166">Stakes (shared)</div>${[['day','Each day'],['week','Each week'],['final','Day 66 prize']].map(([kk,l])=>`<div class="gfld"><label for="gs-${kk}">${l}</label><input class="ginp wide" id="gs-${kk}" value="${esc(st[kk]||'')}" data-fn="gStake" data-k="${kk}" maxlength="70"></div>`).join('')}</div>`;
+ const own=d.deck||[];h+=`<div class="gcard"><div class="gsys" style="color:#FF6FAE">Forfeit deck</div><div class="sub">${GDECK.length} built-in cards plus ${G.deck().length-GDECK.length} added.</div>${own.map((c,i)=>`<div class="ger"><span class="gdot" style="background:${GKIND[c.k].c}"></span><div class="n">${esc(c.n)}</div><button type="button" class="gib" data-act="gDeckDel" data-i="${i}" aria-label="Delete ${esc(c.n)}">×</button></div>`).join('')}<div class="ger"><input class="ginp wide" id="gk-new" placeholder="Add a forfeit card" maxlength="70" aria-label="New forfeit card"><select class="ginp" id="gk-kind" aria-label="Kind">${Object.entries(GKIND).map(([v,x])=>`<option value="${v}">${x.n}</option>`).join('')}</select><button type="button" class="gmini" data-act="gDeckAdd">Add</button></div></div>`;
+ h+=`<div class="gcard"><div class="gsys" style="color:#C7B4FF">Your own quotes</div>${(d.quotes||[]).map((q,i)=>`<div class="ger"><div class="n">${esc(q)}</div><button type="button" class="gib" data-act="gQuoteDel" data-i="${i}" aria-label="Delete quote">×</button></div>`).join('')}<div class="ger"><input class="ginp wide" id="gqt-new" placeholder="A line that keeps you going" maxlength="120" aria-label="New quote"><button type="button" class="gmini" data-act="gQuoteAdd">Add</button></div></div>`;
+ h+=`<a class="gcard" href="#glib"><div class="gsys" style="color:#FFD166">Challenge library</div><div style="font-size:15px;font-weight:600">${G.lib().length} challenges · add your own ›</div></a>`;
+ return gWrap('gedit',h)};
+/* ---------- Meghana's first open ---------- */
+V.gjoin=()=>{const d=G.doc(G.me());return `<div class="ar">${gHead('[System] Challenger detected','WELCOME,<br>'+esc(G.name(G.me()).toUpperCase()),'#7CC8FF')}<div class="sub" style="font-size:14px;color:#E6E1F0">${esc(G.name('c'))} invited you to a 66-day journey. Fill your player file, then seal the contract. You can change anything later.</div><a class="gbtn sky" href="#gplayers">FILL MY PLAYER FILE</a>${d.profile.sealed?'':gContract(G.me())}<a class="gbtn" href="#quests">Go to today's quests</a></div>`};
+/* ---------- rank-up moment ---------- */
+function gRankCheck(){const p=G.me(),d=G.doc(p),rk=G.rank(G.xp(p));if(!d.rankSeen){d.rankSeen=rk.key;G.save();return}if(d.rankSeen===rk.key)return;
+ const order=GTIERS.map(t=>t[0]),ix=r=>{const [t,dv]=r.split('-');return order.indexOf(t)*4+(['IV','III','II','I'].indexOf(dv||'I'))};const up=ix(rk.key)>ix(d.rankSeen);d.rankSeen=rk.key;G.save();if(!up)return;
+ let n=$('#grank');if(!n){n=document.createElement('div');n.id='grank';document.body.appendChild(n)}n.className='grank';n.setAttribute('role','dialog');n.setAttribute('aria-label','Rank up');
+ n.innerHTML=`<div class="gsys" style="color:#FFD166">[System] Rank up</div><div class="gdisp gmet2" style="font-size:48px;line-height:.95">${esc(rk.name.toUpperCase())}</div>${badgeSVG(rk.tier,230,{num:rk.div})}<div style="font-size:17px;font-weight:700;max-width:320px">Every rep is a vote for the person you are becoming.</div><button type="button" class="gbtn gold" data-act="gRankClose" style="width:100%;max-width:360px">CONTINUE</button>`;n.hidden=false}
+/* ---------- actions ---------- */
+const gDay=()=>G.day(G.me(),today(),true);
+ACT.gNoop=()=>{};
+ACT.gDuo=dd=>{const d=gDay();d.duo=d.duo||{};if(d.duo[dd.id])delete d.duo[dd.id];else{d.duo[dd.id]=Date.now();UI.toast('+'+((G.duos().find(q=>q.id===dd.id)||{}).xp||30)+' XP')}G.save();render()};
+ACT.gPDuo=()=>{const d=gDay();if(d.pduo)delete d.pduo;else{d.pduo=Date.now();UI.toast('+30 XP')}G.save();render()};
+ACT.gCh=dd=>{const d=gDay();if(!dd.v)delete d.ch;else{d.ch=dd.v;UI.toast(dd.v==='hard'?'+70 XP · hard mode':'+50 XP')}G.save();render()};
+ACT.gSet=dd=>{const d=gDay();d.sets=d.sets||{};d.sets[dd.id]=(d.sets[dd.id]||0)+1;UI.toast(`${d.sets[dd.id]*10} done`);G.save();render()};
+ACT.gTick=dd=>{const d=gDay();d.t=d.t||{};if(d.t[dd.id])delete d.t[dd.id];else d.t[dd.id]=nowM();G.save();render()};
+ACT.gSugar=dd=>{const p=G.me(),k=today(),d=gDay();if(dd.v==='cheat'&&d.sugar!=='cheat'&&G.cheatsUsed(p,k)>=1){UI.toast('This week\'s cheat meal is already used');return}
+ d.sugar=d.sugar===dd.v?undefined:dd.v;if(!d.sugar)delete d.sugar;if(p==='c'){setDay(k,'sugar',d.sugar==='none'?'none':d.sugar?'had':null)}G.save();render()};
+ACT.gWater=()=>{const p=G.me(),k=today(),v=(G.val(p,k,'water')||0)+250;G.setVal(k,'water',v);UI.toast(`${N(v/1000,2)} L`);render()};
+ACT.gVal=(v,el)=>{const n=num(v);const f=el.dataset.f;if(v.trim()!==''&&(n==null||n<0||(f==='weight'&&(n<25||n>250))||(f==='steps'&&n>100000))){UI.toast('That number does not look right.');render();return}G.setVal(today(),f,v.trim()===''?null:n);render()};
+ACT.gSeal=()=>{const d=G.doc(G.me());d.profile.sealed=today();G.save();UI.toast('Sealed. Day 1 starts '+dShort(G.START));render()};
+ACT.gConf=dd=>{const d=G.doc(G.me());d.forf.conf[dd.k]=Date.now();G.save();UI.toast('Confirmed');render()};
+ACT.gPaid=dd=>{const d=G.doc(G.me());d.forf.paid[dd.k]=Date.now();G.save();UI.toast('Sent for confirmation');render()};
+ACT.gFPick=dd=>{U.gfDraw.pick=+dd.i;render()};
+ACT.gFDraw=()=>{U.gfDraw=null;render()};
+ACT.gFSend=dd=>{const deck=G.deck(),c=deck[U.gfDraw.pick];if(!c)return;const d=G.doc(G.me());d.forf.given[dd.k]={card:{k:c.k,n:c.n,s:c.s||''},t:Date.now()};G.save();UI.toast('Forfeit sent');location.hash='quests'};
+ACT.gFOwn=dd=>{const t=($('#gf-own').value||'').trim();if(!t){UI.toast('Write the forfeit first');return}const d=G.doc(G.me());d.forf.given[dd.k]={card:{k:$('#gf-kind').value||'silly',n:t.slice(0,80),s:'Written by '+G.name(G.me())},t:Date.now()};G.save();UI.toast('Forfeit sent');location.hash='quests'};
+ACT.gMode=dd=>{G.doc(G.me()).mode=dd.v;G.save();render()};
+const gPut=(k,patch)=>{const d=G.doc(G.me()),cur=G.plan(k);d.plan.days[k]={ch:cur.ch,duo:cur.duo,lock:!!cur.lock,...patch,t:Date.now()};G.save()};
+ACT.gShuffle=dd=>{const base=dd.k,lib=G.lib(),cats=['body','move','fuel','rest','mind','bond'];let order=[...cats].sort(()=>Math.random()-.5);order.push(cats[Math.floor(Math.random()*6)]);let prevHard=false;
+ for(let i=0;i<7;i++){const k=E.addDays(base,i);if(k<today())continue;const cur=G.plan(k);if(cur.lock){prevHard=(G.item(cur.ch)||{}).lv===3;continue}const max=G.chap(k)<1?2:prevHard?2:3;
+  const pool=lib.filter(x=>x.cat===order[i]&&x.lv<=max),ch=pool[Math.floor(Math.random()*pool.length)]||lib[0],bp=lib.filter(x=>x.cat==='bond'&&x.id!==ch.id),du=bp[Math.floor(Math.random()*bp.length)];
+  gPut(k,{ch:ch.id,duo:du.id});prevHard=ch.lv===3}
+ UI.toast('Week shuffled');render()};
+ACT.gSwap=dd=>{const k=dd.k,cur=G.plan(k),it=G.item(dd.slot==='ch'?cur.ch:cur.duo),lib=G.lib();if(cur.lock){UI.toast('Unlock the day first');return}const cat=it?it.cat:'body';const pool=lib.filter(x=>x.cat===(dd.slot==='duo'?'bond':cat)&&x.id!==(it&&it.id));const nx=pool[Math.floor(Math.random()*pool.length)];if(!nx)return;gPut(k,{[dd.slot]:nx.id});render()};
+ACT.gLock=dd=>{const cur=G.plan(dd.k);gPut(dd.k,{lock:!cur.lock});render()};
+ACT.gPick=dd=>{U.gpick=U.gpick===dd.id?'':dd.id;if(U.gpick){G.doc(G.me()).mode='choose';UI.toast('Selected. Now tap "Put here" on a day.')}render()};
+ACT.gPlace=dd=>{const it=G.item(U.gpick);if(!it)return;gPut(dd.k,dd.slot==='duo'?{duo:it.id}:{ch:it.id});UI.toast(`${it.n} → ${dShort(dd.k)}`);render()};
+ACT.gApprove=dd=>{const d=G.doc(G.me());if(d.plan.ok[dd.k])delete d.plan.ok[dd.k];else d.plan.ok[dd.k]=Date.now();G.save();render()};
+ACT.gLibAdd=dd=>{const n=($('#gl-n').value||'').trim();if(!n){UI.toast('Name the challenge');return}const d=G.doc(G.me());d.lib.push({id:'u'+Date.now().toString(36),cat:dd.v,n:n.slice(0,60),d:($('#gl-d').value||'').trim().slice(0,90),lv:+$('#gl-lv').value||2});G.save();UI.toast('Added');render()};
+ACT.gLibDel=dd=>{const d=G.doc(G.me());d.lib=d.lib.filter(x=>x.id!==dd.id);G.save();render()};
+ACT.gProf=(v,el)=>{const d=G.doc(G.me()),k=el.dataset.k;if(el.dataset.num!==undefined){const n=num(v);if(v.trim()!==''&&n==null){UI.toast('Type a number');render();return}d.profile[k]=v.trim()===''?null:n}else d.profile[k]=v.trim();G.save();render()};
+ACT.gGoal=dd=>{const p=G.doc(G.me()).profile;p.goals=p.goals||[];p.goals=p.goals.includes(dd.v)?p.goals.filter(g=>g!==dd.v):[...p.goals,dd.v];G.save();render()};
+ACT.gLevel=dd=>{G.doc(G.me()).profile.level=dd.v;G.save();render()};
+ACT.gMeas=(v,el)=>{const p=G.doc(G.me()).profile,k=el.dataset.k,n=num(v);if(v.trim()!==''&&(n==null||n<=0||n>400)){UI.toast('That number does not look right.');render();return}p.meas=p.meas||{};p.meas[k]=p.meas[k]||{};if(v.trim()==='')delete p.meas[k][today()];else p.meas[k][today()]=n;
+ if(G.me()==='m'&&/^Weight/.test(k))G.setVal(today(),'weight',v.trim()===''?null:n);G.save();render()};
+ACT.gMeasAdd=()=>{const t=($('#gm-new').value||'').trim();if(!t)return;const p=G.doc(G.me()).profile;if(!p.measNames.includes(t))p.measNames.push(t.slice(0,24));G.save();render()};
+ACT.gInvite=async()=>{const link=location.origin+location.pathname+'#join='+btoa(JSON.stringify({u:Store.url,k:Store.key,p:'m'}));const txt='Join me on Project 72 Duo: 66 days, starting '+dShort(G.START)+'. '+link;
+ try{if(navigator.share){await navigator.share({title:'Project 72 Duo',text:txt});return}}catch(e){if(e&&e.name==='AbortError')return}
+ try{await navigator.clipboard.writeText(txt);UI.toast('Link copied. Paste it in WhatsApp.')}catch(e){UI.toast('Could not copy the link here.')}};
+const gEditQ=fn=>{const d=G.doc(G.me());if(!d.quests)d.quests=clone(GQDEF[G.me()]);fn(d.quests);G.save();render()};
+ACT.gQ=(v,el)=>gEditQ(qs=>{const q=qs[+el.dataset.i],f=el.dataset.f;if(!q)return;if(f==='n'){if(v.trim())q.n=v.trim().slice(0,40)}else{const n=num(v);if(n==null||n<0||n>(f==='target'?100000:500)){UI.toast('That number does not look right.');return}q[f]=Math.round(n)}});
+ACT.gQTog=dd=>gEditQ(qs=>{const q=qs[+dd.i];if(q)q.on=q.on===0?1:0});
+ACT.gQAdd=()=>{const t=($('#gq-new').value||'').trim();if(!t){UI.toast('Name the quest');return}gEditQ(qs=>qs.push({id:'q'+Date.now().toString(36),n:t.slice(0,40),cat:$('#gq-cat').value||'mind',xp:15,src:'tick',custom:1}))};
+ACT.gQDel=dd=>gEditQ(qs=>qs.splice(+dd.i,1));
+const gEditDuo=fn=>{const d=G.doc(G.me());d.duo=clone(G.duos());fn(d.duo);d.duoT=Date.now();G.save();render()};
+ACT.gDuoE=(v,el)=>gEditDuo(a=>{if(v.trim()&&a[+el.dataset.i])a[+el.dataset.i].n=v.trim().slice(0,40)});
+ACT.gDuoTog=dd=>gEditDuo(a=>{const q=a[+dd.i];if(q)q.on=q.on===0?1:0});
+ACT.gDuoAdd=()=>{const t=($('#gd-new').value||'').trim();if(!t)return;gEditDuo(a=>a.push({id:'d'+Date.now().toString(36),n:t.slice(0,40),cat:'bond',xp:30}))};
+ACT.gStake=(v,el)=>{const d=G.doc(G.me());d.stakes={...G.stakes(),[el.dataset.k]:v.trim().slice(0,70)};d.stakesT=Date.now();G.save();render()};
+ACT.gDeckAdd=()=>{const t=($('#gk-new').value||'').trim();if(!t)return;const d=G.doc(G.me());d.deck.push({k:$('#gk-kind').value||'silly',n:t.slice(0,70),s:''});G.save();render()};
+ACT.gDeckDel=dd=>{const d=G.doc(G.me());d.deck.splice(+dd.i,1);G.save();render()};
+ACT.gQuoteAdd=()=>{const t=($('#gqt-new').value||'').trim();if(!t)return;const d=G.doc(G.me());d.quotes.push(t.slice(0,120));G.save();render()};
+ACT.gQuoteDel=dd=>{const d=G.doc(G.me());d.quotes.splice(+dd.i,1);G.save();render()};
+ACT.gRankClose=()=>{const n=$('#grank');if(n)n.hidden=true};
+/* tabs: Chiruda keeps his log; Meghana's phone shows only the game */
+function gTabs(){const st='<path d="M11 2l2.6 5.6 6 .7-4.5 4.1 1.2 6L11 15.5 5.7 18.4l1.2-6L2.4 8.3l6-.7z"/>';
+ if(Store.me==='m')return[['quests','Quests',st],['gweek','Week','<rect x="3" y="4" width="16" height="15" rx="4"/><path d="M3 9h16M8 2v4M14 2v4"/>'],['gduel','Duel','<path d="M4 18L16 6M6 6l12 12"/>'],['gplayers','Me','<circle cx="11" cy="8" r="3.500"/><path d="M4 19c1-4 4-5.500 7-5.500s6 1.500 7 5.500"/>']];
+ return[['quests','Quests',st],...TABS]}
+const GVIEWS=['quests','gduel','gweek','glib','gjourney','gbadges','gstats','gplayers','gedit','gforfeit','gjoin'];
+for(const v of GVIEWS)if(v!=='quests')PARENT[v]='quests';
 
 </script>
