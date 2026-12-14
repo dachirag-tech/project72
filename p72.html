@@ -248,7 +248,7 @@ html.arena .tabs a.on,.tabs a.on{background:linear-gradient(180deg,#FFB070,#FF7A
 <main id="app"></main>
 <div class="tabs"><nav id="tabs" aria-label="Sections"></nav></div>
 <script>
-const BUILD='14 Dec 2026, 20:52';
+const BUILD='14 Dec 2026, 21:02';
 /* Project 72 analysis engine. Pure functions, no DOM. Runs in the browser and in node for tests. */
 const Engine = (() => {
   'use strict';
@@ -1176,16 +1176,17 @@ function merge(def,v){if(Array.isArray(def)||typeof def!=='object'||def===null)r
 const HOSTED=!!(window.claude&&window.claude.use);
 const timeout=(p,ms)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r({code:'unavailable',message:'timeout'}),ms))]);
 const Store={mode:'loading',col:null,S:clone(DEF),months:{},game:{},me:'c',body:{measures:[],labs:[]},mind:{notes:[],books:[]},demo:false,keep:null,lastSaved:null,err:null,key:null,url:null,offline:false,pending:new Set(),_t:{},_busy:{},_again:{},_days:null,cap:{},
- put(id,data){if(id.startsWith('g_')){this.game[id.slice(2)]=data;return}if(this.me==='m')return;if(id==='settings')this.S=data;else if(id==='body')this.body=merge({measures:[],labs:[]},data);else if(id==='mind')this.mind=merge({notes:[],books:[]},data);else if(id.startsWith('m_'))this.months[id.slice(2)]=merge({days:{}},data)},
+ put(id,data){if(id.startsWith('g_')){this.game[id.slice(2)]=data;return}if(id.startsWith('M.')){if(this.me!=='m')return;id=id.slice(2)}else if(this.me==='m'&&!this._raw)return;if(id==='settings')this.S=data;else if(id==='body')this.body=merge({measures:[],labs:[]},data);else if(id==='mind')this.mind=merge({notes:[],books:[]},data);else if(id.startsWith('m_'))this.months[id.slice(2)]=merge({days:{}},data)},
  docData(id){return id.startsWith('g_')?this.game[id.slice(2)]:id==='settings'?this.S:id==='body'?this.body:id==='mind'?this.mind:this.months[id.slice(2)]},
  loadLocal(){try{const j=JSON.parse(localStorage.getItem('p72')||'null');if(j){this.S=j.S;this.months=j.months||{};this.game=j.game||{};this.body=j.body||this.body;this.mind=j.mind||this.mind}}catch(e){}},
  cache(){if(this.demo)return;try{localStorage.setItem('p72',JSON.stringify({S:this.S,months:this.months,body:this.body,mind:this.mind,game:this.game}))}catch(e){}},
  /* Google Sheet sync: an Apps Script web app. GET returns every document; POST saves one. Plain-text POST avoids a CORS preflight. */
  async api(id,data){const u=this.url;const r=id?await timeout(fetch(u,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({key:this.key,id,data})}),30000):await timeout(fetch(u+(u.includes('?')?'&':'?')+'key='+encodeURIComponent(this.key)+'&t='+Date.now()),30000);return r.json()},
  savePending(){try{localStorage.setItem('p72pending',JSON.stringify([...this.pending]))}catch(e){}},
- allIds(){const g=this.game[this.me]?['g_'+this.me]:[];if(this.me==='m')return g;return['settings','body','mind',...Object.keys(this.months).map(m=>'m_'+m),...g]},
+ ext(id){return this.me==='m'&&!id.startsWith('g_')?'M.'+id:id},
+ allIds(){const g=this.game[this.me]?['g_'+this.me]:[];return['settings','body','mind',...Object.keys(this.months).map(m=>'m_'+m),...g]},
  async pull(){try{const j=await this.api();if(j.error==='unauthorized'){this.err='The sync key on this device no longer matches the one in your Google Sheet script. Enter it again under You.';this.mode='local';return false}if(!j.ok)throw 0;
-   for(const id in j.docs||{})if(!this.pending.has(id)&&j.docs[id]&&(this.me!=='m'||id.startsWith('g_')))this.put(id,j.docs[id]);this.S=merge(DEF,this.S);this._days=null;this.mode='sync';this.offline=false;this.err=null;this.cache();for(const id of this.pending)this.flush(id);return true}
+   for(const id in j.docs||{}){const own=id.startsWith('M.')?id.slice(2):id;if(!this.pending.has(own)&&!this.pending.has(id)&&j.docs[id]&&(this.me==='m'?(id.startsWith('g_')||id.startsWith('M.')):!id.startsWith('M.')))this.put(id,j.docs[id])}this.S=merge(DEF,this.S);this._days=null;this.mode='sync';this.offline=false;this.err=null;this.cache();for(const id of this.pending)this.flush(id);return true}
   catch(e){this.mode='sync';this.offline=true;return false}},
  async init(){const c=window.claude;let db=null,user=null,uid=null;try{this.me=localStorage.getItem('p72player')==='m'?'m':'c'}catch(e){}
   if(!HOSTED){this.loadLocal();this.mode='local';this.S=merge(DEF,this.S);try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
@@ -1201,9 +1202,9 @@ const Store={mode:'loading',col:null,S:clone(DEF),months:{},game:{},me:'c',body:
  day(k,create){const mk=k.slice(0,7),dd=k.slice(8);let m=this.months[mk];if(!m){if(!create)return null;m=this.months[mk]={days:{}}}if(!m.days[dd]&&create)m.days[dd]={};return m.days[dd]||null},
  days(){if(this._days)return this._days;const out=[];for(const mk of Object.keys(this.months).sort()){const ds=this.months[mk].days||{};for(const dd of Object.keys(ds).sort()){const d=ds[dd];if(d&&Object.keys(d).length)out.push({...d,date:mk+'-'+dd})}}return this._days=out},
  touch(k){this._days=null;this.save('m_'+k.slice(0,7))},
- save(id){this._days=null;if(this.demo)return;this.cache();if((this.me==='m'&&!id.startsWith('g_'))||(id.startsWith('g_')&&id!=='g_'+this.me))return;if(this.mode==='sync'){this.pending.add(id);this.savePending()}else if(this.mode!=='cloud')return;clearTimeout(this._t[id]);this._t[id]=setTimeout(()=>this.flush(id),700)},
+ save(id){this._days=null;if(this.demo)return;this.cache();if(id.startsWith('g_')&&id!=='g_'+this.me)return;if(this.mode==='sync'){this.pending.add(id);this.savePending()}else if(this.mode!=='cloud')return;clearTimeout(this._t[id]);this._t[id]=setTimeout(()=>this.flush(id),700)},
  async flush(id,retry){clearTimeout(this._t[id]);this._t[id]=null;if(this.demo||(this.mode!=='cloud'&&this.mode!=='sync'))return;if(this._busy[id]){this._again[id]=1;return}this._busy[id]=1;
-  if(this.mode==='sync'){const data=this.docData(id);try{if(!data)throw 0;const j=await this.api(id,data);if(!j.ok)throw 0;if(!this._again[id]){this.pending.delete(id);this.savePending()}this.lastSaved=Date.now();this.offline=false}catch(e){this.offline=true}
+  if(this.mode==='sync'){const data=this.docData(id);try{if(!data)throw 0;const j=await this.api(this.ext(id),data);if(!j.ok)throw 0;if(!this._again[id]){this.pending.delete(id);this.savePending()}this.lastSaved=Date.now();this.offline=false}catch(e){this.offline=true}
    this._busy[id]=0;if(this._again[id]){this._again[id]=0;this.flush(id)}UI.status();return}
   try{await this.col.doc(id).set(clone(this.docData(id)));this.lastSaved=Date.now();this.err=null}
   catch(e){const code=e&&e.code;if(code==='unavailable'&&!retry){this._busy[id]=0;setTimeout(()=>this.flush(id,1),1500+Math.random()*1500);return}
@@ -1371,7 +1372,7 @@ function render(keepScroll=true){
  try{html=V[v]()}catch(e){console.error(e);html=`<div class="card warn"><div class="t">This screen hit an error</div><div class="sub">${esc(e.message)}</div></div>`}
  const ar=typeof GVIEWS!=='undefined'&&GVIEWS.includes(v);document.documentElement.classList.toggle('arena',ar);$('#app').innerHTML=UI.bannerHtml()+html;UI.tabs();if(ar&&typeof gRankCheck==='function')try{gRankCheck()}catch(e){console.error(e)}{const bb=$('#app .bub'),on=bb&&bb.querySelector('.on');if(on)bb.scrollLeft=Math.max(0,on.offsetLeft-(bb.clientWidth-on.offsetWidth)/2)}for(const i in keep){const n=document.getElementById(i);if(n&&n.value!==keep[i])n.value=keep[i]}if(id){const n=document.getElementById(id);if(n&&n!==document.activeElement&&(n.tagName==='TEXTAREA'||(n.tagName==='INPUT'&&n.type!=='file')))n.focus({preventScroll:true})}window.scrollTo(0,keepScroll?y:0)}
 const TRV=['weight','training','body','habits','mind','streaks','headaches','coach'];
-function route(){let h=(location.hash||'#'+(typeof gTabs==='function'?'quests':'today')).slice(1),sub=false;if(h.startsWith('gforfeit/')){U.gfk=h.slice(9);h='gforfeit'}if(Store.me==='m'&&!(typeof GVIEWS!=='undefined'&&GVIEWS.includes(h)))h='quests';if(TRV.includes(h)){sub=U.trTab!==h;U.trTab=h;h='trends'}else if(h==='switch'){sub=U.logTab!=='day';U.logTab='day';h='log'}const nv=V[h]?h:'today';const changed=nv!==U.view||sub;U.view=nv;if(changed){U.confirm='';U.cx=null;U.pe=null}render(!changed)}
+function route(){let h=(location.hash||'#'+(typeof gTabs==='function'?'quests':'today')).slice(1),sub=false;if(h.startsWith('gforfeit/')){U.gfk=h.slice(9);h='gforfeit'}if(TRV.includes(h)){sub=U.trTab!==h;U.trTab=h;h='trends'}else if(h==='switch'){sub=U.logTab!=='day';U.logTab='day';h='log'}const nv=V[h]?h:'today';const changed=nv!==U.view||sub;U.view=nv;if(changed){U.confirm='';U.cx=null;U.pe=null}render(!changed)}
 document.addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(!el)return;const f=ACT[el.dataset.act];if(f){e.preventDefault();commitActive();f(el.dataset,el)}});
 document.addEventListener('change',e=>{inChange=e.target;try{onChange(e)}finally{inChange=null}});
 document.addEventListener('input',e=>{const ds=e.target.dataset;if(ds&&ds.live&&ACT[ds.live])ACT[ds.live](e.target.value,e.target)});
@@ -1423,16 +1424,15 @@ const MODES=[['normal','Normal'],['maint','Maintenance'],['min','Minimum']];
 V.today=()=>{const k=U.day,d=dayOf(k),t=T(),S=Store.S,isT=k===today(),D=X.D();
  const cal=`<a class="circ av" style="background:var(--card)" href="#calendar" aria-label="Month view"><svg width="20" height="20" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="16" height="15" rx="4"/><path d="M3 9h16M8 13h1M13 13h1"/></svg></a>`;
  let o=head(isT?'Today':DOW[E.weekday(k)]+' '+dShort(k),`${isT?dLong(k)+' · ':''}Day ${dayNo(k)}`,cal)+weekStrip();
- if(!D.length)return o+(typeof dayPlanCard==='function'?dayPlanCard(k):'')+H.card(`<div class="t">Start with one number</div><div class="sub">Type this morning's weight. The targets, trend and projection build up from what you log.</div><a class="btn pri" href="#log">Log today</a><button type="button" class="btn" data-act="demoOn">See it with example data</button>`);
+ if(!D.length)return o+H.card(`<div class="t">Start with one number</div><div class="sub">Type this morning's weight. The targets, trend and projection build up from what you log.</div><a class="btn pri" href="#log">Log today</a><button type="button" class="btn" data-act="demoOn">See it with example data</button>`);
  const tr=X.trend(),rate=E.lossRate(tr,today()),m=E.byDate(D),rd=E.readiness(D,k,X.ST());
  const cl=E.coachLine({readinessToday:rd,verdictNow:E.verdict(rate),yesterdayLogged:!!m[E.addDays(today(),-1)],dayBeforeLogged:!!m[E.addDays(today(),-2)],proteinLeft:d.protein!=null?Math.max(0,t.protein-d.protein):null,daysIn:dayNo(today())});
  const mode=MODES.find(x=>x[0]===(d.mode||'normal'))[1];
  o+=`<div class="rowb" style="justify-content:flex-start"><a class="chip${d.mode&&d.mode!=='normal'?' won':''}" href="#switch" style="color:var(--fg)">${mode} day ▾</a><div class="sub" style="flex:1">${esc(cl.text)}</div></div>`;
- if(typeof dayPlanCard==='function')o+=dayPlanCard(k);
  if(d.mode==='min')o+=H.card(H.ct('Minimum day')+`<div style="font-size:18px;font-weight:600;line-height:1.3">${esc(S.minDay||DEF.minDay)}</div>`+H.kv([['Weigh-in',d.weight!=null?`<span style="color:var(--grn)">done · ${N(d.weight,2)} kg</span>`:'not yet']])+H.sub('Calories, protein, carbs and fat are not counted today. Do only the line above. Tomorrow is a normal day.')+`<a class="btn sm" href="#switch">Change the day type</a>`,{cls:'warn'});
  else o+=H.card(H.ct(d.mode==='maint'?'Maintenance day targets':isT?"Today's targets":'Targets')+(d.mode==='maint'?H.sub(`Eating at your burn today: ${N(TD(d).kcal)} kcal instead of ${N(t.kcal)}. Protein and fat stay the same, carbs go up. No loss planned for today.`):'')+targetRows(d,true)+deficitLine(k,d),{go:'day'});
  if(isRest(k))o+=H.card(`<div class="rowb"><div><b>Rest day</b><div class="sub">Walk your ${N(t.steps)} steps, keep protein and water. No lifting.</div></div>${H.num(d.steps!=null?N(d.steps):'–','STEPS','grn',22)}</div>`);
- const c=S.cards,cards=[];
+ const c={...S.cards,readiness:0,streaks:0,reading:0,phone:0,headaches:0,habits:0},cards=[];
  if(c.weight){const tw=E.trendAt(tr,k),ex=E.scaleExplainer(D,X.ST(),k),i=tr.keys.indexOf(k);cards.push(H.card(H.ct('Weight')+H.sub('Trend')+H.num(tw!=null?N(tw,2):'–','KG','vio')+H.line(i>=0?tr.trend.slice(Math.max(0,i-13),i+1):[],'vio',40)+H.sub(d.weight!=null?`Scale ${N(d.weight,2)}${ex&&ex.gap>=.4?': water':''}`:'Not weighed')+(()=>{const xe=k<=today()?X.exp():null;if(!xe||xe.line[k]==null)return'';const gp=X.expGap(tw,xe.line[k]);return H.sub(`Expected ${N(xe.line[k],2)}`)+(gp?`<div class="sub" style="color:var(--${gp.ok?'grn':'amb'});font-weight:600">${gp.ok?'✓ ':''}${gp.txt}</div>`:'')})(),{go:'weight'}))}
  if(c.readiness)cards.push(H.card(H.ct('Readiness')+H.sub('Sleep, HRV, heart rate')+H.num(rd.score!=null?rd.score:'–','',rd.level==='green'?'grn':rd.level==='red'?'red':'amb')+`<div style="min-height:40px;display:flex;align-items:center">${rd.score!=null?H.pill({green:isRest(k)?'Green · rest day':'Green · train',amber:'Amber · hold back',red:'Red · go light'}[rd.level],rd.level==='green'?'good':rd.level==='red'?'bad':'warnp'):H.pill('No data yet','mute')}</div>`+H.sub(d.sleepH!=null?`Slept ${N(d.sleepH,1)} h${d.hrv?` · HRV ${d.hrv}`:''}`:'Log sleep to score'),{go:'switch'}));
  if(c.steps)cards.push(H.card(H.ct('Steps')+H.sub(`Goal ${N(t.steps)}`)+H.num(N(d.steps),'','vio')+H.track(d.steps/t.steps*100,'vio',8),{go:'trends'}));
@@ -1584,7 +1584,8 @@ const isCardio=name=>{const e=findEx(name,Store.S.customEx);return !!(e&&e.part=
 function exInfo(e,compact){const lv={};groupsOf(e.s).forEach(g=>lv[g]=.4);groupsOf(e.p).forEach(g=>lv[g]=1);
  return `${compact?'':bodyMap(lv,'var(--org)')}<div class="mus"><span class="sub">Main:</span> <b>${esc(musNames(e.p))||'–'}</b>${e.s.length?`<br><span class="sub">Helping:</span> ${esc(musNames(e.s))}`:''}</div>`}
 /* ---------- LOG: every entry on one screen, one bubble per kind of entry ---------- */
-const LOGTABS=[['body','Body'],['food','Food'],['habits','Habits'],['mind','Mind'],['streaks','Streaks'],['headache','Headache'],['day','Day type']];
+/* only what matters: body, food, day type. The private streak is opened from You, on Chiruda's phone only. */
+const LOGTABS=[['body','Body'],['food','Food'],['day','Day type']];
 const logDone=(t,d,k)=>t==='body'?d.weight!=null:t==='food'?d.kcal!=null:t==='train'?!!(d.session&&(d.session.exercises||[]).length):t==='habits'?Object.keys(d.habits||{}).length>0:t==='mind'?X.readToday(k)>0:t==='streaks'?!!d.sugar||(d.loop||[]).length>0:t==='headache'?(d.headaches||[]).length>0:!!(d.mode||(d.tags||[]).length);
 const moreLink=(to,label)=>`<div class="list"><a class="li" href="#${to}"><b>${label}</b><span>›</span></a></div>`;
 ACT.logTab=d=>{U.logTab=d.v;try{localStorage.setItem('p72tab',d.v)}catch(e){}try{history.replaceState(null,'','#log')}catch(e){}render(false)};
@@ -1644,7 +1645,7 @@ function logTrain(k,d){const S=Store.S,P=U.pick;let o='';
  o+=H.card(ses);
 
  return o}
-V.log=()=>{const k=U.day,d=dayOf(k),tab=U.logTab==='all'||LOGTABS.some(t=>t[0]===U.logTab)?U.logTab:'body',all=tab==='all';
+V.log=()=>{const k=U.day,d=dayOf(k),tab=U.logTab==='all'||LOGTABS.some(t=>t[0]===U.logTab)||(U.logTab==='streaks'&&Store.me!=='m')?U.logTab:'body',all=tab==='all';
  let o=head('Log','')+dayNav()+`<nav class="bub" aria-label="What to log">${LOGTABS.map(([v,l])=>`<button type="button" class="${v===tab?'on':''}" data-act="logTab" data-v="${v}" aria-pressed="${v===tab}">${l}${logDone(v,d,k)?'<i role="img" aria-label="logged"></i>':''}</button>`).join('')}</nav>`;
  if(all||tab==='body')o+=logBody(k,d);
  if(all||tab==='food')o+=logFood(k,d);
@@ -1733,7 +1734,7 @@ function verdictCard(go){const tr=X.trend(),rate=E.lossRate(tr,today()),v=E.verd
  return H.card(`<div class="rowb">${H.eb('Are you on track?')}${H.pill(v.label,cls)}</div>`+(rate?H.num(N(Math.abs(rate.kgWeek),2),rate.kgWeek>=0?'KG / WEEK LOST':'KG / WEEK GAINED','vio',34)+H.sub(`${N(rate.pct,2)}% of body weight a week, over the last 14 days. Muscle-safe range is 0.5–1.0%.`)+(()=>{const st=E.strengthTrend(X.D(),today()),k=rate.kgWeek,fall=st&&st.medianPct<-3;const a=k>1||rate.pct>1?'Add 200 kcal a day.':fall?'Your lifts have slipped for two weeks. Add 200 kcal a day.':k<.5?'Add 2,000 steps a day. Leave the food alone.':'Change nothing.';return `<div class="rowb base" style="justify-content:flex-start;gap:8px;border-top:1px solid var(--line);padding-top:10px"><span class="sub">Your two-week rule</span><b>${a}</b></div>`})():H.sub('Weigh in on most mornings for two weeks and your loss rate appears here.')),go?{go}:{})}
 function weightSlice(bk){const tr=X.trend(),ks=[],raw=[],t=[];tr.keys.forEach((k,i)=>{if(k>=bk.from&&k<=bk.to){ks.push(k);raw.push(tr.raw[i]);t.push(tr.trend[i])}});return{ks,raw,t}}
 /* Trends: every "see" screen on one tab, one bubble each */
-const TRTABS=[['overview','Overview'],['weight','Weight'],['body','Body'],['habits','Habits'],['mind','Mind'],['streaks','Streaks'],['headaches','Headaches'],['coach','Coach']];
+const TRTABS=[['overview','Overview'],['weight','Weight'],['body','Body']];
 ACT.trTab=d=>{U.trTab=d.v;try{history.replaceState(null,'','#trends')}catch(e){}render(false)};
 V.trends=()=>{const tab=TRTABS.some(t=>t[0]===U.trTab)?U.trTab:'overview';
  return head('Trends','')+`<nav class="bub" aria-label="What to see">${TRTABS.map(([v,l])=>`<button type="button" class="${v===tab?'on':''}" data-act="trTab" data-v="${v}" aria-pressed="${v===tab}">${l}</button>`).join('')}</nav>`+(tab==='overview'?trendsOverview():V[tab]().replace(/^<header class="sh">[\s\S]*?<\/header>/,''))};
@@ -1829,7 +1830,7 @@ V.you=()=>{const S=Store.S,t=T(),now=X.nowWeight(),st=S.start.weight,g=S.goal.we
  const gl=[[N(t.kcal),'KCAL','calories','blue'],[N(t.protein),'G','protein','org'],[N(t.carbs),'G','carbs','yel'],[N(t.fat),'G','fat','pink'],[N(t.waterMl/1000,1),'L','water','teal'],[N(t.steps),'','steps','vio'],[N(t.sleepH,1),'H','sleep','ind'],[N(g,1),'KG','goal weight','grn'],[N(t.fibre),'G','fibre','mut']];
  o+=H.card(H.ct('Your goals',`<a class="btn sm" href="#goals">Edit</a>`)+`<div class="g3" style="row-gap:14px">${gl.map(([v,u,l,c])=>`<div>${H.num(v,u,c,20)}${H.sub(l)}</div>`).join('')}</div>`);
  o+=H.card(H.ct('Where things are','')+H.kv([['<b>Today</b>','today at a glance'],['<b>Log</b>','type everything, one bubble each'],['<b>Trends</b>','see everything, one bubble each'],['<b>You</b>','goals, options, backup']]));
- o+=H.list([['Goals and options','Targets, lists, rest day, limits','goals']]);
+ o+=H.list([['Goals and options','Targets, lists, rest day, limits','goals'],...(Store.me==='m'?[]:[['Private','Only on this phone',null,'privOpen']])]);
  o+=H.list([['Download full backup','JSON',null,'dlJson'],['Download daily log','CSV',null,'dlCsv'],['Studies behind each rule','','sources'],Store.demo?['Leave example data','',null,'demoOff']:['See example data','not saved',null,'demoOn']]);
  {const th=U.theme||'dark';o+=H.card(H.ct('Appearance','')+`<div class="seg" style="grid-template-columns:repeat(3,1fr)">${[['dark','Dark'],['light','Light'],['auto','Auto']].map(([v,l])=>`<button type="button" class="${v===th?'on':''}" data-act="theme" data-v="${v}" aria-pressed="${v===th}">${l}</button>`).join('')}</div>`+H.sub('Auto follows your iPhone’s light or dark setting. Saved on this phone.'))}
  o+=H.sub(`App version ${BUILD}${window.P72_FROM==='github'?' · updates itself from GitHub':window.P72_FROM?' · saved copy, GitHub not reached':''}`);
@@ -1976,7 +1977,10 @@ V.sources=()=>shead('Studies behind each rule')+H.sub('What each number in the a
  if(!Store.demo)for(const mk in Store.months){let ch=false;const ds=Store.months[mk].days||{};for(const dd in ds)if(fillTotal(ds[dd]))ch=true;if(ch)Store.save('m_'+mk)}
  /* exercises renamed in the built-in list keep one history under the new name */
  for(const mk in Store.months){let ch=false;const ds=Store.months[mk].days||{};for(const dd in ds)for(const x of ((ds[dd].session||{}).exercises||[])){const a=!x.quick&&ALIAS[String(x.name||'').trim().toLowerCase()];if(a){x.name=findEx(a).name;ch=true}}if(ch)Store.save('m_'+mk)}
-if(Store.me==='m'&&!((Store.game.m||{}).profile||{}).name)location.hash='gjoin';
+/* Meghana's own log starts with her own starting values, which she then edits under You → Goals */
+ if(Store.me==='m'&&!Store.S.mInit){const S=Store.S,gp=((Store.game.m||{}).profile)||{};S.profile={...S.profile,name:S.profile.name||gp.name||'Meghana',sex:'female',heightCm:160,age:S.profile.age||29};S.goal={...S.goal,weight:gp.targetW||60,date:'2027-02-18'};S.start={date:S.start.date||'2026-12-15',weight:S.start.weight&&S.start.weight!==80?S.start.weight:65};
+  S.targets={...S.targets,kcal:1500,protein:90,carbs:160,fat:45,waterMl:2500,steps:10000};if(S.dp)S.dp.on=0;S.mInit=1;Store.save('settings')}
+ if(Store.me==='m'&&!((Store.game.m||{}).profile||{}).name)location.hash='gjoin';
  /* the other player's progress: fetched again every minute while the app is open */
  setInterval(()=>{if(Store.mode==='sync'&&!document.hidden&&!isField(document.activeElement)&&!Store.pending.size)Store.pull().then(()=>render())},60000);
 window.addEventListener('hashchange',route);document.addEventListener('visibilitychange',()=>{if(document.hidden){commitActive();Store.flushAll()}else{Store.retryPending();if(Store.mode==='sync'&&!Store.pending.size)Store.pull().then(()=>render())}});window.addEventListener('online',()=>Store.retryPending());
@@ -2258,7 +2262,7 @@ const G={
   if(!raw)return null;if(G._oc[p]&&G._oc[p].raw===raw)return G._oc[p].d;const d=merge(GPDEF,raw);G._oc[p]={raw,d};return d},
  has:p=>!!G.doc(p)&&(p===G.me()||!!(G.doc(p).profile.name||Object.keys(G.doc(p).days).length)),
  save(){Store.save('g_'+G.me())},
- name(p){const d=G.doc(p);return(d&&d.profile.name)||(p==='c'?(Store.S.profile.name||'Chiruda'):'Meghana')},
+ name(p){const d=G.doc(p);return(d&&d.profile.name)||(p===G.me()&&Store.S.profile.name)||(p==='c'?'Chiruda':'Meghana')},
  title(p){const d=G.doc(p);return(d&&d.profile.title)||(p==='c'?'The Iron Doctor':'The Heart Specialist')},
  dayNo(k){return E.diffDays(G.START,k)+1},
  inCamp(k){const n=G.dayNo(k);return n>=1&&n<=G.DAYS},
@@ -2274,12 +2278,14 @@ const G={
  deck(){const out=GDECK.map(r=>({k:r[0],n:r[1],s:r[2]}));for(const p of['c','m']){const d=G.doc(p);if(d)for(const x of d.deck||[])out.push({...x,own:p})}return out},
  day(p,k,create){const d=G.doc(p);if(!d)return{};if(!d.days[k]){if(!create)return{};d.days[k]={}}return d.days[k]},
  /* numbers: Chiruda's come from his Project 72 log, Meghana's from her game file */
- val(p,k,f){if(p==='c'){const d=dayOf(k);return{steps:d.steps,water:d.waterMl,weight:d.weight,kcal:d.kcal,protein:d.protein}[f]??null}const v=(G.day(p,k).v||{})[f];return v??null},
- setVal(k,f,v){const p=G.me();if(p==='c'){setDay(k,{water:'waterMl',steps:'steps',weight:'weight'}[f]||f,v);return}const d=G.day(p,k,true);d.v=d.v||{};if(v==null)delete d.v[f];else d.v[f]=v;G.save()},
- target(p,k,q){const d=G.doc(p);if(q.src==='steps')return q.target||(p==='m'?d.profile.steps:10000)||10000;if(q.src==='water')return p==='c'?T().waterMl:Math.round((+d.profile.water||2500));
-  if(q.src==='kcal')return T().kcal;if(q.src==='protein')return T().protein;if(q.src==='sets')return q.ramp?G.reps(q.ramp,p,k):(q.target||50);return q.target||null},
- lightsDue(p,k){if(p==='c'&&typeof DPX!=='undefined'&&Store.S.dp&&Store.S.dp.on)return DPX.bed(k);const s=G.doc(p).profile.sleep||'23:00';return hmBed?hmBed(s):1380},
- sugar(p,k){const g=G.day(p,k).sugar;if(g)return g;if(p==='c'){const s=dayOf(k).sugar;return s==='none'?'none':s==='had'?'had':null}return null},
+ /* numbers: your own come from your own log; the other player's from the copy their phone keeps in their game file */
+ val(p,k,f){if(p===G.me()){const d=dayOf(k);return{steps:d.steps,water:d.waterMl,weight:d.weight,kcal:d.kcal,protein:d.protein}[f]??null}const v=(G.day(p,k).v||{})[f];return v??null},
+ setVal(k,f,v){setDay(k,{water:'waterMl',steps:'steps',weight:'weight'}[f]||f,v)},
+ tg(p){if(p===G.me()){const t=T();return{kcal:t.kcal,protein:t.protein,waterMl:t.waterMl,steps:t.steps}}const d=G.doc(p);return(d&&d.tg)||{kcal:1800,protein:120,waterMl:3000,steps:10000}},
+ target(p,k,q){const tg=G.tg(p);if(q.src==='steps')return q.target||tg.steps||10000;if(q.src==='water')return tg.waterMl||3000;
+  if(q.src==='kcal')return tg.kcal;if(q.src==='protein')return tg.protein;if(q.src==='sets')return q.ramp?G.reps(q.ramp,p,k):(q.target||50);return q.target||null},
+ lightsDue(p,k){const s=(G.doc(p)||{profile:{}}).profile.sleep||'23:00';return hmBed(s)},
+ sugar(p,k){const g=G.day(p,k).sugar;if(g)return g;if(p===G.me()){const s=dayOf(k).sugar;return s==='none'?'none':s==='had'?'had':null}return null},
  strict(){const a=G.doc('c'),b=G.doc('m');const pick=[a,b].filter(x=>x&&x.sugarStrictT).sort((x,y)=>y.sugarStrictT-x.sugarStrictT)[0];return pick?!!pick.sugarStrict:false},
  sugarOK(p,k){const s=G.sugar(p,k);return s==='none'||(s==='cheat'&&!G.strict())},
  sugar66(p){const o={ok:0,slips:0,cheats:0,cells:[]};if(!G.has(p))return o;const t=today();for(let i=0;i<G.DAYS;i++){const k=E.addDays(G.START,i);if(k>t){o.cells.push('');continue}const s=G.sugar(p,k),okd=G.sugarOK(p,k);if(okd)o.ok++;if(s==='had'||(s==='cheat'&&G.strict()))o.slips++;if(s==='cheat')o.cheats++;o.cells.push(okd?(s==='cheat'?'cheat':'ok'):s?'slip':k<t?'none':'today')}return o},
@@ -2292,7 +2298,7 @@ const G={
   else if(q.src==='weight'){v=G.val(p,k,'weight');done=v!=null;part=done?1:0;txt=done?`${N(v,1)} kg logged`:'Not yet'}
   else if(q.src==='sets'){const s=(G.day(p,k).sets||{})[q.id]||0;v=s*10;part=Math.min(1,v/t);done=v>=t;txt=`${v} of ${t}`}
   else if(q.src==='sugar'){const s=G.sugar(p,k);done=s==='none'||s==='cheat';part=done?1:0;txt=s==='cheat'?'Cheat meal used':s==='had'?'Had sugar':s==='none'?'Sugar-free':'Tick at night'}
-  else if(q.src==='lights'){const tk=(G.day(p,k).t||{})[q.id];let dp=false;if(p==='c'&&typeof DPX!=='undefined'){const r=DPX.rec(k,'off');dp=!!r&&(r.s==='on'||r.s==='late')}done=!!tk||dp;part=done?1:0;txt=`By ${fmtM(G.lightsDue(p,k))}`}
+  else if(q.src==='lights'){const tk=(G.day(p,k).t||{})[q.id];done=!!tk;part=done?1:0;txt=`By ${fmtM(G.lightsDue(p,k))}`}
   else{done=!!(G.day(p,k).t||{})[q.id];part=done?1:0;txt=q.d||''}
   const half=!done&&q.src==='steps'&&part>=.75;return{done,part,t,v,txt,xp:done?q.xp:half?Math.round(q.xp/2):0,half}},
  /* challenge of the day and the planned duo extra: the newer of the two players' plans wins */
@@ -2323,7 +2329,7 @@ const G={
   for(let k=G.START;k<=end&&G.inCamp(k);k=E.addDays(k,1)){const d=G.day(p,k);if((d.duo||{}).burpees)o.burpees+=G.reps('burpees',p,k);o.squats+=((d.sets||{}).squats||0)*10;o.steps+=G.val(p,k,'steps')||0;if(G.sugarOK(p,k))o.sugar++;
    if(G.good(p,k))o.days++;const oth=G.day(p==='c'?'m':'c',k);if((d.duo||{}).walk&&(oth.duo||{}).walk)o.walks++;if(G.good('c',k)&&G.good('m',k))o.team++;const lq=G.quests(p).find(q=>q.src==='lights');if(lq&&G.qs(p,k,lq).done)o.lights++}
   o.paid=Object.keys(G.doc(p).forf.paid).length;return o},
- weightLost(p){if(p==='c'){const D=X.D().filter(d=>d.weight!=null&&d.date>=E.addDays(G.START,-3));if(D.length<2)return null;return Math.round((D[0].weight-D[D.length-1].weight)*10)/10}
+ weightLost(p){if(p===G.me()){const D=X.D().filter(d=>d.weight!=null&&d.date>=E.addDays(G.START,-3));if(D.length<2)return null;return Math.round((D[0].weight-D[D.length-1].weight)*10)/10}
   const ds=Object.keys(G.doc(p).days).sort().map(k=>G.doc(p).days[k].v&&G.doc(p).days[k].v.weight).filter(v=>v!=null);if(ds.length<2)return null;return Math.round((ds[0]-ds[ds.length-1])*10)/10},
  stats(p){const cats={body:[0,0],fuel:[0,0],rest:[0,0],mind:[0,0],bond:[0,0],move:[0,0]};const end=today();
   for(let i=0;i<7;i++){const k=E.addDays(end,-i);if(!G.inCamp(k))continue;for(const q of G.quests(p).filter(q=>q.on!==0)){const c=cats[q.cat]||cats.mind;c[1]++;c[0]+=G.qs(p,k,q).part}
@@ -2374,7 +2380,7 @@ V.quests=()=>{const p=G.me(),o=G.other(),k=today(),d=G.doc(p),n=G.dayNo(k),xp=G.
  for(const q of G.duos().filter(x=>x.on!==0)){const on=!!(dd.duo||{})[q.id],oo=!!(od.duo||{})[q.id],nm=q.ramp?`${G.reps(q.ramp,p,k)} ${q.n.toLowerCase()}`:q.n;
   h+=`<div class="gq">${gIc('bond',q.id==='burpees'?'bolt':q.id==='talk'?'chat':'bond')}<div class="tx"><div class="nm">${esc(nm)}</div><div class="mt">${G.has(o)?`You ${on?'✓':'·'} · ${esc(G.name(o))} ${oo?'✓':'not yet'}`:'Tick when done'}</div></div><span class="gxp">+${q.xp}</span>${gTick(on,'gDuo',`data-id="${q.id}"`,q.n)}</div>`}
  const pd=G.item(pl.duo);if(pd){const on=!!dd.pduo,oo=!!od.pduo;h+=`<div class="gq" style="border-color:rgba(255,111,174,.35)">${gIc('bond')}<div class="tx"><div class="nm">${esc(pd.n)}</div><div class="mt">Today's extra from the week plan${G.has(o)?` · ${esc(G.name(o))} ${oo?'✓':'not yet'}`:''}</div></div><span class="gxp">+30</span>${gTick(on,'gPDuo','',pd.n)}</div>`}
- h+=`<div class="rowb ghd"><h2 class="gdisp">Your quests</h2><span class="sub">${p==='c'?'From your Project 72 log':'Tap to log'}</span></div>`;
+ h+=`<div class="rowb ghd"><h2 class="gdisp">Your quests</h2><span class="sub">Fills in from your log</span></div>`;
  for(const q of G.quests(p).filter(x=>x.on!==0))h+=gQuestRow(p,k,q);
  const st=G.streak(p),cl=1-G.cheatsUsed(p,k);
  h+=`<div class="g3">${gStat(G.teamStreak(),'team streak','#FF9A4D')}${gStat(`${st.shields}/2`,'shields','#7CC8FF')}${gStat(Math.max(0,cl),'cheat meal left','#6CF5BB')}</div>`;
@@ -2391,8 +2397,8 @@ function gQuestRow(p,k,q){const s=G.qs(p,k,q),cat=q.cat;let right='';
  else if(q.src==='sugar'){const sv=G.sugar(p,k);right=`<div style="display:flex;gap:6px">${gTick(sv==='none','gSugar','data-v="none"','No sugar today')}</div>`}
  else if(q.src==='water')right=`<button type="button" class="gtk" data-act="gWater" aria-label="Add 250 ml water" style="font-size:11px;font-weight:800;flex-direction:column;line-height:1">+250<br>ml</button>`;
  else if(q.src==='lights'||q.src==='tick')right=gTick(s.done,'gTick',`data-id="${q.id}"`,q.n);
- else if(q.src==='steps'&&p!=='c')right=`<input class="ginp" inputmode="numeric" aria-label="Steps so far" placeholder="steps" value="${s.v??''}" data-fn="gVal" data-f="steps">`;
- else if(q.src==='weight'&&p!=='c')right=`<input class="ginp" inputmode="decimal" aria-label="Weight in kg" placeholder="kg" value="${s.v??''}" data-fn="gVal" data-f="weight">`;
+ else if(q.src==='steps')right=`<input class="ginp" inputmode="numeric" aria-label="Steps so far" placeholder="steps" value="${s.v??''}" data-fn="gVal" data-f="steps">`;
+ else if(q.src==='weight')right=`<input class="ginp" inputmode="decimal" aria-label="Weight in kg" placeholder="kg" value="${s.v??''}" data-fn="gVal" data-f="weight">`;
  else right=`<span class="gxp">+${q.xp}</span>${s.done?gTick(true,'gNoop','',q.n+' done'):''}`;
  const extra=q.src==='sugar'?`<button type="button" class="gmini" data-act="gSugar" data-v="cheat">Cheat meal</button><button type="button" class="gmini" data-act="gSugar" data-v="had">Had sugar</button>`:'';
  const nm=q.src==='sets'?`${s.t} ${q.n.toLowerCase()}`:q.n;
@@ -2495,9 +2501,12 @@ V.gplayers=()=>{const me=G.me(),o=G.other(),vp=U.gpv&&G.doc(U.gpv)?U.gpv:me;let 
  h+=`<div class="gcard"><div class="gsys" style="color:#FF9CC6">Name and goals</div>${ed?fld('name','Name',pr.name||G.name(vp),'maxlength="30" data-text')+fld('title','Title',pr.title||G.title(vp),'maxlength="30" data-text'):''}
   <div style="display:flex;flex-wrap:wrap;gap:8px">${['Lose fat','Get toned','More energy','Get stronger','Better sleep','Build stamina','Feel confident'].map((g,i)=>{const on=(pr.goals||[]).includes(g),c=Object.values(GCAT)[i%6];return ed?`<button type="button" class="gchip2${on?' on':''}" data-act="gGoal" data-v="${esc(g)}" aria-pressed="${on}" style="${on?`background:linear-gradient(180deg,${c.c2},${c.c});color:#111;box-shadow:0 3px 0 ${c.d}`:''}">${g}</button>`:on?`<span class="gchip2 on" style="background:linear-gradient(180deg,${c.c2},${c.c});color:#111">${g}</span>`:''}).join('')}${!ed&&!(pr.goals||[]).length?'<span class="sub">No goals picked yet</span>':''}</div>
   ${fld('targetW','Target weight, kg',pr.targetW,'inputmode="decimal" data-num')}${fld('why','Why I\'m doing this',pr.why,'maxlength="120" data-text')}</div>`;
- const names=pr.measNames||[],meas=pr.meas||{};
- h+=`<div class="gcard"><div class="rowb"><div class="gsys" style="color:#7CF0C0">Measurements</div><span class="sub">Update every Sunday</span></div><table class="gmt"><thead><tr><th scope="col" style="width:34%">What</th><th scope="col" style="width:22%;text-align:right">First</th><th scope="col" style="width:22%;text-align:right">Now</th><th scope="col" style="width:22%;text-align:right">Change</th></tr></thead><tbody>${names.map(nm=>{let ent=Object.entries(meas[nm]||{}).sort((a,b)=>a[0]<b[0]?-1:1);if(vp==='c'&&/^Weight/.test(nm)){const D=X.D().filter(x=>x.weight!=null&&x.date>=E.addDays(G.START,-3));ent=D.map(x=>[x.date,x.weight])}const f=ent[0],l=ent[ent.length-1],ch=f&&l&&ent.length>1?l[1]-f[1]:null;return `<tr><th scope="row">${esc(nm)}</th><td style="text-align:right">${f?N(f[1],1):'–'}</td><td style="text-align:right">${l?N(l[1],1):'–'}</td><td style="text-align:right;color:${ch==null?'#A9A6B8':ch<=0?'#6CF5BB':'#FF8E88'}">${ch==null?'–':(ch>0?'+':'')+N(ch,1)}</td></tr>`}).join('')}</tbody></table>
-  ${ed?`<div class="sub">Today's numbers (${dShort(today())}):</div><div class="g2">${names.filter(nm=>!(vp==='c'&&/^Weight/.test(nm))).map((nm,i)=>`<div class="gfld"><label for="gm-${i}">${esc(nm)}</label><input class="ginp wide" id="gm-${i}" inputmode="decimal" value="${(meas[nm]||{})[today()]??''}" data-fn="gMeas" data-k="${esc(nm)}"></div>`).join('')}</div><div style="display:flex;gap:8px"><input class="ginp wide" id="gm-new" placeholder="Add a measurement, e.g. Neck, cm" maxlength="24" aria-label="New measurement name"><button type="button" class="gmini" data-act="gMeasAdd">Add</button></div>${vp==='c'?'<div class="sub">Your weight comes from your Project 72 log.</div>':''}`:''}</div>`;
+ /* measurements: the same ones logged under Trends → Body, so there is one place to type them */
+ const ms=(vp===me?Store.body.measures:(d.meas||[])).slice().sort((x,y)=>x.date<y.date?-1:1),f0=ms[0],l0=ms[ms.length-1];
+ const wts=vp===me?X.D().filter(x=>x.weight!=null).map(x=>[x.date,x.weight]):Object.keys(d.days).sort().map(k=>[k,(d.days[k].v||{}).weight]).filter(x=>x[1]!=null);
+ const rows=[['Weight, kg',wts[0]&&wts[0][1],wts.length>1?wts[wts.length-1][1]:null],...MEAS.map(([k,l])=>[l+', cm',f0&&f0[k],ms.length>1&&l0?l0[k]:null])];
+ h+=`<div class="gcard"><div class="rowb"><div class="gsys" style="color:#7CF0C0">Measurements</div><span class="sub">${ms.length?'Last '+dShort(l0.date):'None yet'}</span></div><table class="gmt"><thead><tr><th scope="col" style="width:34%">What</th><th scope="col" style="width:22%;text-align:right">First</th><th scope="col" style="width:22%;text-align:right">Now</th><th scope="col" style="width:22%;text-align:right">Change</th></tr></thead><tbody>${rows.map(([nm,f,l])=>{const ch=f!=null&&l!=null?l-f:null;return `<tr><th scope="row">${esc(nm)}</th><td style="text-align:right">${f!=null?N(f,1):'–'}</td><td style="text-align:right">${l!=null?N(l,1):'–'}</td><td style="text-align:right;color:${ch==null?'#A9A6B8':ch<=0?'#6CF5BB':'#FF8E88'}">${ch==null?'–':(ch>0?'+':'')+N(ch,1)}</td></tr>`}).join('')}</tbody></table>
+  ${ed?`<a class="gbtn jade" href="#body">ADD MEASUREMENTS</a><div class="sub">Weight goes in Log → Body. Waist, hips and the rest go in Trends → Body.</div>`:''}</div>`;
  h+=`<div class="gcard"><div class="gsys" style="color:#FFD166">Daily targets</div>${ed?`<div class="gfld"><span class="sub">Level (sets reps)</span><div class="gseg2">${[['beginner','Beginner'],['regular','Regular'],['fit','Fit']].map(([v,l])=>`<button type="button" class="${(pr.level||'regular')===v?'on':''}" data-act="gLevel" data-v="${v}">${l}</button>`).join('')}</div></div>`:`<div class="gkv"><span>Level</span><b>${esc(pr.level||'regular')}</b></div>`}
   <div class="gkv"><span>Today's reps</span><b>${G.reps('burpees',vp,today())} burpees · ${G.reps('squats',vp,today())} squats</b></div>
   ${vp==='m'?fld('steps','Steps target',pr.steps,'inputmode="numeric" data-num')+fld('water','Water, ml',pr.water,'inputmode="numeric" data-num')+fld('wake','Wake time',pr.wake,'type="time" data-text')+fld('sleep','Lights off by',pr.sleep,'type="time" data-text'):`<div class="gkv"><span>Food, water, steps</span><b>From your Project 72 targets</b></div>`}
@@ -2537,7 +2546,7 @@ ACT.gCh=dd=>{const d=gDay();if(!dd.v)delete d.ch;else{d.ch=dd.v;UI.toast(dd.v===
 ACT.gSet=dd=>{const d=gDay();d.sets=d.sets||{};d.sets[dd.id]=(d.sets[dd.id]||0)+1;UI.toast(`${d.sets[dd.id]*10} done`);G.save();render()};
 ACT.gTick=dd=>{const d=gDay();d.t=d.t||{};if(d.t[dd.id])delete d.t[dd.id];else d.t[dd.id]=nowM();G.save();render()};
 ACT.gSugar=dd=>{const p=G.me(),k=today(),d=gDay();if(dd.v==='cheat'&&d.sugar!=='cheat'&&G.cheatsUsed(p,k)>=1){UI.toast('This week\'s cheat meal is already used');return}
- d.sugar=d.sugar===dd.v?undefined:dd.v;if(!d.sugar)delete d.sugar;if(p==='c'){setDay(k,'sugar',d.sugar==='none'?'none':d.sugar?'had':null)}G.save();render()};
+ d.sugar=d.sugar===dd.v?undefined:dd.v;if(!d.sugar)delete d.sugar;setDay(k,'sugar',d.sugar==='none'?'none':d.sugar?'had':null);G.save();render()};
 ACT.gWater=()=>{const p=G.me(),k=today(),v=(G.val(p,k,'water')||0)+250;G.setVal(k,'water',v);UI.toast(`${N(v/1000,2)} L`);render()};
 ACT.gVal=(v,el)=>{const n=num(v);const f=el.dataset.f;if(v.trim()!==''&&(n==null||n<0||(f==='weight'&&(n<25||n>250))||(f==='steps'&&n>100000))){UI.toast('That number does not look right.');render();return}G.setVal(today(),f,v.trim()===''?null:n);render()};
 ACT.gSeal=()=>{const d=G.doc(G.me());d.profile.sealed=today();G.save();UI.toast('Sealed. Day 1 starts '+dShort(G.START));render()};
@@ -2586,9 +2595,14 @@ ACT.gQuoteAdd=()=>{const t=($('#gqt-new').value||'').trim();if(!t)return;const d
 ACT.gQuoteDel=dd=>{const d=G.doc(G.me());d.quotes.splice(+dd.i,1);G.save();render()};
 ACT.gStrict=()=>{const d=G.doc(G.me());d.sugarStrict=!G.strict();d.sugarStrictT=Date.now();G.save();UI.toast(d.sugarStrict?'Strict: cheat meals now break the run':'One cheat meal a week allowed');render()};
 ACT.gRankClose=()=>{const n=$('#grank');if(n)n.hidden=true};
+/* your numbers, targets and measurements are copied into your game file whenever you log, so the other phone can show them */
+function gMirror(k){if(Store.demo||!Store.game)return;const me=G.me(),g=G.doc(me),d=dayOf(k);if(!G.inCamp(k)&&k<E.addDays(G.START,-7))return;const v={};for(const [f,src] of [['steps','steps'],['water','waterMl'],['weight','weight'],['kcal','kcal'],['protein','protein']])if(d[src]!=null)v[f]=d[src];
+ const gd=G.day(me,k,true);gd.v=v;if(d.sugar==='none'||d.sugar==='had'){if(gd.sugar!=='cheat')gd.sugar=d.sugar}g.tg=G.tg(me);G.save()}
+{const _t=Store.touch.bind(Store),_s=Store.save.bind(Store);Store.touch=k=>{_t(k);try{gMirror(k)}catch(e){console.error(e)}};
+ Store.save=id=>{_s(id);try{if(id==='body'||id==='settings'){const g=G.doc(G.me());g.meas=Store.body.measures.slice(-30);g.tg=G.tg(G.me());_s('g_'+G.me())}}catch(e){console.error(e)}}}
+ACT.privOpen=()=>{U.logTab='streaks';location.hash='log';render()};
 /* tabs: Chiruda keeps his log; Meghana's phone shows only the game */
 function gTabs(){const st='<path d="M11 2l2.6 5.6 6 .7-4.5 4.1 1.2 6L11 15.5 5.7 18.4l1.2-6L2.4 8.3l6-.7z"/>';
- if(Store.me==='m')return[['quests','Quests',st],['gweek','Week','<rect x="3" y="4" width="16" height="15" rx="4"/><path d="M3 9h16M8 2v4M14 2v4"/>'],['gduel','Duel','<path d="M4 18L16 6M6 6l12 12"/>'],['gplayers','Me','<circle cx="11" cy="8" r="3.500"/><path d="M4 19c1-4 4-5.500 7-5.500s6 1.500 7 5.500"/>']];
  return[['quests','Quests',st],...TABS]}
 const GVIEWS=['quests','gduel','gweek','glib','gjourney','gbadges','gstats','gplayers','gedit','gforfeit','gjoin'];
 for(const v of GVIEWS)if(v!=='quests')PARENT[v]='quests';
