@@ -836,7 +836,15 @@ DX.oth=['Other diagnosis','','','','fev dri uri slp br',['Age-appropriate home d
 const hm=t=>{const d=new Date(t);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
 const dxOf=x=>{x=String(x||'').toLowerCase();const f=[['bron','bronchiol'],['asth','wheez|asthma'],['age','gastro|diarrh|loose'],['deng','dengue'],['feb','seizure'],['uti','urinary|uti'],['ent','enteric|typhoid'],['jau','jaundice'],['lrti','pneumon|lrti|respiratory'],['viral','viral|fever']].find(a=>new RegExp(a[1]).test(x));return f?f[0]:'oth'};
 const mkds=p=>{const k=dxOf(p.dx),f=p.checks[0]||{},ad=p.admT||f.t||Date.now();return {c:{uhid:'',parent:'',phone:'',addr:'',allergy:'',ht:'',bg:'',adm:iso(new Date(ad)),admt:hm(ad),dis:iso(new Date()),dist:'',doc:L.docs[0]},dx:k,dxt:DX[k][0].toLowerCase()==String(p.dx||'').toLowerCase()?'':String(p.dx||''),prov:'',cmp:JSON.parse(JSON.stringify(p.cmp0||[])),tx:[],ts:[],sis:{},dv:{},av:{t:f.temp??'',hr:f.hr??'',rr:f.rr??'',sp:f.spo2??'',bp:f.sbp?f.sbp+'/'+f.dbp:'',crt:'',grbs:''},nut:'',ex:[],hist:[],proc:[],aff:'',comp:'',compt:'',cond:'',extra:'',meds:[],adv:DX[k][5].join('\n'),wn:ws(DX[k][4]),rev:'',imm:'',vac:'',course:null,by:'',ready:'',kn:false,say:'',hpi:'',whom:'',appr:''}};
-function bindp(p){if(!p.ds)p.ds=mkds(p);s=p.ds;cur=p;const a=String(p.ageTxt||'').match(/([\d.]+)\s*(day|month|year)/i),l=p.checks[p.checks.length-1]||{};
+const J=JSON.stringify;let base='',svT='';
+function live(){if(mini||!cur)return 0;const l=P.find(x=>x.id==cur.id);if(!l||l===cur)return 0;
+ if(l.ds&&J(s)==base&&J(l.ds)!=base){cur=l;s=l.ds;base=J(s);return 1}
+ l.ds=s;cur=l;try{persist()}catch(e){}return 0}
+function svState(){const e=root&&root.getElementById('svd');if(!e||!cur)return;let m;
+ try{if(!ONLINE)m=['Saved on this device','#1E7A45'];else if(sy.err||!navigator.onLine)m=['Saved on this device only. It will go to the other phones when the internet is back.','#8A5200'];else if(synced[cur.id]==J(cur)){if(!svT)svT=nowt();base=J(s);m=['Saved on all devices at '+svT,'#1E7A45']}else{svT='';m=['Saving…','#5B6478']}}catch(e){m=['Saved on this device','#1E7A45']}
+ e.textContent='● '+m[0];e.style.color=m[1]}
+setInterval(()=>{try{if(mini||!root||!cur||view.name!='ds')return;if(live()){const f=root.activeElement;if(!f||!/INPUT|TEXTAREA|SELECT/.test(f.tagName))draw()}svState()}catch(e){}},1000);
+function bindp(p){if(!p.ds)p.ds=mkds(p);s=p.ds;cur=p;base=J(s);svT='';const a=String(p.ageTxt||'').match(/([\d.]+)\s*(day|month|year)/i),l=p.checks[p.checks.length-1]||{};
  Object.assign(s.c,{name:p.name,sex:p.sex,kg:String(p.kg??''),bed:p.bed,age:a?a[1]:String(p.ageTxt||''),unit:a?a[2].toLowerCase()+'s':''});
  ['uhid','parent','phone','addr','allergy'].forEach(k=>{if(!s.c[k]&&p[k])s.c[k]=p[k]});if(!s.cmp.length&&p.cmp0&&p.cmp0.length&&!s.by)s.cmp=JSON.parse(JSON.stringify(p.cmp0));
  if(!s.appr)s.dv={t:l.temp??'',hr:l.hr??'',rr:l.rr??'',sp:l.spo2??''}}
@@ -1057,10 +1065,10 @@ const lists=()=>`<section class="sc"><div class="pad"><p class="nt" style="paddi
 function draw(){if(mini){$('#app').innerHTML=`<div class="sc" style="margin:0;box-shadow:none;border:1.5px solid #D6D7D2"><div class="ch" style="--c:#3457D5"><i></i><b>Complaints</b><button class="plus" data-a="pk:cmp">+ Add</button></div>${s.cmp.map((x,i)=>`<div class="r"><span class="rn">${esc(cmpL(x.k)[0])}</span><input class="n" data-m="cmp.${i}.d" value="${esc(x.d)}" inputmode="numeric" aria-label="Days of ${esc(cmpL(x.k)[0])}"><span class="u">days</span>${X('rm:cmp:'+i,cmpL(x.k)[0])}</div>`).join('')||none('If known. It can be added or changed later.')}</div>`;return}
  const z=$('#pv')?.dataset.z,T=[['n','1 Sister'],['d','2 Doctor'],['s','3 Print']];if(doc())T.push(['l','Lists']);if(tab=='l'&&!doc())tab='n';
  const body=tab=='n'?nurse():tab=='d'?doctor():tab=='s'?sum():lists();
- $('#app').innerHTML=`${s.appr?`<section class="sc okb" style="margin-top:0">Approved by ${esc(s.apprBy||'')} at ${s.appr}. Any change removes the approval.</section>`:''}<div class="tabs" role="tablist">${T.map(([k,l])=>`<button role="tab" data-a="tab:${k}" aria-selected="${tab==k}">${l}</button>`).join('')}</div>
+ $('#app').innerHTML=`<div class="sc" style="margin-top:0;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 16px"><span id="svd" style="flex:1;font-size:14px;font-weight:600"></span><button class="btn" data-a="svnow">Save now</button></div>${s.appr?`<section class="sc okb" style="margin-top:0">Approved by ${esc(s.apprBy||'')} at ${s.appr}. Any change removes the approval.</section>`:''}<div class="tabs" role="tablist">${T.map(([k,l])=>`<button role="tab" data-a="tab:${k}" aria-selected="${tab==k}">${l}</button>`).join('')}</div>
  ${lock()?`<section class="sc"><p class="em" style="padding-top:14px">Only a doctor can change this part. Choose your name on the first screen with your PIN.</p></section><fieldset disabled>${body}</fieldset>`:body}
  <div class="bar"><div id="left">${left()}</div><button data-a="${tab=='n'?'tab:d':tab=='s'?(s.appr?'save':'appr'):'tab:s'}">${tab=='n'?"Doctor's part":tab=='s'?(s.appr?'Print summary':'Approve'):'See the print'}</button></div>`;
- if(tab=='s'){if(z)$('#pv').dataset.z=z;pages()}save()}
+ if(tab=='s'){if(z)$('#pv').dataset.z=z;pages()}svState();save()}
 const left=()=>{const t=todo().filter(x=>tab=='s'||tab=='l'||x[0]==tab).length;return `<b>${tab=='s'&&s.appr?'Approved '+s.appr:t?t+' left':'All filled'}</b>${tab=='n'?"Sister's part":tab=='d'?"Doctor's part":'Whole summary'}`};
 const setp=(p,v)=>{const a=p.split('.'),l=a.pop();let o=s;a.forEach(k=>o=o[k]);o[l]=v};
 const setdx=k=>{s.dx=k;s.adv=DX[k][5].join('\n');s.wn=ws(DX[k][4])};
@@ -1084,7 +1092,7 @@ const A={tab:go,strok:()=>{DSL.strOk=!DSL.strOk},norm:()=>['General','Hydration'
 const flash=(b,m)=>{const t=b.textContent;b.textContent=m;setTimeout(()=>b.isConnected&&(b.textContent=t),2200)};
 const closePk=()=>{pk=null;sheet();draw()};
 function printIt(k){const f=document.createElement('iframe');f.style.cssText='position:fixed;left:-9999px;top:0;width:210mm;height:20px;border:0';f.srcdoc=fileHtml(k);f.onload=()=>setTimeout(()=>{try{f.contentWindow.focus();f.contentWindow.print()}catch(e){}setTimeout(()=>f.remove(),120000)},800);document.body.appendChild(f)}
-const H_click=(async e=>{const t=e.target;
+const H_click=(async e=>{live();const t=e.target;
  if(pk){const i=t.closest('[data-pk]'),c=t.closest('[data-pc]');
   if(i){s.appr='';if(!doc())s.by=who();PK[pk.k].tog(i.dataset.pk);const y=$('#pkl').scrollTop;plist();$('#pkl').scrollTop=y}
   else if(c){pk.cat=c.dataset.pc;plist();$('#pkl').scrollTop=0}
@@ -1093,6 +1101,7 @@ const H_click=(async e=>{const t=e.target;
   return}
  const jb=t.closest('#out [data-j]');if(jb&&!t.closest('[data-a]')){const [jt,jx]=jb.dataset.j.split(':');tab=jt;draw();$('#s-'+jx)?.scrollIntoView({block:'start'});return}
  const b=t.closest('[data-a]');if(!b)return;const [a,k,x,y]=b.dataset.a.split(':');
+ if(a=='svnow'){try{persist();doSync()}catch(er){}return flash(b,'Saving…')}
  if(a=='pk'){if(lock())return;pk={k,q:'',cat:''};return sheet()}
  if(a=='copy'){try{await navigator.clipboard.writeText($('#out').innerText);flash(b,'Copied')}catch{flash(b,'Could not copy')}return}
  if(a=='save'||a=='savek'){if(!s.appr)return flash(b,doc()?'Approve first':'Doctor must approve first');return printIt(a=='savek')}
@@ -1100,14 +1109,14 @@ const H_click=(async e=>{const t=e.target;
  if(!['tab','kid','zoom'].includes(a)&&lock())return;if(a=='appr'&&!doc())return flash(b,'Only a doctor can approve');
  A[a](k,x,y);if(!['tab','kid','zoom','appr','ready','strok'].includes(a)){s.appr='';if(!doc())s.by=who()}draw()});
 const H_key=(e=>{if(pk&&e.key=='Escape')closePk()});
-const H_input=(e=>{const t=e.target,p=t.dataset.m;
+const H_input=(e=>{live();svT='';const t=e.target,p=t.dataset.m;
  if(t.id=='pkq'){pk.q=t.value;return plist()}
  if(!p||t.tagName=='SELECT'||p=='ledit'||p=='lsel'||lock())return;setp(p,t.value);s.appr='';if(!doc())s.by=who();save();
  const mm=p.match(/^meds\.(\d+)\.dose$/);if(mm&&$('#mi'+mm[1]))$('#mi'+mm[1]).textContent=minfo(s.meds[mm[1]]);
  const tm=p.match(/^ts\.(\d+)\.rows\.(\d+)\.(\w+)$/);if(tm)delete s.ts[tm[1]].rows[tm[2]].ok?.[tm[3]];t.classList.toggle('miss',t.classList.contains('miss')&&!t.value);
  if(mini)return;
  if(p=='course')s.base=course();if(tab=='s'){clearTimeout(pages.t);pages.t=setTimeout(pages,250)}$('#left').innerHTML=left()});
-const H_change=(e=>{const t=e.target,p=t.dataset.m;if(lock())return;
+const H_change=(e=>{live();svT='';const t=e.target,p=t.dataset.m;if(lock())return;
  if(t.dataset.sis){s.sis[t.dataset.sis]=t.checked;s.appr='';if(!doc())s.by=who();return draw()}
  if('kn' in t.dataset){s.kn=t.checked;return draw()}
  if(!p)return;
