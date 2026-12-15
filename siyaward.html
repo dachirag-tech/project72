@@ -610,8 +610,15 @@ function applyCfg(d){const arr=(a,b)=>{if(Array.isArray(b)){a.length=0;a.push(..
  for(const [a,b] of [[HR,d.HR],[BP,d.BP],[RR,d.RR],[DXS,d.DXS],[FL,d.FL],[DONE,d.DONE],[BEDS,d.BEDS]])arr(a,b);
  const who=S.nurse;Object.assign(S,d.S||{});S.nurse=who;Object.assign(DTH,d.DTH||{});Object.assign(HOSP,d.HOSP||{});Object.assign(WARM,d.WARM||{});obj(STR,d.STR);obj(DPK,d.DPK);obj(DSL,d.DSL)}
 const QUIET=['ds','pin','who','check','io','admit','msg','settings','dose','discharge','fever','emergency','print','who'];
+function ub(b,l,s){b=b||[];l=l||[];s=s||[];const bt=new Map(b.map(x=>[x.t,x])),st=new Map(s.map(x=>[x.t,x])),lt=new Map(l.map(x=>[x.t,x])),o=[];
+ l.forEach(x=>{if(bt.has(x.t)&&!st.has(x.t))return;o.push(st.has(x.t)?m3(bt.get(x.t),x,st.get(x.t)):x)});s.forEach(x=>{if(!lt.has(x.t)&&!bt.has(x.t))o.push(x)});return o.sort((a,c)=>a.t-c.t)}
+function m3(b,l,s){const J=JSON.stringify;if(J(l)==J(b))return s;if(J(s)==J(b)||J(s)==J(l))return l;
+ if(Array.isArray(l)&&Array.isArray(s)&&[...l,...s].every(x=>x&&typeof x=='object'&&typeof x.t=='number'))return ub(Array.isArray(b)?b:[],l,s);
+ if(l&&s&&typeof l=='object'&&typeof s=='object'&&!Array.isArray(l)&&!Array.isArray(s)){const r={};new Set([...Object.keys(l),...Object.keys(s)]).forEach(k=>{const v=m3(b&&typeof b=='object'?b[k]:undefined,l[k],s[k]);if(v!==undefined)r[k]=v});return r}
+ return l}
 async function doSync(){if(!ONLINE||sy.busy)return;sy.busy=true;
- try{const J=JSON.stringify,dirty=P.filter(x=>J(x)!=synced[x.id]),sent={};dirty.forEach(x=>sent[x.id]=J(x));
+ try{const JJ=JSON.stringify;if(P.some(x=>synced[x.id]&&JJ(x)!=synced[x.id])){try{const q=await call({a:'pull',rm:[],by:S.nurse,tok:docS&&docS.name==S.nurse?docS.tok:'',patients:[],gone:[],settings:null});
+  (q.patients||[]).forEach(sp=>{const x=P.find(y=>y.id==sp.id);if(!x||!synced[x.id]||JJ(x)==synced[x.id]||JJ(sp)==synced[x.id])return;const m=m3(JSON.parse(synced[x.id]),JSON.parse(JJ(x)),sp);Object.keys(x).forEach(k=>delete x[k]);Object.assign(x,m)})}catch(e){}}const J=JSON.stringify,dirty=P.filter(x=>J(x)!=synced[x.id]),sent={};dirty.forEach(x=>sent[x.id]=J(x));
   const cs=J(cfgOf()),sendCfg=isDoc()&&lastCfg!=null&&cs!=lastCfg,g=goneIds.slice(),rm=rmIds.slice();
   const d=await call({a:dirty.length||sendCfg||g.length||rm.length?'push':'pull',rm,by:S.nurse,tok:docS&&docS.name==S.nurse?docS.tok:'',patients:dirty,gone:g,settings:sendCfg?cs:null});
   if(d.docExpired){docS=null;saveDoc()}
@@ -759,7 +766,7 @@ const plus=(d,n)=>{const x=pd(d);x.setDate(x.getDate()+n);return iso(x)};
 /* ---------- lists with wording for the course ---------- */
 const CMP={fever:['Fever','fever'],cough:['Cough','cough'],cold:['Cold','cold'],fast:['Fast breathing','fast breathing'],wheeze:['Noisy breathing','noisy breathing'],vomit:['Vomiting','vomiting'],loose:['Loose stools','loose stools'],feed:['Not feeding well','poor feeding'],urine:['Passing less urine','reduced urine output'],belly:['Stomach pain','abdominal pain'],ache:['Headache or body pain','headache and body pain'],fit:['Fits','seizures'],rash:['Rash','rash'],bleed:['Bleeding','bleeding'],burn:['Pain while passing urine','pain while passing urine'],yellow:['Yellow skin or eyes','yellowish discolouration of the skin and eyes'],dull:['Very sleepy or dull','lethargy']};
 const NP=['negative','positive'];
-const TS={cbc:['CBC',[['hb','Hb','g/dL'],['tlc','Total count','/mm³'],['plt','Platelets','lakh/mm³']]],crp:['CRP',[['v','Result','mg/L']]],dg:['Dengue test',[['ns','NS1','',NP],['igm','IgM','',NP],['igg','IgG','',NP]]],xr:['Chest X-ray',[['v','Report','']],1],ue:['Urine routine',[['v','Report','']],1],uc:['Urine culture',[['v','Report','']],1],el:['Electrolytes',[['na','Sodium','mEq/L'],['k','Potassium','mEq/L'],['cl','Chloride','mEq/L']]],rbs:['Blood sugar',[['v','Result','mg/dL']]],bil:['Bilirubin',[['t','Total','mg/dL'],['d','Direct','mg/dL']]],bc:['Blood culture',[['v','Report','']],1],ty:['Typhoid test',[['v','Result','',NP]]],mp:['Malaria test',[['v','Result','',NP]]],rft:['Kidney test',[['u','Urea','mg/dL'],['c','Creatinine','mg/dL']]],lft:['Liver enzymes',[['a','SGOT','U/L'],['b','SGPT','U/L']]],us:['Ultrasound abdomen',[['v','Report','']],1]};
+const TS={cbc:['CBC',[['hb','Hb','g/dL'],['tlc','Total count','/mm³'],['plt','Platelets','']]],crp:['CRP',[['v','Result','mg/L']]],dg:['Dengue test',[['ns','NS1','',NP],['igm','IgM','',NP],['igg','IgG','',NP]]],xr:['Chest X-ray',[['v','Report','']],1],ue:['Urine routine',[['v','Report','']],1],uc:['Urine culture',[['v','Report','']],1],el:['Electrolytes',[['na','Sodium','mEq/L'],['k','Potassium','mEq/L'],['cl','Chloride','mEq/L']]],rbs:['Blood sugar',[['v','Result','mg/dL']]],bil:['Bilirubin',[['t','Total','mg/dL'],['d','Direct','mg/dL']]],bc:['Blood culture',[['v','Report','']],1],ty:['Typhoid test',[['v','Result','',NP]]],mp:['Malaria test',[['v','Result','',NP]]],rft:['Kidney test',[['u','Urea','mg/dL'],['c','Creatinine','mg/dL']]],lft:['Liver enzymes',[['a','SGOT','U/L'],['b','SGPT','U/L']]],us:['Ultrasound abdomen',[['v','Report','']],1]};
 /* system: [[what prints, words for the course]] */
 const EX={General:[['Alert and active','alert'],['Sick looking','ill-looking'],['Lethargic','lethargic'],['Irritable','irritable'],['Pallor','pale'],['Icterus','jaundiced']],
 Hydration:[['No dehydration','no signs of dehydration'],['Some dehydration','signs of some dehydration'],['Severe dehydration','signs of severe dehydration']],
@@ -827,7 +834,7 @@ bron:{tx:[['Oxygen and other care','Oxygen'],['Nebulisation','NEB 3% SALINE']],m
 asth:{tx:[['Nebulisation','NEB LEVOLIN'],['Nebulisation','NEB BUDECORT'],['Oxygen and other care','Oxygen']],meds:[['Wheeze and nebulisation','LEVOLIN INHALER',''],['Wheeze and nebulisation','BUDECORT 100 INHALER','']]},
 feb:{tx:[IV],meds:[PC]},uti:{tx:[[AB,'INJ CEFTRIAXONE'],IV],meds:[['Antibiotics','TAXIM O FORTE DRY SYS','7']]},
 ent:{tx:[[AB,'INJ CEFTRIAXONE'],IV],meds:[['Antibiotics','TAXIM O FORTE DRY SYS','7'],PC]},jau:{tx:[['Oxygen and other care','Phototherapy']],meds:[]}};
-const RNG={'cbc.hb':[3,22],'cbc.tlc':[500,100000],'cbc.plt':[.05,10],'el.na':[100,180],'el.k':[1.5,9],'el.cl':[60,140],'rft.u':[2,300],'rft.c':[.1,15],'bil.t':[.1,40],'bil.d':[0,30],'rbs.v':[10,900]};
+const RNG={'cbc.hb':[3,22],'cbc.tlc':[500,100000],'cbc.plt':[.05,2000000],'el.na':[100,180],'el.k':[1.5,9],'el.cl':[60,140],'rft.u':[2,300],'rft.c':[.1,15],'bil.t':[.1,40],'bil.d':[0,30],'rbs.v':[10,900]};
 /* Kannada for the parents' sheet. Needs a Kannada reader's check */
 const KN={'Plenty of fluids and small, frequent home meals':'ಹೆಚ್ಚು ನೀರು ಮತ್ತು ದ್ರವ ಆಹಾರ ಕೊಡಿ; ಮನೆಯ ಊಟವನ್ನು ಸ್ವಲ್ಪ ಸ್ವಲ್ಪವಾಗಿ ಆಗಾಗ ಕೊಡಿ','Continue breastfeeding (if < 2 y)':'ಎದೆಹಾಲು ಕೊಡುವುದನ್ನು ಮುಂದುವರಿಸಿ','Complete the full course of medicines':'ಔಷಧಿಯ ಪೂರ್ತಿ ಕೋರ್ಸ್ ಮುಗಿಸಿ; ಮಧ್ಯದಲ್ಲಿ ನಿಲ್ಲಿಸಬೇಡಿ','Keep away from smoke and dust':'ಹೊಗೆ ಮತ್ತು ಧೂಳಿನಿಂದ ಮಗುವನ್ನು ದೂರವಿಡಿ','Small, frequent feeds; continue breastfeeding':'ಸ್ವಲ್ಪ ಸ್ವಲ್ಪವಾಗಿ ಆಗಾಗ ಹಾಲು ಕೊಡಿ; ಎದೆಹಾಲು ಮುಂದುವರಿಸಿ','Saline nose drops before feeds':'ಹಾಲು ಕೊಡುವ ಮೊದಲು ಮೂಗಿಗೆ ಸಲೈನ್ ಹನಿ ಹಾಕಿ','Keep away from smoke and anyone with a cold':'ಹೊಗೆ ಮತ್ತು ನೆಗಡಿ ಇರುವವರಿಂದ ಮಗುವನ್ನು ದೂರವಿಡಿ','Hand washing before handling the baby':'ಮಗುವನ್ನು ಮುಟ್ಟುವ ಮೊದಲು ಕೈ ತೊಳೆಯಿರಿ','Age-appropriate home diet, plenty of fluids':'ವಯಸ್ಸಿಗೆ ತಕ್ಕ ಮನೆಯ ಊಟ ಮತ್ತು ಹೆಚ್ಚು ನೀರು ಕೊಡಿ','Use the inhaler with spacer exactly as shown':'ತೋರಿಸಿದ ರೀತಿಯಲ್ಲೇ ಸ್ಪೇಸರ್ ಜೊತೆ ಇನ್‌ಹೇಲರ್ ಬಳಸಿ','Do not stop the inhaler without asking':'ವೈದ್ಯರನ್ನು ಕೇಳದೆ ಇನ್‌ಹೇಲರ್ ನಿಲ್ಲಿಸಬೇಡಿ','Avoid smoke, dust and strong smells':'ಹೊಗೆ, ಧೂಳು ಮತ್ತು ತೀಕ್ಷ್ಣ ವಾಸನೆಗಳಿಂದ ದೂರವಿಡಿ','ORS after each loose stool':'ಪ್ರತಿ ಬಾರಿ ಭೇದಿ ಆದ ನಂತರ ಓಆರ್‌ಎಸ್ ಕೊಡಿ','Continue breastfeeding and age-appropriate home diet':'ಎದೆಹಾಲು ಮತ್ತು ವಯಸ್ಸಿಗೆ ತಕ್ಕ ಮನೆಯ ಊಟ ಮುಂದುವರಿಸಿ','Complete the zinc course':'ಜಿಂಕ್ ಔಷಧಿಯ ಪೂರ್ತಿ ಕೋರ್ಸ್ ಮುಗಿಸಿ','Avoid packed juice, cold drinks and outside food':'ಪ್ಯಾಕೆಟ್ ಜ್ಯೂಸ್, ತಂಪು ಪಾನೀಯ ಮತ್ತು ಹೊರಗಿನ ತಿಂಡಿ ಕೊಡಬೇಡಿ','Hand washing after toilet and before food':'ಶೌಚದ ನಂತರ ಮತ್ತು ಊಟದ ಮೊದಲು ಕೈ ತೊಳೆಯಿರಿ','Plenty of fluids: ORS, tender coconut, soups':'ಹೆಚ್ಚು ದ್ರವ ಕೊಡಿ: ಓಆರ್‌ಎಸ್, ಎಳನೀರು, ಸೂಪ್','Only paracetamol for fever; no ibuprofen or aspirin':'ಜ್ವರಕ್ಕೆ ಪ್ಯಾರಾಸಿಟಮಾಲ್ ಮಾತ್ರ ಕೊಡಿ; ಐಬುಪ್ರೊಫೆನ್ ಅಥವಾ ಆಸ್ಪಿರಿನ್ ಕೊಡಬೇಡಿ','Rest; use a mosquito net':'ವಿಶ್ರಾಂತಿ ಕೊಡಿ; ಸೊಳ್ಳೆ ಪರದೆ ಬಳಸಿ','Repeat blood count on the date advised':'ಹೇಳಿದ ದಿನ ರಕ್ತ ಪರೀಕ್ಷೆ ಮತ್ತೆ ಮಾಡಿಸಿ','Paracetamol for fever only in the dose written':'ಜ್ವರಕ್ಕೆ ಪ್ಯಾರಾಸಿಟಮಾಲ್ ಅನ್ನು ಬರೆದ ಪ್ರಮಾಣದಲ್ಲಿ ಮಾತ್ರ ಕೊಡಿ','Rest at home until well':'ಗುಣವಾಗುವವರೆಗೆ ಮನೆಯಲ್ಲಿ ವಿಶ್ರಾಂತಿ ಕೊಡಿ','During a fit: turn the child to one side, put nothing in the mouth':'ಫಿಟ್ಸ್ ಬಂದಾಗ ಮಗುವನ್ನು ಒಂದು ಬದಿಗೆ ಮಲಗಿಸಿ; ಬಾಯಿಗೆ ಏನನ್ನೂ ಹಾಕಬೇಡಿ','A fit lasting more than 5 minutes: come at once':'ಫಿಟ್ಸ್ 5 ನಿಮಿಷಕ್ಕಿಂತ ಹೆಚ್ಚು ಇದ್ದರೆ ತಕ್ಷಣ ಆಸ್ಪತ್ರೆಗೆ ಬನ್ನಿ','Age-appropriate home diet':'ವಯಸ್ಸಿಗೆ ತಕ್ಕ ಮನೆಯ ಊಟ ಕೊಡಿ','Plenty of fluids; do not hold urine for long':'ಹೆಚ್ಚು ನೀರು ಕೊಡಿ; ಮೂತ್ರವನ್ನು ಹೆಚ್ಚು ಹೊತ್ತು ತಡೆಯಲು ಬಿಡಬೇಡಿ','Bring the urine culture report at review':'ಮರುಭೇಟಿಗೆ ಬರುವಾಗ ಮೂತ್ರ ಕಲ್ಚರ್ ವರದಿ ತನ್ನಿ','Soft home-cooked food and boiled water':'ಮನೆಯಲ್ಲಿ ಮಾಡಿದ ಮೃದು ಆಹಾರ ಮತ್ತು ಕುದಿಸಿ ಆರಿಸಿದ ನೀರು ಕೊಡಿ','Avoid outside / street food':'ಹೊರಗಿನ ಮತ್ತು ಬೀದಿ ಬದಿಯ ತಿಂಡಿ ಕೊಡಬೇಡಿ','Complete the full course even after fever stops':'ಜ್ವರ ನಿಂತ ನಂತರವೂ ಔಷಧಿಯ ಪೂರ್ತಿ ಕೋರ್ಸ್ ಮುಗಿಸಿ','Breastfeed every 2 to 3 hours, day and night':'ಹಗಲು ರಾತ್ರಿ ಪ್ರತಿ 2 ರಿಂದ 3 ಗಂಟೆಗೊಮ್ಮೆ ಎದೆಹಾಲು ಕೊಡಿ','Do not depend on sunlight to treat jaundice':'ಕಾಮಾಲೆಗೆ ಬಿಸಿಲನ್ನು ಚಿಕಿತ್ಸೆ ಎಂದು ನಂಬಬೇಡಿ','Repeat bilirubin on the date advised':'ಹೇಳಿದ ದಿನ ಬಿಲಿರುಬಿನ್ ಪರೀಕ್ಷೆ ಮತ್ತೆ ಮಾಡಿಸಿ'};
 const KI={'After food':'ಊಟದ ನಂತರ','Before food':'ಊಟದ ಮೊದಲು','If fever, 6 hours apart':'ಜ್ವರ ಇದ್ದರೆ ಮಾತ್ರ; 6 ಗಂಟೆ ಅಂತರ ಇರಲಿ','If vomiting':'ವಾಂತಿ ಇದ್ದರೆ ಮಾತ್ರ','After each loose stool':'ಪ್ರತಿ ಭೇದಿಯ ನಂತರ','With spacer':'ಸ್ಪೇಸರ್ ಜೊತೆ','At bedtime':'ಮಲಗುವ ಮೊದಲು','Mixed in 1 litre of water':'1 ಲೀಟರ್ ನೀರಿನಲ್ಲಿ ಕಲಸಿ'};
@@ -835,22 +842,22 @@ const KI={'After food':'ಊಟದ ನಂತರ','Before food':'ಊಟದ ಮೊ�
 DX.oth=['Other diagnosis','','','','fev dri uri slp br',['Age-appropriate home diet','Complete the full course of medicines']];SETS.oth={tx:[],meds:[]};
 const hm=t=>{const d=new Date(t);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
 const dxOf=x=>{x=String(x||'').toLowerCase();const f=[['bron','bronchiol'],['asth','wheez|asthma'],['age','gastro|diarrh|loose'],['deng','dengue'],['feb','seizure'],['uti','urinary|uti'],['ent','enteric|typhoid'],['jau','jaundice'],['lrti','pneumon|lrti|respiratory'],['viral','viral|fever']].find(a=>new RegExp(a[1]).test(x));return f?f[0]:'oth'};
-const mkds=p=>{const k=dxOf(p.dx),f=p.checks[0]||{},ad=p.admT||f.t||Date.now();return {c:{uhid:'',parent:'',phone:'',addr:'',allergy:'',ht:'',bg:'',adm:iso(new Date(ad)),admt:hm(ad),dis:iso(new Date()),dist:'',doc:L.docs[0]},dx:k,dxt:DX[k][0].toLowerCase()==String(p.dx||'').toLowerCase()?'':String(p.dx||''),prov:'',cmp:JSON.parse(JSON.stringify(p.cmp0||[])),tx:[],ts:[],sis:{},dv:{},av:{t:f.temp??'',hr:f.hr??'',rr:f.rr??'',sp:f.spo2??'',bp:f.sbp?f.sbp+'/'+f.dbp:'',crt:'',grbs:''},nut:'',ex:[],hist:[],proc:[],aff:'',comp:'',compt:'',cond:'',extra:'',meds:[],adv:DX[k][5].join('\n'),wn:ws(DX[k][4]),rev:'',imm:'',vac:'',course:null,by:'',ready:'',kn:false,say:'',hpi:'',whom:'',appr:''}};
-const J=JSON.stringify;let base='',svT='';
-function live(){if(mini||!cur)return 0;const l=P.find(x=>x.id==cur.id);if(!l||l===cur)return 0;
- if(l.ds&&J(s)==base&&J(l.ds)!=base){cur=l;s=l.ds;base=J(s);return 1}
- l.ds=s;cur=l;try{persist()}catch(e){}return 0}
+const mkds=p=>{const k=dxOf(p.dx),f=p.checks[0]||{},ad=p.admT||f.t||Date.now();return {c:{uhid:'',parent:'',phone:'',addr:'',allergy:'',ht:'',bg:'',adm:iso(new Date(ad)),admt:hm(ad),dis:'',dist:'',doc:L.docs[0]},dx:k,dxt:DX[k][0].toLowerCase()==String(p.dx||'').toLowerCase()?'':String(p.dx||''),prov:'',cmp:JSON.parse(JSON.stringify(p.cmp0||[])),tx:[],ts:[],sis:{},dv:{},av:{t:f.temp??'',hr:f.hr??'',rr:f.rr??'',sp:f.spo2??'',bp:f.sbp?f.sbp+'/'+f.dbp:'',crt:'',grbs:''},nut:'',ex:[],hist:[],proc:[],aff:'',comp:'',compt:'',cond:'',extra:'',meds:[],adv:DX[k][5].join('\n'),wn:ws(DX[k][4]),rev:'',imm:'',vac:'',course:null,by:'',ready:'',kn:false,say:'',hpi:'',whom:'',appr:''}};
+const J=JSON.stringify,AUTO=['name','sex','kg','bed','age','unit'],today=()=>iso(new Date());let lastC='null',svT='',dirtyU=0;
+function dview(p){const d=JSON.parse(J(p.ds||mkds(p))),a=String(p.ageTxt||'').match(/([\d.]+)\s*(day|month|year)/i),l=p.checks[p.checks.length-1]||{};
+ Object.assign(d.c,{name:p.name,sex:p.sex,kg:String(p.kg??''),bed:p.bed,age:a?a[1]:String(p.ageTxt||''),unit:a?a[2].toLowerCase()+'s':''});
+ ['uhid','parent','phone','addr','allergy'].forEach(k=>{if(!d.c[k]&&p[k])d.c[k]=p[k]});if(!(d.cmp&&d.cmp.length)&&p.cmp0&&p.cmp0.length&&!d.by)d.cmp=JSON.parse(J(p.cmp0));
+ if(!d.c.dis)d.c.dis=today();if(!d.appr||!d.dv)d.dv={t:l.temp??'',hr:l.hr??'',rr:l.rr??'',sp:l.spo2??''};return d}
+function commit(){if(mini||!cur)return;const o=JSON.parse(J(s));AUTO.forEach(k=>delete o.c[k]);if(!o.appr){delete o.dv;if(o.c.dis==today()&&!(cur.ds&&cur.ds.c&&cur.ds.c.dis))delete o.c.dis}const j=J(o);if(j==lastC)return;cur.ds=o;lastC=j}
+function live(){if(mini||!cur)return 0;const l=P.find(x=>x.id==cur.id);if(!l)return 0;cur=l;if(J(l.ds||null)!=lastC){s=dview(l);lastC=J(l.ds||null);return 1}return 0}
 function svState(){const e=root&&root.getElementById('svd');if(!e||!cur)return;let m;
- try{if(!ONLINE)m=['Saved on this device','#1E7A45'];else if(sy.err||!navigator.onLine)m=['Saved on this device only. It will go to the other phones when the internet is back.','#8A5200'];else if(synced[cur.id]==J(cur)){if(!svT)svT=nowt();base=J(s);m=['Saved on all devices at '+svT,'#1E7A45']}else{svT='';m=['Saving…','#5B6478']}}catch(e){m=['Saved on this device','#1E7A45']}
+ try{if(!ONLINE)m=['Saved on this device','#1E7A45'];else if(sy.err||!navigator.onLine)m=['Saved on this device only. It will go to the other phones when the internet is back.','#8A5200'];else if(synced[cur.id]==J(cur)){if(!svT)svT=nowt();m=['Saved on all devices at '+svT,'#1E7A45']}else{svT='';m=['Saving…','#5B6478']}}catch(e){m=['Saved on this device','#1E7A45']}
  e.textContent='● '+m[0];e.style.color=m[1]}
 setInterval(()=>{try{if(mini||!root||!cur||view.name!='ds')return;if(live()){const f=root.activeElement;if(!f||!/INPUT|TEXTAREA|SELECT/.test(f.tagName))draw()}svState()}catch(e){}},1000);
-function bindp(p){if(!p.ds)p.ds=mkds(p);s=p.ds;cur=p;base=J(s);svT='';const a=String(p.ageTxt||'').match(/([\d.]+)\s*(day|month|year)/i),l=p.checks[p.checks.length-1]||{};
- Object.assign(s.c,{name:p.name,sex:p.sex,kg:String(p.kg??''),bed:p.bed,age:a?a[1]:String(p.ageTxt||''),unit:a?a[2].toLowerCase()+'s':''});
- ['uhid','parent','phone','addr','allergy'].forEach(k=>{if(!s.c[k]&&p[k])s.c[k]=p[k]});if(!s.cmp.length&&p.cmp0&&p.cmp0.length&&!s.by)s.cmp=JSON.parse(JSON.stringify(p.cmp0));
- if(!s.appr)s.dv={t:l.temp??'',hr:l.hr??'',rr:l.rr??'',sp:l.spo2??''}}
+function bindp(p){cur=p;s=dview(p);lastC=J(p.ds||null);svT=''}
 let mini=0;const doc=()=>{try{return isDoc()}catch(e){return false}},lock=()=>!mini&&(tab=='d'||tab=='l')&&!doc(),who=()=>S.nurse||'';
 let s=null,cur=null,root=null,pt=0, tab='n', kidOpen=0, ai={}, lsel='meds', pk=null, useAI=false;
-const save=()=>{if(mini)return;clearTimeout(pt);pt=setTimeout(()=>{try{persist()}catch(e){}},600)};
+const save=()=>{if(mini)return;if(dirtyU){dirtyU=0;commit()}clearTimeout(pt);pt=setTimeout(()=>{try{persist()}catch(e){}},600)};
 
 /* ---------- look-ups that also accept items typed by the user ---------- */
 const cmpL=k=>CMP[k]||[k.slice(2),k.slice(2).toLowerCase()];
@@ -989,6 +996,9 @@ const doctor=()=>
 /* ---------- the printed sheet ---------- */
 const mk=(v,t='')=>String(v??'').trim()?esc(v):t?`<mark>${t}</mark>`:'';
 const bx=(on,t)=>`${on?'☑':'☐'} ${t}`;
+function invbrief(){const SH={hb:'Hb',tlc:'TC',plt:'Platelets'};
+ return s.ts.map(x=>{const T=tsL(x.k),rows=[...x.rows].sort((a,b)=>(a.d||'').localeCompare(b.d||'')),parts=rows.map(r=>{const v=T[1].map(f=>{const raw=String(r[f[0]]??'').trim();if(!raw)return '';const n=isN(raw)?num(raw)+(x.k!='cbc'&&f[2]&&f[2][0]!='/'?' '+f[2]:''):raw.toLowerCase();return T[1].length>1?(SH[f[0]]||f[1])+' '+n:n}).filter(Boolean).join(', ');return v?(r.d&&rows.length>1?dm(r.d)+': ':'')+v:''}).filter(Boolean);
+  return parts.length?`<b>${esc(T[0])}</b>${rows.length==1&&rows[0].d?' ('+dm(rows[0].d)+')':''} – ${esc(parts.join('; '))}`:''}).filter(Boolean).join('. ')+'.'}
 function invtab(){const ds=[...new Set(s.ts.flatMap(x=>x.rows.map(r=>r.d||'')))].sort(),rows=[],rep=[];
  s.ts.forEach(x=>{const T=tsL(x.k);if(T[2]){x.rows.forEach(r=>r.v&&rep.push(`<p><b>${esc(T[0])}${r.d?' ('+dm(r.d)+')':''}:</b> ${esc(r.v)}</p>`));return}
   T[1].forEach(f=>{if(!x.rows.some(r=>String(r[f[0]]??'').trim()))return;rows.push(`<tr><td><b>${esc(T[1].length>1?(x.k=='cbc'?'':T[0]+' ')+f[1]:T[0])}</b>${f[2]?' ('+f[2]+')':''}</td>${ds.map(d=>`<td style="text-align:center">${esc(x.rows.filter(r=>(r.d||'')==d).map(r=>isN(String(r[f[0]]??'').trim())?num(String(r[f[0]]).trim()):cap(String(r[f[0]]??''))).filter(Boolean).join(', '))}</td>`).join('')}</tr>`)})});
@@ -1002,10 +1012,10 @@ function blocks(){const c=s.c,D=DSIG[c.doc]||[],H=t=>`<div class="bh">▪ ${t}</
  ['d:dx',H('Diagnosis')+`<p><b>Provisional:</b> ${esc(s.prov)}</p><p><b>Final:</b> ${esc(dx())}</p>`],
  ['n:cmp',H('Presenting complaints &amp; history')+`<p><b>Chief complaints:</b> ${s.cmp.map(x=>`${cmpL(x.k)[0]}${x.d?' since '+days(x.d):' <mark>days?</mark>'}`).join(', ')||'<mark>Not filled</mark>'}</p>${s.hpi.trim()?`<p style="text-align:justify">${esc(s.hpi.trim())}</p>`:''}<p><b>Relevant history:</b> ${esc(s.hist.join('. '))||'Nil'}</p>`],
  ['d:ex',H('Examination at admission')+`<p>${vt.map(x=>`<b>${x[0]}:</b> ${esc(x[1])}`).join(' &nbsp; ')}</p><p><b>Nutritional status:</b> ${['Normal','MAM','SAM'].map(x=>bx(s.nut==x,x)).join(' &nbsp; ')}</p>${gen?`<p><b>General:</b> ${esc(gen)}</p>`:''}<div class="k2">${['RS','CVS','P/A','CNS'].map(g=>`<p><b>${g}</b> – ${esc(sys(g))}</p>`).join('')}</div>`],
- ['n:ts',s.ts.length?H('Key investigations (full reports attached)')+invtab():''],
+ ['n:ts',s.ts.length?H('Key investigations (full reports attached)')+`<p>${invbrief()}</p>`:''],
  ['d:pc',H('Procedures / interventions')+`<p>${esc(s.proc.join(', '))||'Nil'}</p>`],
- ['s:course',H('Course in hospital &amp; treatment given')+`<p style="text-align:justify">${esc(hosp())}</p>`],
- ['n:tx',tl.length?`<p><b>Treatment given:</b></p><div class="k2">${tl.map((x,i)=>`<p>${i+1}. ${esc(x)}</p>`).join('')}</div>`:''],
+ ['s:course',H('Course in hospital &amp; treatment given')+`<p style="text-align:justify">${esc(hosp())}</p>`+(tl.length?`<p style="margin-top:1.5mm"><b>Treatment given:</b></p>${tl.map((x,i)=>`<p style="padding-left:9mm;text-indent:-5mm;margin:0 0 .4mm">${i+1}.&nbsp; ${esc(x)}</p>`).join('')}`:'')],
+ 
  ['d:pr',H('Condition at discharge')+`<p><b>Status:</b> ${Object.entries(COND).map(([k,v])=>bx(s.cond==k,v)).join(' &nbsp; ')}</p><p><b>Weight:</b> ${esc(c.kg)} kg &nbsp; <b>Temp:</b> ${esc(s.dv.t)} °F &nbsp; <b>HR:</b> ${esc(s.dv.hr)}/min &nbsp; <b>RR:</b> ${esc(s.dv.rr)}/min &nbsp; <b>SpO₂:</b> ${esc(s.dv.sp)}%</p>`],
  ['d:med',H('Discharge medications')+`<table><tr><th style="width:6%">SL</th><th style="width:33%">Medication</th><th style="width:13%">Dose</th><th style="width:13%">Frequency</th><th>Instructions</th><th style="width:12%">Duration</th></tr>${s.meds.map((m,i)=>`<tr><td style="text-align:center">${i+1}</td><td><b>${esc(m.n)}</b></td><td>${mk(m.dose,'?')}</td><td>${esc(m.f)}</td><td>${esc([m.route!='Oral'&&m.route,m.ins].filter(Boolean).join(', '))}</td><td>${m.d?days(m.d):'<mark>?</mark>'}</td></tr>`).join('')||'<tr><td colspan="6"><mark>Not filled</mark></td></tr>'}</table>`],
  ['d:ad',H('Diet &amp; care advice')+`<div class="k2">${s.adv.split('\n').filter(x=>x.trim()).map(x=>`<p>☑ ${esc(x)}</p>`).join('')}</div>`],
@@ -1094,9 +1104,9 @@ const closePk=()=>{pk=null;sheet();draw()};
 function printIt(k){const f=document.createElement('iframe');f.style.cssText='position:fixed;left:-9999px;top:0;width:210mm;height:20px;border:0';f.srcdoc=fileHtml(k);f.onload=()=>setTimeout(()=>{try{f.contentWindow.focus();f.contentWindow.print()}catch(e){}setTimeout(()=>f.remove(),120000)},800);document.body.appendChild(f)}
 const H_click=(async e=>{live();const t=e.target;
  if(pk){const i=t.closest('[data-pk]'),c=t.closest('[data-pc]');
-  if(i){s.appr='';if(!doc())s.by=who();PK[pk.k].tog(i.dataset.pk);const y=$('#pkl').scrollTop;plist();$('#pkl').scrollTop=y}
+  if(i){s.appr='';if(!doc())s.by=who();PK[pk.k].tog(i.dataset.pk);dirtyU=1;save();const y=$('#pkl').scrollTop;plist();$('#pkl').scrollTop=y}
   else if(c){pk.cat=c.dataset.pc;plist();$('#pkl').scrollTop=0}
-  else if(t.closest('[data-pn]')){s.appr='';PK[pk.k].tog(PK[pk.k].cu(pk.q.trim()));pk.q='';$('#pkq').value='';plist()}
+  else if(t.closest('[data-pn]')){s.appr='';PK[pk.k].tog(PK[pk.k].cu(pk.q.trim()));dirtyU=1;save();pk.q='';$('#pkq').value='';plist()}
   else if(t.closest('[data-done]')||t.matches('[data-ov]'))closePk();
   return}
  const jb=t.closest('#out [data-j]');if(jb&&!t.closest('[data-a]')){const [jt,jx]=jb.dataset.j.split(':');tab=jt;draw();$('#s-'+jx)?.scrollIntoView({block:'start'});return}
@@ -1107,16 +1117,17 @@ const H_click=(async e=>{live();const t=e.target;
  if(a=='save'||a=='savek'){if(!s.appr)return flash(b,doc()?'Approve first':'Doctor must approve first');return printIt(a=='savek')}
  if(a=='jump'){tab=k=='s'?'s':k;draw();$('#s-'+x)?.scrollIntoView({block:'start'});return}
  if(!['tab','kid','zoom'].includes(a)&&lock())return;if(a=='appr'&&!doc())return flash(b,'Only a doctor can approve');
+ if(!['tab','kid','zoom'].includes(a))dirtyU=1;
  A[a](k,x,y);if(!['tab','kid','zoom','appr','ready','strok'].includes(a)){s.appr='';if(!doc())s.by=who()}draw()});
 const H_key=(e=>{if(pk&&e.key=='Escape')closePk()});
 const H_input=(e=>{live();svT='';const t=e.target,p=t.dataset.m;
  if(t.id=='pkq'){pk.q=t.value;return plist()}
- if(!p||t.tagName=='SELECT'||p=='ledit'||p=='lsel'||lock())return;setp(p,t.value);s.appr='';if(!doc())s.by=who();save();
+ if(!p||t.tagName=='SELECT'||p=='ledit'||p=='lsel'||lock())return;setp(p,t.value);s.appr='';if(!doc())s.by=who();dirtyU=1;save();
  const mm=p.match(/^meds\.(\d+)\.dose$/);if(mm&&$('#mi'+mm[1]))$('#mi'+mm[1]).textContent=minfo(s.meds[mm[1]]);
  const tm=p.match(/^ts\.(\d+)\.rows\.(\d+)\.(\w+)$/);if(tm)delete s.ts[tm[1]].rows[tm[2]].ok?.[tm[3]];t.classList.toggle('miss',t.classList.contains('miss')&&!t.value);
  if(mini)return;
  if(p=='course')s.base=course();if(tab=='s'){clearTimeout(pages.t);pages.t=setTimeout(pages,250)}$('#left').innerHTML=left()});
-const H_change=(e=>{live();svT='';const t=e.target,p=t.dataset.m;if(lock())return;
+const H_change=(e=>{live();svT='';const t=e.target,p=t.dataset.m;if(lock())return;if(p!='lsel'&&p!='ledit')dirtyU=1;
  if(t.dataset.sis){s.sis[t.dataset.sis]=t.checked;s.appr='';if(!doc())s.by=who();return draw()}
  if('kn' in t.dataset){s.kn=t.checked;return draw()}
  if(!p)return;
