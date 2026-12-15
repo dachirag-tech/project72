@@ -271,7 +271,7 @@ html.arena .tabs a.on,.tabs a.on{background:linear-gradient(180deg,#FFB070,#FF7A
 <main id="app"></main>
 <div class="tabs"><nav id="tabs" aria-label="Sections"></nav></div>
 <script>
-const BUILD='14 Dec 2026, 21:36';
+const BUILD='15 Dec 2026, 08:49';
 /* Project 72 analysis engine. Pure functions, no DOM. Runs in the browser and in node for tests. */
 const Engine = (() => {
   'use strict';
@@ -2001,7 +2001,7 @@ V.sources=()=>shead('Studies behind each rule')+H.sub('What each number in the a
  /* exercises renamed in the built-in list keep one history under the new name */
  for(const mk in Store.months){let ch=false;const ds=Store.months[mk].days||{};for(const dd in ds)for(const x of ((ds[dd].session||{}).exercises||[])){const a=!x.quick&&ALIAS[String(x.name||'').trim().toLowerCase()];if(a){x.name=findEx(a).name;ch=true}}if(ch)Store.save('m_'+mk)}
 /* Meghana's own log starts with her own starting values, which she then edits under You → Goals */
- if(Store.me==='m'&&!Store.S.mInit){const S=Store.S,gp=((Store.game.m||{}).profile)||{};S.profile={...S.profile,name:S.profile.name||gp.name||'Meghana',sex:'female',heightCm:160,age:S.profile.age||29};S.goal={...S.goal,weight:gp.targetW||60,date:'2027-02-18'};S.start={date:S.start.date||'2026-12-15',weight:S.start.weight&&S.start.weight!==80?S.start.weight:65};
+ if(Store.me==='m'&&!Store.S.mInit){const S=Store.S,gp=((Store.game.m||{}).profile)||{};S.profile={...S.profile,name:S.profile.name||gp.name||'Meghana',sex:'female',heightCm:160,age:S.profile.age||29};S.goal={...S.goal,weight:gp.targetW||60,date:'2027-02-18'};S.start={date:S.start.date||'2026-12-16',weight:S.start.weight&&S.start.weight!==80?S.start.weight:65};
   S.targets={...S.targets,kcal:1500,protein:90,carbs:160,fat:45,waterMl:2500,steps:10000};if(S.dp)S.dp.on=0;S.mInit=1;Store.save('settings')}
  if(Store.me==='m'&&!((Store.game.m||{}).profile||{}).name)location.hash='gjoin';
  /* the other player's progress: fetched again every minute while the app is open */
@@ -2279,7 +2279,7 @@ const GTIERS=[['bronze','Bronze',0,2000],['silver','Silver',2000,4500],['gold','
 const GPC={c:{n:'Chiruda',c:'#FF8A3D',g:'linear-gradient(180deg,#FFB070,#FF7A1A)',d:'#9A3D08',ink:'#1A0C02',l:'#FF9A4D'},m:{n:'Meghana',c:'#5AB8FF',g:'linear-gradient(180deg,#A6DAFF,#3E9BEA)',d:'#1B5A99',ink:'#06233F',l:'#7CC8FF'}};
 const GLEVEL={beginner:.6,regular:1,fit:1.3};
 const G={
- START:'2026-12-15',DAYS:66,_oc:{},
+ START:'2026-12-16',DAYS:66,_oc:{},
  me:()=>Store.me||'c',other:()=>(Store.me||'c')==='c'?'m':'c',
  doc(p){const raw=Store.game[p];if(p===G.me()){if(!raw||!raw._f){Store.game[p]=merge(GPDEF,raw||{});Store.game[p]._f=1}return Store.game[p]}
   if(!raw)return null;if(G._oc[p]&&G._oc[p].raw===raw)return G._oc[p].d;const d=merge(GPDEF,raw);G._oc[p]={raw,d};return d},
