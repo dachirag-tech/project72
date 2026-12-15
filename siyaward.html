@@ -616,7 +616,7 @@ function m3(b,l,s){const J=JSON.stringify;if(J(l)==J(b))return s;if(J(s)==J(b)||
  if(Array.isArray(l)&&Array.isArray(s)&&[...l,...s].every(x=>x&&typeof x=='object'&&typeof x.t=='number'))return ub(Array.isArray(b)?b:[],l,s);
  if(l&&s&&typeof l=='object'&&typeof s=='object'&&!Array.isArray(l)&&!Array.isArray(s)){const r={};new Set([...Object.keys(l),...Object.keys(s)]).forEach(k=>{const v=m3(b&&typeof b=='object'?b[k]:undefined,l[k],s[k]);if(v!==undefined)r[k]=v});return r}
  return l}
-async function doSync(){if(!ONLINE||sy.busy)return;sy.busy=true;
+async function doSync(){if(!ONLINE)return;if(sy.busy){sy.again=1;return}sy.busy=true;
  try{const JJ=JSON.stringify;if(P.some(x=>synced[x.id]&&JJ(x)!=synced[x.id])){try{const q=await call({a:'pull',rm:[],by:S.nurse,tok:docS&&docS.name==S.nurse?docS.tok:'',patients:[],gone:[],settings:null});
   (q.patients||[]).forEach(sp=>{const x=P.find(y=>y.id==sp.id);if(!x||!synced[x.id]||JJ(x)==synced[x.id]||JJ(sp)==synced[x.id])return;const m=m3(JSON.parse(synced[x.id]),JSON.parse(JJ(x)),sp);Object.keys(x).forEach(k=>delete x[k]);Object.assign(x,m)})}catch(e){}}const J=JSON.stringify,dirty=P.filter(x=>J(x)!=synced[x.id]),sent={};dirty.forEach(x=>sent[x.id]=J(x));
   const cs=J(cfgOf()),sendCfg=isDoc()&&lastCfg!=null&&cs!=lastCfg,g=goneIds.slice(),rm=rmIds.slice();
@@ -628,10 +628,10 @@ async function doSync(){if(!ONLINE||sy.busy)return;sy.busy=true;
   (d.dead||[]).forEach(id=>{const i=P.findIndex(x=>x.id==id);if(i>=0){if(view.id==id&&view.name!='home')view={name:'home'};P.splice(i,1)}delete synced[id]});
   const ids=new Set(d.patients.map(x=>x.id));
   d.patients.forEach(sp=>{if(goneIds.includes(sp.id)||rmIds.some(x=>(x.id||x)==sp.id))return;const i=P.findIndex(x=>x.id==sp.id),cur=i>=0?J(P[i]):null;
-   if(i<0){P.push(sp);synced[sp.id]=J(sp)}else if(cur==synced[sp.id]||cur==sent[sp.id]){P[i]=sp;synced[sp.id]=J(sp)}});
+   if(i<0){P.push(sp);synced[sp.id]=J(sp)}else if(sent[sp.id]&&synced[sp.id]&&(JSON.parse(sent[sp.id])._v||0)+1!=sp._v){P[i]=m3(JSON.parse(synced[sp.id]),JSON.parse(cur),sp);synced[sp.id]=J(sp);sy.again=1}else if(cur==synced[sp.id]||cur==sent[sp.id]){P[i]=sp;synced[sp.id]=J(sp)}});
   for(let i=P.length-1;i>=0;i--){const x=P[i];if(!ids.has(x.id)&&synced[x.id]&&J(x)==synced[x.id]){P.splice(i,1);delete synced[x.id]}}
   sy.t=now();sy.err=''}catch(e){sy.err=String(e&&e.message||e)}
- sy.busy=false;if(view.name=='load'){const me=(()=>{try{return localStorage.getItem('siyaWho')}catch(e){return null}})();if(sy.err&&!P.length&&!sy.t)return render();if(me&&[...SIS,...DOCS].includes(me)){S.nurse=me;if(!DOCS.includes(me)||docOk())return go('home')}S.nurse='';return go('who')}
+ sy.busy=false;if(sy.again){sy.again=0;setTimeout(doSync,400)}if(view.name=='load'){const me=(()=>{try{return localStorage.getItem('siyaWho')}catch(e){return null}})();if(sy.err&&!P.length&&!sy.t)return render();if(me&&[...SIS,...DOCS].includes(me)){S.nurse=me;if(!DOCS.includes(me)||docOk())return go('home')}S.nurse='';return go('who')}
  if(!QUIET.includes(view.name))render();else persist()}
 function loadView(){return `<div style="padding:120px 30px;text-align:center"><div class="cap" style="color:var(--blue)">${HOSP.n.toUpperCase()}</div><div style="font-size:26px;font-weight:600;margin-top:10px">Siya Ward</div><div style="font-size:14px;color:var(--mut);margin-top:10px">${sy.err?'Could not reach the Google Sheet. Check the internet.':'Opening the ward…'}</div>${sy.err?`<button data-a="retry" style="margin-top:20px;height:48px;padding:0 24px;border-radius:24px;background:#0B1220;color:#fff;font-weight:600">Try again</button>`:''}</div>`}
 function whoView(){const row=n=>`<button class="ck" data-who="${n}"><div class="av" style="width:40px;height:40px">${n.replace('Dr ','').slice(0,2)}</div><b>${DOCS.includes(n)?n:'Sister '+n}</b></button>`;
