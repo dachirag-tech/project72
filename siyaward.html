@@ -675,7 +675,7 @@ async function pinTry(){const pin=(document.getElementById('pin')||{}).value||''
 document.addEventListener('pointerdown',()=>{if(docS&&docS.name==S.nurse){docS.last=now();saveDoc()}},true);
 document.addEventListener('keydown',e=>{if(docS&&docS.name==S.nurse){docS.last=now()}if(e.key=='Enter'&&e.target&&e.target.id=='pin')pinTry()},true);
 setInterval(()=>{if(ONLINE&&docS&&!docOk())signOut()},20000);
-const APPV=33;let updV=0,verOk=false;const wantV=(()=>{try{const w=JSON.parse(localStorage.getItem('siyaWant')||'null');return w&&w.v>APPV&&Date.now()-w.t<15*60000?w:null}catch(e){return null}})();
+const APPV=34;let updV=0,verOk=false;const wantV=(()=>{try{const w=JSON.parse(localStorage.getItem('siyaWant')||'null');return w&&w.v>APPV&&Date.now()-w.t<15*60000?w:null}catch(e){return null}})();
 function verCheck(){if(updV||!/^https:/.test(location.protocol))return;fetch('https://raw.githubusercontent.com/dachirag-tech/project72/main/siyaward.html?vc='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=String(t).match(/const APPV=(\d+);/);if(m&&+m[1]>APPV)showUpd(+m[1]);else if(m&&!verOk){verOk=true;try{if(view.name=='home')render()}catch(e){}}}).catch(()=>{})}
 const GH='dachirag-tech/project72';let hotBusy=0;
 async function hotUpdate(el,quiet){if(hotBusy)return;hotBusy=1;const say=t=>{try{if(el)el.textContent=t}catch(e){}};say('Checking…');
@@ -827,6 +827,12 @@ function fbQEdit(){if(!isDoc())return hd('EDIT QUESTIONS','settings')+`<div clas
 
 // ---------- OPD feedback mode: counter phones open ?opd (the phone remembers it) ----------
 function opdStart(){
+// make the home-screen icon open this OPD screen (not the ward app), named "Siya Feedback"
+try{const base=location.origin+location.pathname,m={name:'Siya Feedback',short_name:'Siya Feedback',start_url:base+'?opd',scope:base,display:'standalone',background_color:'#0A1129',theme_color:'#16245A',
+ icons:[{src:location.origin+'/icon-192.png',sizes:'192x192',type:'image/png'},{src:location.origin+'/icon-512.png',sizes:'512x512',type:'image/png'}]};
+ document.querySelectorAll('link[rel="manifest"]').forEach(l=>l.remove());const l=document.createElement('link');l.rel='manifest';l.href=URL.createObjectURL(new Blob([JSON.stringify(m)],{type:'application/manifest+json'}));document.head.appendChild(l);
+ document.title='Siya Feedback';let a=document.querySelector('meta[name="apple-mobile-web-app-title"]');if(!a){a=document.createElement('meta');a.name='apple-mobile-web-app-title';document.head.appendChild(a)}a.content='Siya Feedback';
+ if(!/[?&]opd\b/.test(location.search))history.replaceState(null,'',base+'?opd')}catch(e){}
 // ---------- Siya OPD feedback page (reception and pharmacy phones) ----------
 const API=(window.SIYA_FB_API||window.SIYA_API||'').trim(),HOSPN='Siya Hospital',QK='siyaFbQueue1',CK='siyaFbCfg1',LK='siyaFbLog1';
 const J=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||'null');localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
