@@ -1127,7 +1127,7 @@ async function pinTry(){const pin=(document.getElementById('pin')||{}).value||''
 document.addEventListener('pointerdown',()=>{if(docS&&docS.name==S.nurse){docS.last=now();saveDoc()}},true);
 document.addEventListener('keydown',e=>{if(docS&&docS.name==S.nurse){docS.last=now()}if(e.key=='Enter'&&e.target&&e.target.id=='pin')pinTry()},true);
 setInterval(()=>{if(ONLINE&&docS&&!docOk())signOut()},20000);
-const APPV=38;let updV=0,verOk=false;const wantV=(()=>{try{const w=JSON.parse(localStorage.getItem('siyaWant')||'null');return w&&w.v>APPV&&Date.now()-w.t<15*60000?w:null}catch(e){return null}})();
+const APPV=39;let updV=0,verOk=false;const wantV=(()=>{try{const w=JSON.parse(localStorage.getItem('siyaWant')||'null');return w&&w.v>APPV&&Date.now()-w.t<15*60000?w:null}catch(e){return null}})();
 function verCheck(){if(updV||!/^https:/.test(location.protocol))return;fetch('https://raw.githubusercontent.com/dachirag-tech/project72/main/siyaward.html?vc='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=String(t).match(/const APPV=(\d+);/);if(m&&+m[1]>APPV)showUpd(+m[1]);else if(m&&!verOk){verOk=true;try{if(view.name=='home')render()}catch(e){}}}).catch(()=>{})}
 const GH='dachirag-tech/project72';let hotBusy=0;
 async function hotUpdate(el,quiet){if(hotBusy)return;hotBusy=1;const say=t=>{try{if(el)el.textContent=t}catch(e){}};say('Checking…');
@@ -1357,7 +1357,7 @@ async function doSync(){if(!ONLINE)return;if(sy.busy){sy.again=1;return}sy.busy=
   for(let i=P.length-1;i>=0;i--){const x=P[i];if(!ids.has(x.id)&&synced[x.id]&&J(x)==synced[x.id]){P.splice(i,1);delete synced[x.id]}}
   sy.t=now();sy.err=''}catch(e){sy.err=String(e&&e.message||e)}
  sy.busy=false;if(sy.again){sy.again=0;setTimeout(doSync,400)}if(view.name=='load'){const me=(()=>{try{return localStorage.getItem('siyaWho')}catch(e){return null}})();if(sy.err&&!P.length&&!sy.t)return render();if(me&&[...SIS,...DOCS].includes(me)){S.nurse=me;if(!DOCS.includes(me)||docOk())return go('home')}S.nurse='';return go('who')}
- if(!QUIET.includes(view.name))render();else persist()}
+ if(!QUIET.includes(view.name)){if(typingNow()){syPend=1;persist()}else render()}else persist()}
 function loadView(){return `<div style="padding:120px 30px;text-align:center"><div class="cap" style="color:var(--blue)">${HOSP.n.toUpperCase()}</div><div style="font-size:26px;font-weight:600;margin-top:10px">Siya Ward</div><div style="font-size:14px;color:var(--mut);margin-top:10px">${sy.err?'Could not reach the Google Sheet. Check the internet.':'Opening the ward…'}</div>${sy.err?`<button data-a="retry" style="margin-top:20px;height:48px;padding:0 24px;border-radius:24px;background:#0B1220;color:#fff;font-weight:600">Try again</button>`:''}</div>`}
 function whoView(){const row=n=>`<button class="ck" data-who="${n}"><div class="av" style="width:40px;height:40px">${n.replace('Dr ','').slice(0,2)}</div><b>${DOCS.includes(n)?n:'Sister '+n}</b></button>`;
  return `<div class="hero hx" style="${HG(0)};margin-top:6px"><div class="hl">${HOSP.n.toUpperCase()}</div><div style="font-size:28px;font-weight:600;letter-spacing:-.03em;margin-top:6px">Who is using this phone?</div><div style="font-size:13.5px;color:rgba(255,255,255,.7);margin-top:8px;line-height:1.45">Your name goes on every check you enter. Pick your own name.</div></div>`+blk('#2A47A8','✓','Sisters','',SIS.map(row).join(''))+blk('#0B1220','℞','Doctors','',DOCS.map(row).join(''))}
@@ -2068,6 +2068,12 @@ document.addEventListener('click',e=>{if(e.target.matches&&e.target.matches('inp
    setTimeout(()=>{const el=document.getElementById(k=='dx'?'dxi':'ed_uhid');if(el){el.scrollIntoView({behavior:'smooth',block:'center'});if(k=='dx')try{el.focus()}catch(x){}}},120)}
  },true);
 })();
+
+
+// ---------- never redraw the screen under someone who is typing ----------
+var syPend=0;
+function typingNow(){const a=document.activeElement,app=document.getElementById('app');return !!(a&&app&&app.contains(a)&&(/^(TEXTAREA|SELECT)$/.test(a.tagName)||(a.tagName=='INPUT'&&!/^(button|checkbox|radio|submit)$/i.test(a.type))))}
+document.addEventListener('focusout',()=>{if(!syPend)return;setTimeout(()=>{if(syPend&&!typingNow()){syPend=0;try{render()}catch(e){}}},450)},true);
 
 
 // ---------- phone / iPad printing: make an A4 PDF, then Print or share ----------
