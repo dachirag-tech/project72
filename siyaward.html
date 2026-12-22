@@ -1130,7 +1130,7 @@ async function pinTry(){const pin=(document.getElementById('pin')||{}).value||''
 document.addEventListener('pointerdown',()=>{if(docS&&docS.name==S.nurse){docS.last=now();saveDoc()}},true);
 document.addEventListener('keydown',e=>{if(docS&&docS.name==S.nurse){docS.last=now()}if(e.key=='Enter'&&e.target&&e.target.id=='pin')pinTry()},true);
 setInterval(()=>{if(ONLINE&&docS&&!docOk())signOut()},20000);
-const APPV=48;let updV=0,verOk=false;const wantV=(()=>{try{const w=JSON.parse(localStorage.getItem('siyaWant')||'null');return w&&w.v>APPV&&Date.now()-w.t<15*60000?w:null}catch(e){return null}})();
+const APPV=49;let updV=0,verOk=false;const wantV=(()=>{try{const w=JSON.parse(localStorage.getItem('siyaWant')||'null');return w&&w.v>APPV&&Date.now()-w.t<15*60000?w:null}catch(e){return null}})();
 function verCheck(){if(updV||!/^https:/.test(location.protocol))return;fetch('https://raw.githubusercontent.com/dachirag-tech/project72/main/siyaward.html?vc='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=String(t).match(/const APPV=(\d+);/);if(m&&+m[1]>APPV)showUpd(+m[1]);else if(m&&!verOk){verOk=true;try{if(view.name=='home')render()}catch(e){}}}).catch(()=>{})}
 const GH='dachirag-tech/project72';let hotBusy=0;
 async function hotUpdate(el,quiet){if(hotBusy)return;hotBusy=1;const say=t=>{try{if(el)el.textContent=t}catch(e){}};say('Checking…');
@@ -2245,7 +2245,7 @@ function lookChart(p){const ch=p.checks.slice(-3);if(!ch.length)return '';const 
  return h+'</table>'}
 function lookIO(p){const st=ioState(p);
  if(!st.on)return `<div class="lkb"><div class="lknote" style="padding:14px">Nothing recorded yet for intake and output.</div><button class="lkmore" data-a="io:${p.id}">Fill intake and output ›</button></div>`;
- const dy=st.dy,si=view.iod!=null?Math.max(0,dy.findIndex(x=>d0(x.d)==view.iod)):dy.length-1,t=dy[si<0?dy.length-1:si],bl=t.bl||[],lab={8:'8–2',14:'2–8',20:'Night'};
+ const dy=st.dy||[];if(!dy.length)return `<div class="lkb"><div class="lknote" style="padding:14px">Nothing recorded yet for intake and output.</div><button class="lkmore" data-a="io:${p.id}">Fill intake and output ›</button></div>`;const si=view.iod!=null?Math.max(0,dy.findIndex(x=>d0(x.d)==view.iod)):dy.length-1,t=dy[si<0?dy.length-1:si],bl=t.bl||[],lab={8:'8–2',14:'2–8',20:'Night'};
  const col=x=>!x.r?null:x;const cols=bl.map(col);const any=k=>bl.some(x=>x.r&&x[k])||t[k];
  const urine=(x,hrs)=>{if(!x)return ['–',''];const low=!x.uN&&hrs&&x.uml/p.kg/hrs<S.urineMin;if(x.uN&&!x.uml)return [`passed<br>${TMS(x.uN)}`,''];if(x.uN)return [`${x.uml} mL<br>+ ${TMS(x.uN)}`,''];return [x.uml?x.uml+' mL':'0',low?'lkr':'']};
  const r=(name,f,cls)=>`<tr class="${cls||''}"><th class="lkp">${name}</th>${cols.map(x=>lkCell(x?f(x):null)).join('')}<td>${f(t)}</td></tr>`;
@@ -2260,7 +2260,8 @@ function lookIO(p){const st=ioState(p);
  h+=`<div class="lknote" style="padding:10px 14px 12px">${t.d?dmy(t.d)+' · 8 AM to 8 AM':''}${si==dy.length-1&&rt?' · IV '+rt+' mL/hr':''}${si==dy.length-1&&c&&c.ivl!=null&&curOrd(p)?' · line '+['fine','swollen','not flowing'][c.ivl]:''}${si==dy.length-1&&o&&o.cann?' · cannula day '+(Math.floor((now()-o.cann)/(24*hr1))+1):''} · maintenance ${Math.round(m)} mL a day</div>`;
  const chips=dy.length>1?`<div class="lkday">${dy.map((x,i)=>({x,i})).reverse().map(({x,i})=>`<button data-iod="${d0(x.d)}" class="${i==si?'on':''}">${dmy(x.d)}${i==dy.length-1?' · now':''}</button>`).join('')}</div>`:'';
  return `<div class="lkb">${chips}${h}<button class="lkmore" data-a="io:${p.id}">${p.hourly?'Fill intake and output for the hour':'Fill intake and output for the shift'} ›</button></div>`}
-function lookTop(p){const c=last(p);if(!c)return '';
+function lookTop(p){try{return lookTop0(p)}catch(e){console.error('lookTop',e);return vitCard(p)}}
+function lookTop0(p){const c=last(p);if(!c)return '';
  return `<div class="lab cap"><span>LAST 3 CHECKS</span><span>RED = OUTSIDE NORMAL</span></div><div class="lkb">${lookChart(p)}<button class="lkmore" data-tog="vtk">${open.vtk?'Hide earlier checks and graphs':'Earlier checks and graphs ›'}</button></div>${open.vtk?vitCard(p):''}
  <div class="lab cap"><span>INTAKE AND OUTPUT · mL</span><span>8 AM TO 8 AM</span></div>${lookIO(p)}`}
 document.head.insertAdjacentHTML('beforeend',`<style>
