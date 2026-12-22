@@ -373,7 +373,7 @@ body{background:#F2F2F2;font-family:Outfit,"Noto Sans Kannada",-apple-system,sys
 .ptodo b{font-size:9.5px;font-weight:600;letter-spacing:.18em;color:rgba(255,255,255,.55);margin-right:2px}
 .tc{font-size:12px;font-weight:500;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.12);display:inline-flex;align-items:center;gap:6px}
 .tc::before{content:"";width:6px;height:6px;border-radius:50%;background:#F5A524}.tc.r::before{background:#FF5A4E}
-</style>
+.vt.fl td.fi,.vt.fl td.fu{white-space:normal;line-height:1.25;padding:9px 6px}.vt.fl td.fi b,.vt.fl td.fu b{font-size:15.5px}.vt.fl td.fu{font-size:13px}.vt.fl .s{font-size:11px;margin-top:2px}.bal div{min-width:0}.bal .bs{display:block;font-size:10px;line-height:1.2;margin-top:3px;opacity:.75}.bal div:last-child .bs{color:#F5C46B;opacity:1}</style>
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#1A2B63"><link rel="apple-touch-icon" href="icon-192.png"><link rel="icon" href="icon-192.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Siya Ward">
 </head>
 <body>
@@ -850,7 +850,7 @@ function summary(p){if(isDoc())(p.msgs||[]).forEach(m=>{if(!m.seen&&m.to==S.nurs
  const tiles=[],val=(v,u,bad)=>({v,u,bad}),sec=(id,col,ico,title,sub,right,body)=>{tiles.push({id,ico,title,sub,right,body});return ''};
  const attn=[...a.em,...(p.recheck&&p.recheck.why.startsWith('Recount')?[]:a.fl.map(f=>f.txt))];if(due(p)<now())attn.push('Check is overdue');if(p.recheck)attn.push(`${RW(p.recheck.why)} · due ${tm(p.recheck.at)}`);if(dcLong(p))attn.push(dcLong(p));if(p.noOrd)attn.push('Doctor has not set how often to monitor · checked every hour until then');attn.push(...driftAl(p),...ioState(p).al);if(c.ivl>0)attn.push(`IV line ${['','swollen or red','not flowing'][c.ivl]} at ${tm(c.t)} · stop the drip and tell the doctor`);
  const drB=driftOf(p,'rr')||driftOf(p,'spo2'),drH=driftOf(p,'hr'),cap=modeCap(p)<Math.min(p.every,p.esc?p.esc.every:1e9);
- const tab=view.tab||'enter',both=!!window.ALLTABS,st=ioState(p);
+ const tab=view.tab||(isDoc()?'look':'enter'),both=!!window.ALLTABS,st=ioState(p);
  view.day?'':sec('fev','#C2570C','°','Fever',spikes?`${spikes} spike${spikes==1?'':'s'} · ${c.temp>=S.fever?red('fever now'):'settled now'}`:'No fever so far',val(c.temp,'°F',B.temp),vital(p,'temp','TEMPERATURE','°F','#C2570C',B.temp,'below '+S.fever+' °F')+`<div class="kv"><b>This admission</b><span>highest ${hi} °F · ${spikes} spike${spikes==1?'':'s'}</span></div>`+fevChart(p)+p.fevers.map(f=>`<div class="kv"><b>${f.temp} °F at ${tm(f.t)}</b><span>${f.by} · ${f.re?'recheck '+f.re+' °F':'recheck pending'}</span></div>`).join(''));
  view.day?'':sec('br','#0B6E99','≈','Breathing',`${B.spo2?red('SpO₂ '+c.spo2+'%'):'SpO₂ '+c.spo2+'%'} ${p.o2?'on oxygen':'in room air'}${drB?' · '+red('drifting'):''}`,val(c.rr,'/min',B.rr),vital(p,'rr','BREATHING RATE','/min','#0B6E99',B.rr,'below '+rrLimit(p.ageM)+' /min')+`<div style="height:1px;background:var(--line);margin:10px 0 0"></div>`+vital(p,'spo2',p.o2?'SPO₂ · ON OXYGEN':'SPO₂ · ROOM AIR','%','#0B6E99',B.spo2,(p.o2?S.spo2O2:S.spo2Air)+'% or more')+`<div class="kv" style="margin-top:8px"><b>Breathing effort</b><span>${['Normal','Indrawing','Severe indrawing or grunting'][c.effort]}</span></div>`);
  view.day?'':sec('hr','#C02647','♥','Circulation',`${c.sbp?(B.bp?red('BP '+c.sbp+'/'+c.dbp):'BP '+c.sbp+'/'+c.dbp)+' · ':''}CRT ${c.crt==2?red('over 3 s'):['under 2 s','2–3 s'][c.crt]}${drH?' · '+red('drifting'):''}`,val(c.hr,'/min',B.hr),vital(p,'hr','HEART RATE','/min','#C02647',B.hr,hrRange(p.ageM)[0]+'–'+hrHi(p,c)+' /min')+(hrHi(p,c)>hrRange(p.ageM)[1]?`<div style="padding:0 18px 6px;font-size:12.5px;color:var(--mut)">Upper limit raised from ${hrRange(p.ageM)[1]} because of fever.</div>`:'')+(p.checks.some(x=>x.sbp)?`<div style="height:1px;background:var(--line);margin:10px 0 0"></div>`+vital(p,'sbp','BLOOD PRESSURE','','#C02647',(x=>x?cBad(p,x).bp:false)(p.checks.filter(x=>x.sbp).pop()),bpBand(p.ageM)[0]+'–'+bpBand(p.ageM)[1]+' upper',x=>x.sbp+'/'+x.dbp):'')+`<div class="kv" style="margin-top:8px"><b>CRT</b><span>${['Under 2 s','2–3 s','Over 3 s'][c.crt]}${c.sbp?' · gap between BP numbers '+(c.sbp-c.dbp):''}</span></div>`);
@@ -875,15 +875,15 @@ function summary(p){if(isDoc())(p.msgs||[]).forEach(m=>{if(!m.seen&&m.to==S.nurs
  ${p.dc?`<div class="sc"><button class="bh" data-tog="conv"><div class="bi" style="background:#B45309">${ic('+')}</div><div style="flex:1"><div style="font-size:16.5px;font-weight:600">Change to inpatient</div><div style="font-size:13px;color:var(--mut);margin-top:2px">Day care since ${tm(p.admT)}${p.bed=='DAY CARE'?' · pick a bed':''}</div></div><span class="cir" style="width:30px;height:30px;box-shadow:none;background:#F3F4F6">${ic(open.conv?'⌃':'⌄',16)}</span></button>${open.conv?`<div class="q"><small>${p.bed=='DAY CARE'?'Move to which bed':'Keep the same bed'}</small><div class="sgm" style="flex-wrap:wrap">${(p.bed=='DAY CARE'?[...BEDS.map(b=>b[0]),'WARMER'].filter(b=>!P.some(x=>x.bed==b)):[p.bed]).map(b=>`<button data-conv="${b}" style="flex:1 0 30%;font-size:13px">${b}</button>`).join('')||'<span style="padding:10px;color:var(--red);font-weight:600">No bed is free</span>'}</div></div>`:''}</div>`:''}
  ${canRemove(p)?`<div class="sc"><button class="bh" data-tog="rmv"><div class="bi" style="background:#5B6170">${ic('?')}</div><div style="flex:1"><div style="font-size:16.5px;font-weight:600">Remove this child</div><div style="font-size:13px;color:var(--mut);margin-top:2px">Only for a wrong or test entry. Use Discharge for a real child.</div></div><span class="cir" style="width:30px;height:30px;box-shadow:none;background:#F3F4F6">${ic(open.rmv?'⌃':'⌄',16)}</span></button>${open.rmv?`<div style="padding:4px 18px 16px"><div style="font-size:14px;line-height:1.5">${p.name} disappears from the ward on every phone. The record is kept in the Google Sheet with your name and the reason, so a doctor can check it.</div><div class="sgm" style="margin-top:12px;flex-wrap:wrap">${RMWHY.map((w,i)=>`<button data-rmwhy="${i}" class="${open.rmwhy===i?'on':''}" style="flex:1 0 30%;font-size:13px">${w}</button>`).join('')}</div><button data-a="rmdo:${p.id}" ${open.rmwhy==null?'disabled':''} style="margin-top:12px;width:100%;height:48px;border-radius:14px;background:#C62A2F;color:#fff;font-weight:600;font-size:15px">${open.rmwhy==null?'Pick a reason first':'Remove '+p.name}</button></div>`:''}</div>`:''}`;
  const LOOK=()=>`${view.day?`<div class="sheet" style="padding:10px 14px;display:flex;justify-content:space-between;align-items:center"><span style="font-size:14px">Showing <b>${dmy(view.day)}</b></span><button data-dayd="0" style="height:36px;padding:0 14px;border-radius:18px;background:#0B1220;color:#fff;font-weight:600;font-size:13px">Back to today</button></div>`:''}
- ${view.day?tiles.filter(t=>t.body).map(panel).join(''):`<div class="lab cap"><span>LATEST · ${tm(c.t).toUpperCase()}</span><span>TAP A TILE TO OPEN</span></div><div class="tg2">${tiles.map(tile).join('')}</div>${tiles.filter(t=>t.body&&open[t.id]).map(panel).join('')}${open.mo?monCard:''}`}
+ ${view.day?tiles.filter(t=>t.body).map(panel).join(''):`${lookTop(p)}<div class="lab cap"><span>MORE DETAIL</span><span>TAP TO OPEN</span></div><div class="tg2">${tiles.map(tile).join('')}</div>${tiles.filter(t=>t.body&&open[t.id]).map(panel).join('')}${open.mo?monCard:''}`}
  <div class="fb"><div class="l"><b>${p.recheck?RW(p.recheck.why):'Next check'}</b>${nextLine(p).replace(/<[^>]+>/g,'')}</div><button class="go" data-a="check:${p.id}">${p.recheck?'Recheck':'Do check'}</button></div>`;
  return hd('PATIENT SUMMARY','home')+patHero(p,`<span class="hc" style="background:#fff;color:#1A2B63;font-weight:600">${dT(p)}</span>`)+(tasks(p).length||wSk(p)?`<div class="sheet ptks">${tkLines(p)}${wSk(p)?`<div class="ptk n">Not weighed today · ${hesc(wSk(p).why)} · Sister ${hesc(wSk(p).by)}</div>`:''}</div>`:'')+
  `<div class="px" style="margin-top:14px;font-size:14px;color:var(--mut);line-height:1.45"><b style="color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-color:#C7C7CC;text-underline-offset:3px" data-jump="dx:${p.id}">${p.dx} ✎</b>${p.admT?' · admitted '+dmy(p.admT):''} · sister <b style="color:var(--ink);font-weight:600">${p.nurse}</b></div>
+ <div class="tabs2"><button data-tab="enter" class="${tab=='enter'?'on':''}">Enter</button><button data-tab="look" class="${tab=='look'?'on':''}">Look up</button></div>
  ${defer(p)?`<div style="margin:12px 16px 0;border-radius:18px;background:linear-gradient(160deg,#D93A40,#A81E24);color:#fff;padding:14px 16px"><div style="font-size:15.5px;font-weight:600">Fever has come down. This is the danger period.</div><div style="font-size:13.5px;line-height:1.45;margin-top:4px;opacity:.92">In dengue the next 24 to 48 hours are when shock happens. It is not recovery yet. Checks are now every ${evL(S.dgCrit)}, with BP each time.</div></div>`:''}
- ${vitCard(p)}
+ ${tab=='look'&&!view.day?'':vitCard(p)}
  ${attn.length?`<div class="sc"><button class="bh" data-tog="attn"><div class="bi" style="background:#FFF0D9;color:var(--amb);font-size:18px">!</div><div style="flex:1;min-width:0"><div style="font-size:16px;font-weight:600;color:var(--amb)">Needs attention · ${attn.length}</div>${open.attn?'':`<div class="one">${attn[0]}</div>`}</div><span class="cir" style="width:30px;height:30px;box-shadow:none;background:#F3F4F6;flex:none">${ic(open.attn?'⌃':'⌄',16)}</span></button>${open.attn?`<div style="padding:0 18px 16px">${attn.map(x=>`<div style="font-size:14px;margin-top:6px;line-height:1.4">${x}</div>`).join('')}${isDoc()?'':`<button data-a="msg:${p.id}" style="margin-top:12px;width:100%;height:46px;border-radius:14px;background:#0B1220;color:#fff;font-weight:600;font-size:15px">Tell the doctor</button>`}</div>`:''}</div>`:''}
  ${(p.msgs||[]).length?(m9=>`<div class="sc"><button class="bh" data-tog="msgs"><div class="bi" style="background:#FCE6E6;color:var(--red)">${ic('✉')}</div><div style="flex:1;min-width:0"><div style="font-size:16px;font-weight:600">${isDoc()?'Messages from the sisters':'Messages to the doctor'} · ${p.msgs.length}</div>${open.msgs?'':`<div class="one">${tm(m9.t)} · ${m9.reply?m9.to+': '+m9.reply:m9.seen?'Seen by '+m9.to:'Waiting for '+m9.to}</div>`}</div><span class="cir" style="width:30px;height:30px;box-shadow:none;background:#F3F4F6;flex:none">${ic(open.msgs?'⌃':'⌄',16)}</span></button>${open.msgs?msgRows(p):''}</div>`)(p.msgs[p.msgs.length-1]):''}
- <div class="tabs2"><button data-tab="enter" class="${tab=='enter'?'on':''}">Enter</button><button data-tab="look" class="${tab=='look'?'on':''}">Look up</button></div>
  ${tab=='enter'||both?ENTER():''}${tab=='look'||both?LOOK():''}`;
 }
 function check(p){if(bpNeed(p))draft.bpOn=true;
@@ -971,9 +971,10 @@ function ioSection(p,sec,val){const s=ioState(p),m=maint(p.kg),tgl=`<button clas
  add=tgl+`<div style="padding:12px 14px 14px;border-top:1px solid var(--line)"><button data-a="io:${p.id}" style="width:100%;height:46px;border-radius:14px;background:#EAF0FF;color:var(--blue);font-weight:600;font-size:15px">${p.hourly?'Fill intake and output for the hour':'Fill intake and output for the shift'}</button></div>`;
  if(!s.on)return sec('fl','#2A47A8','◐','Fluids','Nothing recorded yet','<span class="tg warn">Start</span>',add);
  const dy=s.dy,ix=view.day?dy.findIndex(x=>d0(x.d)==view.day):dy.length-1,t=dy[ix]||{d:view.day?view.day+8*hr1:dayS(now()),inT:0,outT:0,ins:0,bal:0,run:0,iv:0,oral:0,oth:0,uml:0,oo:0,uN:0,gaps:0,stool:0,vomit:0,bf:0,bad:0,bl:[]},prev=ix>0?dy[ix-1].run:0,c=last(p),o=ioOf(p),hn=hs(now());
- const ur=(ml,h)=>{const v=h?ml/p.kg/h:0;return h?`<td class="${v<S.urineMin?'x':''}">${v.toFixed(1)}</td>`:'<td>–</td>'},dash='<td>–</td>'.repeat(8);
- const th=`<tr><th class="l" rowspan="2">${p.hourly?'HOUR':'SHIFT'}</th><th colspan="5">IN · mL</th><th colspan="2">URINE</th><th rowspan="2">RUNNING<br>BAL.</th></tr><tr><th>IV</th><th>Oral</th><th>Other</th><th>Bolus</th><th class="tc">TOTAL</th><th>mL</th><th>per kg<br>per hr</th></tr>`;
- let run=prev;const cells=(x,h,tot)=>`<td>${x.iv}${x.bad?'*':''}</td><td>${x.oral}</td><td>${x.oth||(tot?0:'–')}</td><td>${x.bol||(tot?0:'–')}</td><td class="tc"><b>${x.inT}</b></td><td>${x.uN?`${x.uml?x.uml+'<span class="s">':'<span class="s" style="display:inline">'}${x.uml?'+ ':''}passed ${TMS(x.uN)}</span>`:x.uml}</td>${x.uN&&!x.uml?'<td>–</td>':ur(x.uml,h)}<td><b>${sgn(run)}</b></td>`;
+ const ur=(ml,h)=>{const v=h?ml/p.kg/h:0;return h?`<td class="${v<S.urineMin?'x':''}">${v.toFixed(1)}</td>`:'<td>–</td>'},dash='<td>–</td>'.repeat(3);
+ const th=`<tr><th class="l">${p.hourly?'HOUR':'SHIFT'}</th><th>IN · mL</th><th>URINE</th><th>RUNNING</th></tr>`;
+ let run=prev;const cells=(x,h,tot)=>{const pt=[x.iv?'IV '+x.iv+(x.bad?'*':''):'',x.oral?'oral '+x.oral:'',x.oth?'other '+x.oth:'',x.bol?'bolus '+x.bol:''].filter(Boolean).map(z=>'<span style="white-space:nowrap">'+z+'</span>').join(' · ');const v=h&&x.uml&&!x.uN?x.uml/p.kg/h:null,low=v!=null&&v<S.urineMin;
+  return `<td class="fi"><b>${x.inT}</b>${pt?`<span class="s">${pt}</span>`:''}</td><td class="fu${low?' x':''}">${x.uN?`${x.uml?`<b>${x.uml} mL</b><span class="s">+ passed ${TMS(x.uN)}</span>`:`passed ${TMS(x.uN)}<span class="s">not measured</span>`}`:x.uml?`<b>${x.uml} mL</b>${v!=null?`<span class="s"${low?' style="color:var(--red)"':''}>${v.toFixed(1)} mL/kg/hr</span>`:''}`:'–'}</td><td><b>${sgn(run)}</b></td>`};
  const shRow=x=>{const lab={8:'8–2',14:'2–8',20:'Night'}[x.b.h];if(!x.r)return `<tr class="${x.b.cur?'cur':''}"><td class="l"><b>${lab}</b><span class="s" style="color:var(--amb)">${x.b.cur?'not yet':'not filled'}</span></td>${dash}</tr>`;run+=x.inT-x.outT-x.ins;return `<tr class="${x.b.cur?'cur':''}"><td class="l"><b>${lab}</b><span class="s">${x.r.by}</span></td>${cells(x,x.hrs)}</tr>`};
  let rows=[];
  if(p.hourly&&!view.day){const h0=Math.max(t.d,Math.min(hs(p.hrT||t.d),...(t.bl||[]).flatMap(x=>(x.hl||[]).map(q=>q[0])),hn));(t.bl||[]).filter(x=>x.b.b<=h0).forEach(x=>rows.push(shRow(x)));
@@ -986,9 +987,9 @@ function ioSection(p,sec,val){const s=ioState(p),m=maint(p.kg),tgl=`<button clas
  `<div class="row sp" style="padding:4px 16px 10px;font-size:13px;color:var(--mut)"><span>${view.day?'8 AM '+dmy(t.d)+' to 8 AM next day':(p.hourly?'Hourly':'By shift')+' · since 8 AM'+(d0(t.d)==d0(now())?'':' yesterday')} · ${p.kg} kg</span>${lastRate(p)?`<span class="tg" style="background:#EAF0FF;color:var(--blue)">IV rate ${lastRate(p)} mL/hr</span>`:''}</div>
  <table class="vt fl">${th}${rows.join('')}<tr class="tot"><td class="l">${view.day?'DAY':'TODAY'}</td>${cells(t,t.uN&&!t.uml?0:hrsT,1)}</tr></table>
  ${p.hourly&&!view.day&&!open.allh&&hn-t.d>8*hr1?`<button data-tog="allh" style="display:block;width:100%;padding:11px;font-size:13px;font-weight:600;color:var(--blue);border-bottom:1px solid var(--line)">Show all hours since 8 AM ›</button>`:''}
- <div class="bal"><div><small>IN${view.day?'':' TODAY'}</small><b>${t.inT}</b></div><div><small>OUT${view.day?'':' TODAY'}</small><b>${t.outT}</b></div><div><small>SKIN (EST.)</small><b>${t.ins}</b></div><div><small>BALANCE</small><b>${sgn(t.bal)}</b></div></div>
+ <div class="bal"><div><small>IN</small><b>${t.inT}</b></div><div><small>URINE</small><b>${t.outT}</b>${t.uN?`<span class="bs">+ ${TMS(t.uN)} not measured</span>`:''}</div><div><small>SKIN (EST.)</small><b>${t.ins}</b></div><div><small>BALANCE</small><b>${sgn(t.bal)}</b>${t.uN||t.gaps?'<span class="bs">not complete</span>':''}</div></div>
  <div style="padding:10px 14px 4px;font-size:12.5px;color:var(--mut);line-height:1.6">Stools ${TMS(t.stool)} · vomits ${TMS(t.vomit)}${t.bln||t.bol?' · bolus '+TMS(t.bln||0)+' ('+(t.bol||0)+' mL)':''}${t.btn?' · IV bottles changed '+t.btn+(t.btv?' ('+t.btv+' mL)':''):''}${t.bf?' · breastfeeds '+t.bf:''}${t.oo?' · other output '+t.oo+' mL':''} · <b style="color:var(--ink)">since admission ${sgn(t.run)} mL</b><br>Maintenance ${Math.round(m)} mL a day (${Math.round(m/24)} mL/hr)${s.ord?` · IV line <b style="color:${c.ivl>0?'var(--red)':'var(--ink)'}">${c.ivl==null?'not checked':['fine','swollen','not flowing'][c.ivl]}</b>${o.cann?', cannula day '+(Math.floor((now()-o.cann)/(24*hr1))+1):''}`:''}<br>Red = urine below ${S.urineMin} mL/kg/hr${t.bad?' · * IV amount does not match rate × time':''} · SKIN is the estimated loss from skin and breathing${dy.some(x=>x.gaps||x.uN)?`<br><b style="color:var(--amb)">Balance not complete: ${[dy.some(x=>x.gaps)?'some shifts not filled':'',dy.some(x=>x.uN)?'some urine passed but not measured':''].filter(Boolean).join(', ')}.</b>`:''}</div>
- ${dy.length>1?`<div class="cap" style="padding:12px 16px 8px">DAY BY DAY · 8 AM TO 8 AM · mL</div><table class="vt fl"><tr><th class="l">DAY</th><th>IN</th><th>OUT</th><th>SKIN</th><th class="tc">BALANCE</th><th>RUNNING</th></tr>${dy.map((x,i)=>`<tr class="${i==dy.length-1?'cur':''}"><td class="l"><b>${dmy(x.d)}</b>${x.gaps?`<span class="s" style="color:var(--amb)">${pl(x.gaps,'shift')} missing</span>`:''}</td><td>${x.inT}</td><td>${x.outT}</td><td>${x.ins}</td><td class="tc"><b style="color:${x.bal<0?'var(--red)':'var(--grn)'}">${sgn(x.bal)}</b></td><td><b>${sgn(x.run)}</b></td></tr>`).join('')}</table>`:''}
+ ${dy.length>1?`<div class="cap" style="padding:12px 16px 8px">DAY BY DAY · 8 AM TO 8 AM · mL</div><table class="vt fl"><tr><th class="l">DAY</th><th>IN</th><th>URINE</th><th>BALANCE</th></tr>${dy.map((x,i)=>`<tr class="${i==dy.length-1?'cur':''}"><td class="l"><b>${dmy(x.d)}</b>${x.gaps?`<span class="s" style="color:var(--amb)">${pl(x.gaps,'shift')} missing</span>`:''}</td><td class="fi"><b>${x.inT}</b></td><td class="fi"><b>${x.outT}</b><span class="s">${x.uN?'+ '+TMS(x.uN)+' not measured':'skin '+x.ins}</span></td><td class="fi"><b style="color:${x.bal<0?'var(--red)':'var(--grn)'}">${sgn(x.bal)}</b><span class="s">total ${sgn(x.run)}</span></td></tr>`).join('')}</table>`:''}
  `+add)}
 const hDraft=(p,h)=>{const r=hrRec(p,h);return {hh:h,iv:r?r.iv||0:(p.hrRate||0),ivT:r?1:0,oral:r&&r.oral||0,oth:r&&r.oth||0,bol:r&&r.bol||0,bln:r&&r.bln||0,btn:r&&r.btn||0,bts:r&&r.bts||0,um:r&&r.um||0,st:r&&r.st||0,vo:r&&r.vo||0,rate:p.hrRate||0,ivOn:!!curOrd(p)}};
 function ioH(p){const d=draft,hn=hs(now()),r0=hrRec(p,d.hh);
@@ -1129,7 +1130,7 @@ async function pinTry(){const pin=(document.getElementById('pin')||{}).value||''
 document.addEventListener('pointerdown',()=>{if(docS&&docS.name==S.nurse){docS.last=now();saveDoc()}},true);
 document.addEventListener('keydown',e=>{if(docS&&docS.name==S.nurse){docS.last=now()}if(e.key=='Enter'&&e.target&&e.target.id=='pin')pinTry()},true);
 setInterval(()=>{if(ONLINE&&docS&&!docOk())signOut()},20000);
-const APPV=44;let updV=0,verOk=false;const wantV=(()=>{try{const w=JSON.parse(localStorage.getItem('siyaWant')||'null');return w&&w.v>APPV&&Date.now()-w.t<15*60000?w:null}catch(e){return null}})();
+const APPV=45;let updV=0,verOk=false;const wantV=(()=>{try{const w=JSON.parse(localStorage.getItem('siyaWant')||'null');return w&&w.v>APPV&&Date.now()-w.t<15*60000?w:null}catch(e){return null}})();
 function verCheck(){if(updV||!/^https:/.test(location.protocol))return;fetch('https://raw.githubusercontent.com/dachirag-tech/project72/main/siyaward.html?vc='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=String(t).match(/const APPV=(\d+);/);if(m&&+m[1]>APPV)showUpd(+m[1]);else if(m&&!verOk){verOk=true;try{if(view.name=='home')render()}catch(e){}}}).catch(()=>{})}
 const GH='dachirag-tech/project72';let hotBusy=0;
 async function hotUpdate(el,quiet){if(hotBusy)return;hotBusy=1;const say=t=>{try{if(el)el.textContent=t}catch(e){}};say('Checking…');
@@ -2213,6 +2214,73 @@ window.sPdfMob=(()=>{
    f.remove();ready(new File([pdf.output('blob')],nm(name),{type:'application/pdf'}),n)}catch(e){console.error(e);if(f)f.remove();fail()}};
  return {on,pages,html,close};
 })();
+
+
+// v45: Look up screen as a monitoring chart. Rows = what was checked, columns = last 3 checks (vitals) or shifts (intake and output).
+function lkCell(v,c){return `<td class="${c||''}">${v==null||v===''?'–':v}</td>`}
+function lookChart(p){const ch=p.checks.slice(-3);if(!ch.length)return '';const td=d0(now()),c0=ch[ch.length-1];
+ const B=ch.map(x=>cBad(p,x)),bb=bpBand(p.ageM),hasBP=ch.some(x=>x.sbp),dr={hr:driftOf(p,'hr'),rr:driftOf(p,'rr'),spo2:driftOf(p,'spo2')};
+ const lv=(v,amb,red)=>v==null?'':v>=red?'lkr':v>=amb?'lka':'';
+ const row=(name,norm,f,cls)=>`<tr><th class="lkp">${name}${norm?`<small>${norm}</small>`:''}</th>${ch.map((x,i)=>lkCell(f(x,i),cls?cls(x,i):'')).join('')}</tr>`;
+ const lastAmb=k=>(x,i)=>B[i][k]?'lkr':(i==ch.length-1&&dr[k]?'lka':'');
+ let h=`<table class="lkt"><tr class="lkh"><th class="lkp">${d0(c0.t)==td?'Today':dmy(c0.t)}</th>${ch.map((x,i)=>`<th class="${i==ch.length-1?'lkn':''}">${tm(x.t).replace(/ ?([ap]m)/i,'<small>$1</small>')}${d0(x.t)!=td&&d0(c0.t)==td?`<small>${dmy(x.t)}</small>`:''}</th>`).join('')}</tr>`;
+ h+=`<tr class="lkg"><th colspan="${ch.length+1}">VITALS</th></tr>`;
+ h+=row('Temp °F','under '+S.fever,x=>x.temp,(x,i)=>B[i].temp?'lkr':'');
+ h+=row('Heart rate',hrRange(p.ageM)[0]+'–'+hrHi(p,c0),x=>x.hr,lastAmb('hr'));
+ h+=row('Breathing','under '+rrLimit(p.ageM),x=>x.rr,lastAmb('rr'));
+ h+=row('SpO₂ %',(p.o2?S.spo2O2:S.spo2Air)+' or more · '+(p.o2?'on oxygen':'room air'),x=>x.spo2,lastAmb('spo2'));
+ if(hasBP)h+=row('BP',bb[0]+'–'+bb[1]+' upper',x=>x.sbp?x.sbp+'/'+x.dbp:'',(x,i)=>B[i].bp?'lkr':'');
+ h+=row('CRT','under 2 s',x=>x.crt==null?'':['&lt;2 s','2–3 s','&gt;3 s'][x.crt],x=>lv(x.crt,1,2));
+ h+=`<tr class="lkg"><th colspan="${ch.length+1}">OTHER</th></tr>`;
+ h+=row('Chest effort','',x=>x.effort==null?'':['Normal','Indrawing','Severe'][x.effort],x=>lv(x.effort,1,2));
+ h+=row('Activity','',x=>x.act==null?'':['Active','Dull','Drowsy'][x.act],x=>lv(x.act,1,2));
+ h+=row('Feeding','',x=>x.feed==null?'':['Good','Reduced','Refusing'][x.feed],x=>lv(x.feed,1,2));
+ if(ch.some(x=>x.ivl!=null))h+=row('IV line','',x=>x.ivl==null?'':['Fine','Swollen','Not flowing'][x.ivl],x=>x.ivl>0?'lkr':'');
+ if(ch.some(x=>x.avpu))h+=row('Responds','',x=>['Alert','Voice','Pain','None'][x.avpu||0],x=>x.avpu>0?'lkr':'');
+ if(ch.some(x=>x.grbs))h+=row('GRBS','',x=>x.grbs);
+ if(ch.some(x=>x.hct))h+=row('PCV %','',x=>x.hct);
+ if(ch.some(x=>x.plt))h+=row('Platelets','',x=>x.plt);
+ if(ch.some(x=>x.ws&&x.ws.some(Boolean)))h+=row('Warning signs','',x=>{const w=x.ws?DGW.filter((g,j)=>x.ws[j]):[];return w.length?w.join(', '):'None'},x=>x.ws&&x.ws.some(Boolean)?'lkr':'');
+ h+=row('Sister','',x=>x.by,()=>'lkm');
+ return h+'</table>'}
+function lookIO(p){const st=ioState(p);
+ if(!st.on)return `<div class="lkb"><div class="lknote" style="padding:14px">Nothing recorded yet for intake and output.</div><button class="lkmore" data-a="io:${p.id}">Fill intake and output ›</button></div>`;
+ const dy=st.dy,t=dy[dy.length-1],bl=t.bl||[],lab={8:'8–2',14:'2–8',20:'Night'};
+ const col=x=>!x.r?null:x;const cols=bl.map(col);const any=k=>bl.some(x=>x.r&&x[k])||t[k];
+ const urine=(x,hrs)=>{if(!x)return ['–',''];const low=!x.uN&&hrs&&x.uml/p.kg/hrs<S.urineMin;if(x.uN&&!x.uml)return [`passed<br>${TMS(x.uN)}`,''];if(x.uN)return [`${x.uml} mL<br>+ ${TMS(x.uN)}`,''];return [x.uml?x.uml+' mL':'0',low?'lkr':'']};
+ const r=(name,f,cls)=>`<tr class="${cls||''}"><th class="lkp">${name}</th>${cols.map(x=>lkCell(x?f(x):null)).join('')}<td>${f(t)}</td></tr>`;
+ let h=`<table class="lkt lkio"><tr class="lkh"><th class="lkp">Shift</th>${bl.map(x=>`<th>${lab[x.b.h]||x.b.lab}${!x.r?`<small style="color:${x.b.cur?'#8E8E93':'var(--amb)'}">${x.b.cur?'now':'not filled'}</small>`:''}</th>`).join('')}<th class="lkn">Day</th></tr>`;
+ h+=r('IV',x=>x.iv||'–');h+=r('Oral',x=>x.oral||'–');if(any('oth'))h+=r('Other',x=>x.oth||'–');if(any('bol'))h+=r('Bolus',x=>x.bol||'–');
+ h+=r('Total in',x=>x.inT,'lkT');
+ h+=`<tr><th class="lkp">Urine</th>${cols.map(x=>{const u=urine(x,x&&x.hrs);return lkCell(u[0],u[1])}).join('')}${(u=>`<td class="${u[1]}">${u[0]}</td>`)(urine(t,bl.reduce((a,x)=>a+(x.r?x.hrs:0),0)))}</tr>`;
+ h+=r('Stools',x=>x.stool||0);h+=r('Vomits',x=>x.vomit||0);
+ if(any('oo'))h+=r('Other out',x=>x.oo?x.oo+' mL':'–');
+ h+=`<tr><th class="lkp">Sister</th>${bl.map(x=>lkCell(x.r?x.r.by:null,'lkm')).join('')}<td class="lkm"></td></tr></table>`;
+ const m=maint(p.kg),rt=lastRate(p),c=last(p),o=ioOf(p);
+ h+=`<div class="lknote" style="padding:10px 14px 12px">${t.d?dmy(t.d)+' · 8 AM to 8 AM':''}${rt?' · IV '+rt+' mL/hr':''}${c&&c.ivl!=null&&curOrd(p)?' · line '+['fine','swollen','not flowing'][c.ivl]:''}${o&&o.cann?' · cannula day '+(Math.floor((now()-o.cann)/(24*hr1))+1):''} · maintenance ${Math.round(m)} mL a day</div>`;
+ return `<div class="lkb">${h}<button class="lkmore" data-tog="fl">Earlier days and details ›</button><button class="lkmore" data-a="io:${p.id}">${p.hourly?'Fill intake and output for the hour':'Fill intake and output for the shift'} ›</button></div>`}
+function lookTop(p){const c=last(p);if(!c)return '';
+ return `<div class="lab cap"><span>LAST 3 CHECKS</span><span>RED = OUTSIDE NORMAL</span></div><div class="lkb">${lookChart(p)}<button class="lkmore" data-tog="vtk">${open.vtk?'Hide earlier checks and graphs':'Earlier checks and graphs ›'}</button></div>${open.vtk?vitCard(p):''}
+ <div class="lab cap"><span>INTAKE AND OUTPUT · mL</span><span>TODAY</span></div>${lookIO(p)}`}
+document.head.insertAdjacentHTML('beforeend',`<style>
+.lkb{background:#fff;border-radius:16px;overflow:hidden;margin:0 16px;border:1px solid #ECECEF;font-family:Outfit,system-ui,sans-serif}
+table.lkt{width:100%;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums;margin:0}
+.lkt th,.lkt td{border:0;border-bottom:1px solid #EEEEF1;padding:10px 3px;text-align:center;font-size:15px;line-height:1.2;font-weight:400;color:#111;word-wrap:break-word;letter-spacing:0;background:#fff;box-shadow:none}
+.lkt td+td,.lkt th+td,.lkt th+th{border-left:1px solid #F3F3F5}
+.lkt th.lkp{text-align:left;padding-left:14px;font-weight:500;font-size:14.5px;width:36%}
+.lkt th.lkp small{display:block;font-size:11px;color:#8E8E93;font-weight:400;margin-top:1px;letter-spacing:0}
+.lkt tr.lkh th{background:#F7F7F9;font-size:13.5px;font-weight:600;color:#3A3A3C;padding:9px 3px}
+.lkt tr.lkh th small{display:block;font-size:10.5px;color:#8E8E93;font-weight:400;text-transform:lowercase}
+.lkt tr.lkh th.lkn{background:#111;color:#fff}.lkt tr.lkh th.lkn small{color:#C7C7CC}
+.lkt td:last-child{background:#FAFAFB;font-weight:500}
+.lkt tr.lkg th{text-align:left;padding:12px 14px 6px;font-size:10.5px;font-weight:600;letter-spacing:.14em;color:#8E8E93;background:#fff}
+.lkt td.lkr{color:#D93A2B;font-weight:700;background:#FDECEA}
+.lkt td.lka{color:#B26A00;font-weight:600}
+.lkt td.lkm{font-size:12.5px;color:#6E6E73;font-weight:400}
+.lkio th.lkp{width:26%}.lkio td{font-size:14.5px}.lkio tr.lkT th,.lkio tr.lkT td{background:#F3F5FA;font-weight:600}.lkio tr.lkT td:last-child{background:#E8ECF6}
+.lkb .lknote{font-size:12.5px;color:#6E6E73;line-height:1.45}
+.lkb .lkmore{display:block;width:100%;font:inherit;font-size:14px;font-weight:600;padding:13px;border:0;border-top:1px solid #ECECEF;color:#2A47A8;background:#fff;text-align:center}
+</style>`);
 
 </script>
 </body>
