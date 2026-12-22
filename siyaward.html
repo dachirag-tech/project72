@@ -1130,7 +1130,7 @@ async function pinTry(){const pin=(document.getElementById('pin')||{}).value||''
 document.addEventListener('pointerdown',()=>{if(docS&&docS.name==S.nurse){docS.last=now();saveDoc()}},true);
 document.addEventListener('keydown',e=>{if(docS&&docS.name==S.nurse){docS.last=now()}if(e.key=='Enter'&&e.target&&e.target.id=='pin')pinTry()},true);
 setInterval(()=>{if(ONLINE&&docS&&!docOk())signOut()},20000);
-const APPV=47;let updV=0,verOk=false;const wantV=(()=>{try{const w=JSON.parse(localStorage.getItem('siyaWant')||'null');return w&&w.v>APPV&&Date.now()-w.t<15*60000?w:null}catch(e){return null}})();
+const APPV=48;let updV=0,verOk=false;const wantV=(()=>{try{const w=JSON.parse(localStorage.getItem('siyaWant')||'null');return w&&w.v>APPV&&Date.now()-w.t<15*60000?w:null}catch(e){return null}})();
 function verCheck(){if(updV||!/^https:/.test(location.protocol))return;fetch('https://raw.githubusercontent.com/dachirag-tech/project72/main/siyaward.html?vc='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=String(t).match(/const APPV=(\d+);/);if(m&&+m[1]>APPV)showUpd(+m[1]);else if(m&&!verOk){verOk=true;try{if(view.name=='home')render()}catch(e){}}}).catch(()=>{})}
 const GH='dachirag-tech/project72';let hotBusy=0;
 async function hotUpdate(el,quiet){if(hotBusy)return;hotBusy=1;const say=t=>{try{if(el)el.textContent=t}catch(e){}};say('Checking…');
@@ -2302,7 +2302,7 @@ const PST=(()=>{
  const stars=n=>'★'.repeat(Math.max(0,Math.min(5,Math.round(n))))+'<i>'+'★'.repeat(5-Math.max(0,Math.min(5,Math.round(n))))+'</i>';
  function html(d,kn,lg){const {x,qs,sv}=d;
   const rows=qs.map((q,i)=>{if(q.t=='gate')return '';const v=sv(x,i);if(!v)return '';const val=q.t=='yes'?(v>=4?(kn?'ಹೌದು':'Yes'):(kn?'ಇಲ್ಲ':'No')):v+'/5';return `<li><span>${hesc(short(q,kn))}</span><b>${val}</b></li>`}).join('');
-  const cm=String(x.cm||'').trim(),paras=cm?cm.split(/\n\s*\n|\n/).filter(s=>s.trim()).map(s=>`<p>${hesc(s.trim())}</p>`).join(''):`<p class="none">${kn?'ಕುಟುಂಬವು ಲಿಖಿತ ಅಭಿಪ್ರಾಯ ನೀಡಿಲ್ಲ — ಅವರ ಅಂಕಗಳು ಬಲಭಾಗದಲ್ಲಿವೆ.':'No written comment — their scores are on the right.'}</p>`;
+  const cm0=String(x.cm||'').trim(),cm=/^(nothing|nothing to say|no|nil|none|na|n\/a|no comments?|-+|\.+|ಏನೂ ಇಲ್ಲ|ಏನು ಇಲ್ಲ|ಇಲ್ಲ)[.!]*$/i.test(cm0)?'':cm0,paras=cm?cm.split(/\n\s*\n|\n/).filter(s=>s.trim()).map(s=>`<p>${hesc(s.trim())}</p>`).join(''):`<p class="none">${kn?'ಕುಟುಂಬವು ಲಿಖಿತ ಅಭಿಪ್ರಾಯ ನೀಡಿಲ್ಲ — ಅವರ ಅಂಕಗಳು ಬಲಭಾಗದಲ್ಲಿವೆ.':'No written comment — their scores are on the right.'}</p>`;
   const W=(n,lab,lk)=>n?`<div class="w"><div class="ph">${PH&&PH[n]?`<img src="${PH[n]}">`:`<div class="in">${hesc(String(n).slice(0,2).toUpperCase())}</div>`}</div><div><span>${kn?lk:lab}</span><b>${hesc(n)}</b></div></div>`:'';
   const win=(x.best||x.best2)?`<div class="lab">${kn?'ಕುಟುಂಬದ ಆಯ್ಕೆ':"FAMILY'S CHOICE"}</div><div class="win">${W(x.best,'BEST NURSE','ಅತ್ಯುತ್ತಮ ನರ್ಸ್')}${W(x.best2,'BEST HOUSEKEEPING','ಅತ್ಯುತ್ತಮ ಸ್ವಚ್ಛತಾ ಸಿಬ್ಬಂದಿ')}</div>`:'';
   return `<div class="pz ${kn?'kn':''}"><div class="o o1"></div><div class="o o2"></div><div class="o o3"></div><div class="o o4"></div><div class="o o5"></div>
@@ -2368,10 +2368,15 @@ const PST=(()=>{
   const hasW=!!(x.best||x.best2),rowT=128,rowB=hasW?424:522,rowH=rowB-rowT,qW=284,qX=24,pX=qX+qW+12,pW=540-24-pX;
   c.save();c.shadowColor='rgba(11,58,92,.10)';c.shadowBlur=26;c.shadowOffsetY=12;rr(c,qX,rowT,qW,rowH,22);c.fillStyle='#fff';c.fill();c.restore();
   c.fillStyle='#2EC4B6';c.font=F(800,46);c.fillText('“',qX+14,rowT+44);
-  const cm=String(x.cm||'').trim(),paras=cm?cm.split(/\n/).map(s=>s.trim()).filter(Boolean):null,tX=qX+16,tW=qW-32,tTop=rowT+46,tBot=rowB-34;
+  const cm0=String(x.cm||'').trim(),cm=/^(nothing|nothing to say|no|nil|none|na|n\/a|no comments?|-+|\.+|ಏನೂ ಇಲ್ಲ|ಏನು ಇಲ್ಲ|ಇಲ್ಲ)[.!]*$/i.test(cm0)?'':cm0,paras=cm?cm.split(/\n/).map(s=>s.trim()).filter(Boolean):null,tX=qX+16,tW=qW-32,tTop=rowT+46,tBot=rowB-34;
   if(paras){let fs=14.5,lines,lh;for(;fs>=9;fs-=.5){c.font=F(600,fs);lh=fs*1.38;lines=wrap(c,paras,tW);const h=lines.reduce((a,l)=>a+(l===null?6:lh),0);if(h<=tBot-tTop)break}
    c.fillStyle='#183F5E';let y=tTop+fs;for(const l of lines){if(l===null){y+=6;continue}c.fillText(l,tX,y);y+=lh}}
-  else{c.font=F(500,13.5);c.fillStyle='#6E8CA3';let y=tTop+14;for(const l of wrap(c,[kn?'ಕುಟುಂಬವು ಲಿಖಿತ ಅಭಿಪ್ರಾಯ ನೀಡಿಲ್ಲ. ಅವರ ಅಂಕಗಳು ಬಲಭಾಗದಲ್ಲಿವೆ.':'No written comment. Their scores are on the right.'],tW)){if(l)c.fillText(l,tX,y);y+=19}}
+  else{const ovr=Math.round(+x.ov||0),cx=qX+qW/2,my=rowT+46+(rowB-34-rowT-46)/2,ctr=(t,y)=>c.fillText(t,cx-c.measureText(t).width/2,y);
+   const word=kn?['','ಸಾಧಾರಣ','ಸಾಧಾರಣ','ಉತ್ತಮ','ತುಂಬಾ ಉತ್ತಮ','ಅತ್ಯುತ್ತಮ'][ovr]:['','Fair','Fair','Good','Very good','Excellent'][ovr];
+   c.fillStyle=NAVY;c.font=F(800,kn?28:30);ctr(word||'',my-30);
+   for(let i=0;i<5;i++){const sx=cx-2*46+i*46;c.save();if(i<ovr){c.shadowColor='rgba(255,170,30,.45)';c.shadowBlur=12;c.shadowOffsetY=3}star(c,sx,my+8,20,i<ovr?'#FFC93C':'#E3E9EF');c.restore()}
+   c.fillStyle=SKY;c.font=F(700,kn?14:14.5);ctr(kn?`ಆಸ್ಪತ್ರೆಯ ಅನುಭವಕ್ಕೆ 5ರಲ್ಲಿ ${ovr} ಅಂಕ`:`They rated their stay ${ovr} out of 5`,my+52);
+   dot(cx-118,my-48,4,'rgba(46,196,182,.5)');dot(cx+112,my-40,3,'rgba(240,122,90,.55)');dot(cx+118,my+82,5,'rgba(255,201,60,.6)');dot(cx-112,my+78,3,'rgba(91,184,240,.6)')}
   c.fillStyle='#F07A5A';c.font=F(700,12.5);c.fillText('— '+(kn?'ರೋಗಿಯ ಪೋಷಕರು':'Parent of a patient'),tX,rowB-16);
   c.save();c.shadowColor='rgba(10,61,99,.3)';c.shadowBlur=26;c.shadowOffsetY=12;rr(c,pX,rowT,pW,rowH,22);g=c.createLinearGradient(pX,rowT,pX+pW,rowB);g.addColorStop(0,'#0E5A8A');g.addColorStop(1,'#0A3D63');c.fillStyle=g;c.fill();c.restore();
   c.save();rr(c,pX,rowT,pW,rowH,22);c.clip();dot(pX+pW+40-60,rowT-40+60,60,'rgba(255,255,255,.07)');c.restore();
