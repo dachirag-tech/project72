@@ -1130,7 +1130,7 @@ async function pinTry(){const pin=(document.getElementById('pin')||{}).value||''
 document.addEventListener('pointerdown',()=>{if(docS&&docS.name==S.nurse){docS.last=now();saveDoc()}},true);
 document.addEventListener('keydown',e=>{if(docS&&docS.name==S.nurse){docS.last=now()}if(e.key=='Enter'&&e.target&&e.target.id=='pin')pinTry()},true);
 setInterval(()=>{if(ONLINE&&docS&&!docOk())signOut()},20000);
-const APPV=46;let updV=0,verOk=false;const wantV=(()=>{try{const w=JSON.parse(localStorage.getItem('siyaWant')||'null');return w&&w.v>APPV&&Date.now()-w.t<15*60000?w:null}catch(e){return null}})();
+const APPV=47;let updV=0,verOk=false;const wantV=(()=>{try{const w=JSON.parse(localStorage.getItem('siyaWant')||'null');return w&&w.v>APPV&&Date.now()-w.t<15*60000?w:null}catch(e){return null}})();
 function verCheck(){if(updV||!/^https:/.test(location.protocol))return;fetch('https://raw.githubusercontent.com/dachirag-tech/project72/main/siyaward.html?vc='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=String(t).match(/const APPV=(\d+);/);if(m&&+m[1]>APPV)showUpd(+m[1]);else if(m&&!verOk){verOk=true;try{if(view.name=='home')render()}catch(e){}}}).catch(()=>{})}
 const GH='dachirag-tech/project72';let hotBusy=0;
 async function hotUpdate(el,quiet){if(hotBusy)return;hotBusy=1;const say=t=>{try{if(el)el.textContent=t}catch(e){}};say('Checking…');
@@ -2137,11 +2137,11 @@ function fbEach(rows,giv,qs,O,who,where,sv){if(!rows.length)return '';
  const sc=v=>v>=4?'#1E9E5A':v==3?'#C98A00':'#D93A2B',idl=x=>O?((x.id?'ID '+x.id:'No ID')+(x.name?' · '+x.name:'')):(x.name||'Family')+(x.uhid?' · '+x.uhid:''),sub=x=>O?'':(where(x)||'')+' · ';
  const L=giv.slice().sort((a,b)=>(b.at||0)-(a.at||0)),ng=rows.filter(x=>x.st!='Given').sort((a,b)=>(b.dc||0)-(a.dc||0));
  const one=x=>{const op=FBX==x.tok;let det='';
-  if(op)det=`<div class="fbd">${qs.map((q,i)=>{if(q.t=='gate')return `<div class="fbq"><span>${hesc(q.en)}</span><b>${hesc(x.lab||'–')}</b></div>`;const v=sv(x,i);return v?`<div class="fbq"><span>${hesc(q.en)}</span><b style="color:${q.t=='yes'?'#111':sc(v)}">${q.t=='yes'?(v>=4?'Yes':'No'):v+' / 5'}</b></div>`:''}).join('')}${O?'':`<div class="fbq"><span>Best nurse</span><b>${hesc(x.best||'–')}</b></div><div class="fbq"><span>Best housekeeping</span><b>${hesc(x.best2||'–')}</b></div>`}${x.cm?`<div class="fbc">"${hesc(x.cm)}"</div>`:''}<div class="fbm">${dmy(x.at)}, ${tm(x.at)} · ${{kn:'Kannada',hi:'Hindi'}[x.lang]||'English'}${x.via?' · '+hesc(x.via):''}${x.ack?' · '+hesc(x.ack):''}</div></div>`;
+  if(op)det=`<div class="fbd">${qs.map((q,i)=>{if(q.t=='gate')return `<div class="fbq"><span>${hesc(q.en)}</span><b>${hesc(x.lab||'–')}</b></div>`;const v=sv(x,i);return v?`<div class="fbq"><span>${hesc(q.en)}</span><b style="color:${q.t=='yes'?'#111':sc(v)}">${q.t=='yes'?(v>=4?'Yes':'No'):v+' / 5'}</b></div>`:''}).join('')}${O?'':`<div class="fbq"><span>Best nurse</span><b>${hesc(x.best||'–')}</b></div><div class="fbq"><span>Best housekeeping</span><b>${hesc(x.best2||'–')}</b></div>`}${x.cm?`<div class="fbc">"${hesc(x.cm)}"</div>`:''}${O?'':(window.FBPX&&(FBPX[x.tok]={x,qs,sv,where}),`<div class="fbpost"><button data-post="${hesc(x.tok)}" data-pl="en">Poster · English</button><button data-post="${hesc(x.tok)}" data-pl="kn">ಪೋಸ್ಟರ್ · ಕನ್ನಡ</button></div>`)}<div class="fbm">${dmy(x.at)}, ${tm(x.at)} · ${{kn:'Kannada',hi:'Hindi'}[x.lang]||'English'}${x.via?' · '+hesc(x.via):''}${x.ack?' · '+hesc(x.ack):''}</div></div>`;
   return `<button class="fbr" data-fx="${hesc(x.tok)}"><span class="fbs" style="background:${x.ov?sc(x.ov):'#C7C7CC'}">${x.ov||'–'}</span><span class="fbw"><b>${hesc(idl(x))}</b><small>${hesc(sub(x))}${dmy(x.at)}${x.low?' · <i>low on '+hesc(x.low)+'</i>':''}${x.cm?' · comment':''}</small></span><span class="fbch">${op?'−':'+'}</span></button>${det}`};
  return `<div class="lab cap"><span>EACH ${O?'PATIENT':'FAMILY'} · WITH ID</span><span>${L.length} answered</span></div><div class="sheet fbl" style="margin-top:10px">${L.length?L.map(one).join(''):'<div style="padding:14px 16px;color:var(--mut);font-size:14px">No answers this month yet.</div>'}${ng.length?`<button class="fbr fbng" data-fxn><span class="fbw"><b>${FBN?'Hide':'Show'} who did not answer · ${ng.length}</b><small>${O?'Reception can send them the WhatsApp link':'Hand over the tablet or send the WhatsApp link'}</small></span><span class="fbch">${FBN?'−':'+'}</span></button>${FBN?ng.map(x=>`<div class="fbr" style="cursor:default"><span class="fbs" style="background:#E5E5EA;color:#6E6E73">–</span><span class="fbw"><b>${hesc(idl(x))}</b><small>${hesc(sub(x))}${dmy(x.dc)} · not given yet</small></span></div>`).join(''):''}`:''}</div>`}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-fx],[data-fxn]');if(!b)return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();if('fxn' in b.dataset)FBN=!FBN;else FBX=FBX==b.dataset.fx?null:b.dataset.fx;render()},true);
-(()=>{const st=document.createElement('style');st.textContent=`.fbl{padding:0!important;overflow:hidden}.fbr{display:flex;align-items:center;gap:12px;width:100%;padding:12px 16px;border:0;border-top:1px solid #ECECEC;text-align:left;background:#fff;font:inherit;color:#111;cursor:pointer}.fbl>.fbr:first-child{border-top:0}.fbs{width:34px;height:34px;border-radius:50%;color:#fff;font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:center;flex:none}.fbw{flex:1;min-width:0}.fbw b{display:block;font-weight:500;font-size:15px}.fbw small{display:block;font-size:12.5px;color:#6E6E73;margin-top:2px;line-height:1.35}.fbw i{font-style:normal;color:#D93A2B}.fbch{font-size:20px;color:#8E8E93;flex:none}.fbd{padding:4px 16px 14px 62px;background:#FAFAFA;border-top:1px solid #F2F2F2}.fbq{display:flex;justify-content:space-between;gap:12px;font-size:13px;padding:8px 0;border-bottom:1px solid #EDEDED}.fbq span{color:#3A3A3C;line-height:1.35}.fbq b{white-space:nowrap;font-weight:600}.fbc{font-size:14px;margin-top:10px;line-height:1.45}.fbm{font-size:12px;color:#8E8E93;margin-top:8px;line-height:1.4}.fbng b{font-size:13.5px!important;font-weight:600!important}`;document.head.appendChild(st)})();
+(()=>{const st=document.createElement('style');st.textContent=`.fbl{padding:0!important;overflow:hidden}.fbr{display:flex;align-items:center;gap:12px;width:100%;padding:12px 16px;border:0;border-top:1px solid #ECECEC;text-align:left;background:#fff;font:inherit;color:#111;cursor:pointer}.fbl>.fbr:first-child{border-top:0}.fbs{width:34px;height:34px;border-radius:50%;color:#fff;font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:center;flex:none}.fbw{flex:1;min-width:0}.fbw b{display:block;font-weight:500;font-size:15px}.fbw small{display:block;font-size:12.5px;color:#6E6E73;margin-top:2px;line-height:1.35}.fbw i{font-style:normal;color:#D93A2B}.fbch{font-size:20px;color:#8E8E93;flex:none}.fbd{padding:4px 16px 14px 62px;background:#FAFAFA;border-top:1px solid #F2F2F2}.fbq{display:flex;justify-content:space-between;gap:12px;font-size:13px;padding:8px 0;border-bottom:1px solid #EDEDED}.fbq span{color:#3A3A3C;line-height:1.35}.fbq b{white-space:nowrap;font-weight:600}.fbc{font-size:14px;margin-top:10px;line-height:1.45}.fbm{font-size:12px;color:#8E8E93;margin-top:8px;line-height:1.4}.fbng b{font-size:13.5px!important;font-weight:600!important}.fbpost{display:flex;gap:8px;margin-top:12px}.fbpost button{flex:1;font:inherit;font-size:14px;font-weight:600;padding:11px 8px;border-radius:10px;border:0;background:linear-gradient(135deg,#0E5A8A,#0A3D63);color:#fff;cursor:pointer}.fbpost button+button{background:linear-gradient(135deg,#14A89A,#0E7F75)}`;document.head.appendChild(st)})();
 
 
 // v44: family feedback lists EVERY sister equally, in staff-list order (no 'looked after' tag).
@@ -2286,6 +2286,121 @@ table.lkt{width:100%;border-collapse:collapse;table-layout:fixed;font-variant-nu
 .lkday button.on{background:#111;color:#fff;border-color:#111}
 </style>`);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-iod]');if(!b)return;e.stopPropagation();const d=+b.dataset.iod;view.iod=d;render()},true);
+
+
+// v47: family review posters (English or Kannada) for the hospital's own WhatsApp group. Review text exactly as the family typed it.
+var FBPX={};
+const PST=(()=>{
+ const F='https://cdn.jsdelivr.net/npm/@fontsource/baloo-tamma-2@5/files/baloo-tamma-2-',LOGO='https://raw.githubusercontent.com/dachirag-tech/project72/main/assets/siya-logo.png';
+ let fontsP=null,logoP=null;
+ const fonts=()=>fontsP||(fontsP=Promise.all([500,600,700,800].flatMap(w=>['latin','kannada'].map(sub=>{const f=new FontFace('B2T',`url(${F}${sub}-${w}-normal.woff2)`,{weight:String(w),unicodeRange:sub=='kannada'?'U+0C80-0CFF,U+200C-200D':'U+0000-00FF,U+2013-201E,U+2026,U+2605'});document.fonts.add(f);return f.load().catch(()=>null)}))));
+ const logo=()=>logoP||(logoP=fetch(LOGO).then(r=>r.blob()).then(b=>new Promise(ok=>{const fr=new FileReader();fr.onload=()=>ok(fr.result);fr.readAsDataURL(b)})).catch(()=>''));
+ const SH=[[/promptly|check your child regularly/i,'Nurses came on time','ನರ್ಸ್‌ಗಳು ಸಮಯಕ್ಕೆ ಬಂದರು'],[/explain each medicine/i,'Medicines explained','ಔಷಧಿಗಳ ವಿವರಣೆ'],[/doctor explain/i,'Doctor explained daily','ವೈದ್ಯರು ಪ್ರತಿದಿನ ವಿವರಿಸಿದರು'],[/room, bed sheets|washroom/i,'Room & washroom clean','ಕೊಠಡಿ, ಶೌಚಾಲಯ ಸ್ವಚ್ಛ'],[/overall/i,'Overall care','ಒಟ್ಟಾರೆ ಆರೈಕೆ'],[/report would be ready|report/i,'Blood report on time','ರಕ್ತ ಪರೀಕ್ಷೆ ವರದಿ ಸಮಯಕ್ಕೆ']];
+ const short=(q,kn)=>{const m=SH.find(r=>r[0].test(q.en||''));if(m)return kn?m[2]:m[1];const t=(kn?q.kn:q.en)||q.en||'';return t.length>30?t.slice(0,28)+'…':t};
+ const KM=['ಜನವರಿ','ಫೆಬ್ರವರಿ','ಮಾರ್ಚ್','ಏಪ್ರಿಲ್','ಮೇ','ಜೂನ್','ಜುಲೈ','ಆಗಸ್ಟ್','ಸೆಪ್ಟೆಂಬರ್','ಅಕ್ಟೋಬರ್','ನವೆಂಬರ್','ಡಿಸೆಂಬರ್'],EM=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+ const ward=(b,kn)=>{b=String(b||'').toUpperCase();if(/^GW/.test(b))return kn?'ಜನರಲ್ ವಾರ್ಡ್':'General ward';if(/^HDU/.test(b))return 'HDU';if(/ROOM|^P\d/.test(b))return kn?'ಖಾಸಗಿ ಕೊಠಡಿ':'Private room';return ''};
+ const stars=n=>'★'.repeat(Math.max(0,Math.min(5,Math.round(n))))+'<i>'+'★'.repeat(5-Math.max(0,Math.min(5,Math.round(n))))+'</i>';
+ function html(d,kn,lg){const {x,qs,sv}=d;
+  const rows=qs.map((q,i)=>{if(q.t=='gate')return '';const v=sv(x,i);if(!v)return '';const val=q.t=='yes'?(v>=4?(kn?'ಹೌದು':'Yes'):(kn?'ಇಲ್ಲ':'No')):v+'/5';return `<li><span>${hesc(short(q,kn))}</span><b>${val}</b></li>`}).join('');
+  const cm=String(x.cm||'').trim(),paras=cm?cm.split(/\n\s*\n|\n/).filter(s=>s.trim()).map(s=>`<p>${hesc(s.trim())}</p>`).join(''):`<p class="none">${kn?'ಕುಟುಂಬವು ಲಿಖಿತ ಅಭಿಪ್ರಾಯ ನೀಡಿಲ್ಲ — ಅವರ ಅಂಕಗಳು ಬಲಭಾಗದಲ್ಲಿವೆ.':'No written comment — their scores are on the right.'}</p>`;
+  const W=(n,lab,lk)=>n?`<div class="w"><div class="ph">${PH&&PH[n]?`<img src="${PH[n]}">`:`<div class="in">${hesc(String(n).slice(0,2).toUpperCase())}</div>`}</div><div><span>${kn?lk:lab}</span><b>${hesc(n)}</b></div></div>`:'';
+  const win=(x.best||x.best2)?`<div class="lab">${kn?'ಕುಟುಂಬದ ಆಯ್ಕೆ':"FAMILY'S CHOICE"}</div><div class="win">${W(x.best,'BEST NURSE','ಅತ್ಯುತ್ತಮ ನರ್ಸ್')}${W(x.best2,'BEST HOUSEKEEPING','ಅತ್ಯುತ್ತಮ ಸ್ವಚ್ಛತಾ ಸಿಬ್ಬಂದಿ')}</div>`:'';
+  return `<div class="pz ${kn?'kn':''}"><div class="o o1"></div><div class="o o2"></div><div class="o o3"></div><div class="o o4"></div><div class="o o5"></div>
+  <svg class="cl" viewBox="0 0 70 34"><path d="M14 30h42a12 12 0 0 0 1-24 16 16 0 0 0-30-2A11 11 0 0 0 14 30z" fill="#fff"/></svg>
+  <div class="hd">${lg?`<img src="${lg}">`:''}<div>${kn?'<b class="kb">ಸಿಯಾ ಆಸ್ಪತ್ರೆ</b><span>SIYA HOSPITAL · ತರೀಕೆರೆ</span>':'<b>SIYA HOSPITAL</b><span>ಸಿಯಾ ಆಸ್ಪತ್ರೆ · Tarikere</span>'}</div></div>
+  <h1>${kn?'ಒಂದು <em>ಕುಟುಂಬದ</em> ಮಾತು':'A note from a <em>family</em>'}</h1>
+  <div class="row"><div class="q"><div class="mk">“</div><div class="tx">${paras}</div><div class="by">— ${kn?'ರೋಗಿಯ ಪೋಷಕರು':'Parent of a patient'}</div></div>
+  <div class="r"><div class="big">${x.ov?(+x.ov).toFixed(1):'–'}<small>/ 5</small></div><div class="st">${stars(x.ov||0)}</div><ul>${rows}</ul></div></div>${win}</div>`}
+ const CSS=`.pz{width:540px;height:540px;background:linear-gradient(160deg,#F1F9FE 0%,#E6F4FC 60%,#EAF8F6 100%);color:#0B3A5C;padding:20px 24px 18px;position:relative;overflow:hidden;display:flex;flex-direction:column;font-family:B2T,'Noto Sans Kannada',sans-serif;box-sizing:border-box}
+ .pz *{box-sizing:border-box}.pz .o{position:absolute;border-radius:50%}.pz .o1{width:240px;height:240px;right:-90px;top:-100px;background:#D2EDFB}.pz .o2{width:150px;height:150px;left:-70px;top:150px;background:rgba(255,201,60,.18)}.pz .o3{width:200px;height:200px;left:-60px;bottom:-110px;background:rgba(46,196,182,.14)}.pz .o4{width:26px;height:26px;right:180px;top:84px;background:rgba(46,196,182,.35)}.pz .o5{width:12px;height:12px;right:40px;top:150px;background:rgba(240,122,90,.45)}
+ .pz .cl{position:absolute;right:22px;top:92px;width:70px;height:34px}
+ .pz>*:not(.o):not(.cl){position:relative;z-index:2}
+ .pz .hd{display:flex;align-items:center;gap:10px}.pz .hd img{width:46px;height:46px}
+ .pz .hd b{display:block;font-size:17px;font-weight:800;letter-spacing:.12em;color:#0B4C76;line-height:1}.pz .hd b.kb{letter-spacing:0;font-size:20px}
+ .pz .hd span{display:block;font-size:12px;font-weight:600;color:#3E7FA6;margin-top:3px;line-height:1}
+ .pz .pill{margin-left:auto;background:#fff;border-radius:999px;padding:6px 12px 4px;font-size:11.5px;font-weight:700;color:#0B4C76;box-shadow:0 4px 12px rgba(11,58,92,.08);white-space:nowrap}
+ .pz h1{margin:12px 0 0;font-size:31px;font-weight:800;line-height:1.05;color:#0B3A5C}.pz.kn h1{font-size:29px;line-height:1.25}.pz h1 em{font-style:normal;color:#14A89A}
+ .pz .row{display:flex;gap:12px;margin-top:10px;flex:1;min-height:0}
+ .pz .q{flex:1.45;background:#fff;border-radius:22px;padding:12px 16px 12px;box-shadow:0 12px 26px rgba(11,58,92,.10);display:flex;flex-direction:column;min-height:0;overflow:hidden}
+ .pz .q .mk{font-size:46px;line-height:.6;color:#2EC4B6;font-weight:800;height:20px;flex:none}
+ .pz .q .tx{flex:1;min-height:0;overflow:hidden}
+ .pz .q p{margin:0;font-size:14px;line-height:1.38;font-weight:600;color:#183F5E;white-space:pre-wrap;word-wrap:break-word}.pz .q p+p{margin-top:6px}.pz .q p.none{color:#6E8CA3;font-weight:500}
+ .pz .q .by{flex:none;padding-top:8px;font-size:12.5px;font-weight:700;color:#F07A5A}
+ .pz .r{flex:1;background:linear-gradient(165deg,#0E5A8A,#0A3D63);border-radius:22px;padding:14px 14px 10px;color:#fff;box-shadow:0 12px 26px rgba(10,61,99,.3);position:relative;overflow:hidden}
+ .pz .r .big{font-size:46px;font-weight:800;line-height:.9}.pz .r .big small{font-size:15px;font-weight:600;opacity:.7;margin-left:3px}
+ .pz .r .st{font-size:20px;letter-spacing:2px;color:#FFC93C;margin-top:2px;line-height:1}.pz .r .st i{font-style:normal;color:rgba(255,255,255,.22)}
+ .pz .r ul{list-style:none;margin:8px 0 0;padding:0}.pz .r li{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:11.4px;font-weight:600;padding:4px 0 2px;border-top:1px solid rgba(255,255,255,.12)}.pz.kn .r li{font-size:11px}.pz .r li b{font-size:11.5px;font-weight:800;color:#6FE3D6;white-space:nowrap}
+ .pz .lab{margin-top:9px;font-size:11px;font-weight:800;letter-spacing:.16em;color:#14A89A}.pz.kn .lab{letter-spacing:0;font-size:13px}.pz .lab:before{content:'★ ';color:#FFC93C}
+ .pz .win{display:flex;gap:12px;margin-top:6px}.pz .w{flex:1;background:#fff;border-radius:999px;padding:6px 14px 6px 6px;display:flex;align-items:center;gap:11px;box-shadow:0 10px 22px rgba(11,58,92,.10);min-width:0}
+ .pz .w .ph{width:56px;height:56px;border-radius:50%;padding:3px;background:linear-gradient(135deg,#2EC4B6,#5BB8F0 55%,#FFC93C);flex:none}
+ .pz .w img,.pz .w .in{width:100%;height:100%;border-radius:50%;object-fit:cover;border:2.5px solid #fff;display:block}.pz .w .in{background:#E3F2FB;color:#0B4C76;font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center}
+ .pz .w span{display:block;font-size:10px;font-weight:800;letter-spacing:.12em;color:#14A89A;line-height:1}.pz.kn .w span{letter-spacing:0;font-size:11.5px}
+ .pz .w b{display:block;font-size:21px;font-weight:800;color:#0B3A5C;line-height:1.1;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #pstm{position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:18px;font-family:Outfit,system-ui,sans-serif}
+ #pstm .s{background:#fff;border-radius:18px;padding:16px;width:min(440px,100%);text-align:center}
+ #pstm img{width:100%;border-radius:12px;display:block;box-shadow:0 6px 20px rgba(0,0,0,.15)}
+ #pstm p{font-size:13px;color:#6E6E73;margin:10px 0 0;line-height:1.4}
+ #pstm button{width:100%;height:50px;border-radius:12px;font:600 16px Outfit,system-ui,sans-serif;margin-top:10px;cursor:pointer;border:0}
+ #pstm .g{background:linear-gradient(135deg,#0E5A8A,#0A3D63);color:#fff}#pstm .x{background:#F2F2F4;color:#111}`;
+ const st=document.createElement('style');st.textContent=CSS;document.head.appendChild(st);
+ function fit(el){const tx=el.querySelector('.q .tx');let fs=14;while(tx&&tx.scrollHeight>tx.clientHeight+1&&fs>10){fs-=.5;tx.querySelectorAll('p').forEach(p=>p.style.fontSize=fs+'px')}}
+ let cur=null;
+ function sheet(url,blob,name,busy,err){let m=document.getElementById('pstm');if(!m){m=document.createElement('div');m.id='pstm';document.body.appendChild(m)}
+  m.innerHTML=`<div class="s">${busy?'<p style="margin:20px 0;font-size:15px;color:#111">Making the poster…</p>':err?`<p style="margin:16px 0;color:#D93A2B;font-size:14px">${err}</p>`:`<img src="${url}" alt="Poster"><p>For the hospital's own WhatsApp group. Long-press the picture to save it, or tap Share.</p><button class="g" data-pst="share">Share or save</button>`}<button class="x" data-pst="close">Close</button></div>`;cur={blob,name,url}}
+ const loadImg=src=>new Promise(ok=>{if(!src)return ok(null);const i=new Image();i.onload=()=>ok(i);i.onerror=()=>ok(null);i.src=src});
+ function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
+ function star(c,cx,cy,R,fill){c.beginPath();for(let i=0;i<10;i++){const r=i%2?R*.45:R,a=-Math.PI/2+i*Math.PI/5;c.lineTo(cx+r*Math.cos(a),cy+r*Math.sin(a))}c.closePath();c.fillStyle=fill;c.fill()}
+ function spaced(c,t,x,y,sp){if(/[\u0C80-\u0CFF]/.test(t)||!sp){c.fillText(t,x,y);return c.measureText(t).width}let w=0;for(const ch of t){c.fillText(ch,x+w,y);w+=c.measureText(ch).width+sp}return w-sp}
+ function wrap(c,text,maxW){const out=[];for(const para of text){const words=para.split(/(\s+)/).filter(Boolean);let line='';const push=()=>{out.push(line.trim());line=''};
+   for(const w of words){const t=line+w;if(c.measureText(t.trim()).width<=maxW||!line.trim()){if(c.measureText(t.trim()).width>maxW&&!line.trim()){let piece='';for(const ch of w){if(c.measureText(piece+ch).width>maxW){out.push(piece);piece=ch}else piece+=ch}line=piece}else line=t}else{push();line=w.trimStart()}}
+   if(line.trim())push();out.push(null)}if(out[out.length-1]===null)out.pop();return out}
+ async function draw(d,kn,lg){const {x,qs,sv}=d,S2=2,cv=document.createElement('canvas');cv.width=1080;cv.height=1080;const c=cv.getContext('2d');c.scale(S2,S2);
+  const NAVY='#0B3A5C',TEAL='#14A89A',SKY='#3E7FA6',F=(w,sz)=>`${w} ${sz}px B2T, "Noto Sans Kannada", sans-serif`;
+  let g=c.createLinearGradient(0,0,540,540);g.addColorStop(0,'#F1F9FE');g.addColorStop(.6,'#E6F4FC');g.addColorStop(1,'#EAF8F6');c.fillStyle=g;c.fillRect(0,0,540,540);
+  const dot=(cx,cy,r,col)=>{c.beginPath();c.arc(cx,cy,r,0,7);c.fillStyle=col;c.fill()};
+  dot(540+90-120,-100+120,120,'#D2EDFB');dot(-70+75,150+75,75,'rgba(255,201,60,.18)');dot(-60+100,540+110-100,100,'rgba(46,196,182,.14)');dot(420,52,13,'rgba(46,196,182,.35)');dot(540-40-6,150+6,6,'rgba(240,122,90,.45)');
+  c.save();c.translate(540-22-70,92);c.fillStyle='#fff';c.fill(new Path2D('M14 30h42a12 12 0 0 0 1-24 16 16 0 0 0-30-2A11 11 0 0 0 14 30z'));c.restore();
+  const logo=await loadImg(lg);let hx=24;if(logo){c.save();c.shadowColor='rgba(11,58,92,.18)';c.shadowBlur=10;c.shadowOffsetY=4;c.drawImage(logo,24,20,46,46);c.restore();hx=80}
+  c.textBaseline='alphabetic';
+  if(kn){c.fillStyle='#0B4C76';c.font=F(800,20);c.fillText('ಸಿಯಾ ಆಸ್ಪತ್ರೆ',hx,42);c.fillStyle=SKY;c.font=F(600,12);c.fillText('SIYA HOSPITAL · ತರೀಕೆರೆ',hx,59)}
+  else{c.fillStyle='#0B4C76';c.font=F(800,17);spaced(c,'SIYA HOSPITAL',hx,40,2);c.fillStyle=SKY;c.font=F(600,12);c.fillText('ಸಿಯಾ ಆಸ್ಪತ್ರೆ · Tarikere',hx,57)}
+  const ty=kn?112:108;c.font=F(800,kn?29:31);let tx=24;const seg=kn?[['ಒಂದು ',NAVY],['ಕುಟುಂಬದ',TEAL],[' ಮಾತು',NAVY]]:[['A note from a ',NAVY],['family',TEAL]];for(const [t,col] of seg){c.fillStyle=col;c.fillText(t,tx,ty);tx+=c.measureText(t).width}
+  const hasW=!!(x.best||x.best2),rowT=128,rowB=hasW?424:522,rowH=rowB-rowT,qW=284,qX=24,pX=qX+qW+12,pW=540-24-pX;
+  c.save();c.shadowColor='rgba(11,58,92,.10)';c.shadowBlur=26;c.shadowOffsetY=12;rr(c,qX,rowT,qW,rowH,22);c.fillStyle='#fff';c.fill();c.restore();
+  c.fillStyle='#2EC4B6';c.font=F(800,46);c.fillText('“',qX+14,rowT+44);
+  const cm=String(x.cm||'').trim(),paras=cm?cm.split(/\n/).map(s=>s.trim()).filter(Boolean):null,tX=qX+16,tW=qW-32,tTop=rowT+46,tBot=rowB-34;
+  if(paras){let fs=14.5,lines,lh;for(;fs>=9;fs-=.5){c.font=F(600,fs);lh=fs*1.38;lines=wrap(c,paras,tW);const h=lines.reduce((a,l)=>a+(l===null?6:lh),0);if(h<=tBot-tTop)break}
+   c.fillStyle='#183F5E';let y=tTop+fs;for(const l of lines){if(l===null){y+=6;continue}c.fillText(l,tX,y);y+=lh}}
+  else{c.font=F(500,13.5);c.fillStyle='#6E8CA3';let y=tTop+14;for(const l of wrap(c,[kn?'ಕುಟುಂಬವು ಲಿಖಿತ ಅಭಿಪ್ರಾಯ ನೀಡಿಲ್ಲ. ಅವರ ಅಂಕಗಳು ಬಲಭಾಗದಲ್ಲಿವೆ.':'No written comment. Their scores are on the right.'],tW)){if(l)c.fillText(l,tX,y);y+=19}}
+  c.fillStyle='#F07A5A';c.font=F(700,12.5);c.fillText('— '+(kn?'ರೋಗಿಯ ಪೋಷಕರು':'Parent of a patient'),tX,rowB-16);
+  c.save();c.shadowColor='rgba(10,61,99,.3)';c.shadowBlur=26;c.shadowOffsetY=12;rr(c,pX,rowT,pW,rowH,22);g=c.createLinearGradient(pX,rowT,pX+pW,rowB);g.addColorStop(0,'#0E5A8A');g.addColorStop(1,'#0A3D63');c.fillStyle=g;c.fill();c.restore();
+  c.save();rr(c,pX,rowT,pW,rowH,22);c.clip();dot(pX+pW+40-60,rowT-40+60,60,'rgba(255,255,255,.07)');c.restore();
+  const ov=+x.ov||0;c.fillStyle='#fff';c.font=F(800,46);const big=ov?ov.toFixed(1):'–';c.fillText(big,pX+14,rowT+52);const bw=c.measureText(big).width;c.globalAlpha=.7;c.font=F(600,15);c.fillText('/ 5',pX+18+bw,rowT+50);c.globalAlpha=1;
+  for(let i=0;i<5;i++)star(c,pX+24+i*23,rowT+70,10.5,i<Math.round(ov)?'#FFC93C':'rgba(255,255,255,.22)');
+  let ly=rowT+92;const items=qs.map((q,i)=>{if(q.t=='gate')return null;const v=sv(x,i);if(!v)return null;return [short(q,kn),q.t=='yes'?(v>=4?(kn?'ಹೌದು':'Yes'):(kn?'ಇಲ್ಲ':'No')):v+'/5']}).filter(Boolean);
+  const step=Math.min(22,(rowB-12-ly)/Math.max(1,items.length));
+  for(const [lab,val] of items){c.fillStyle='rgba(255,255,255,.12)';c.fillRect(pX+14,ly,pW-28,1);c.font=F(800,11.5);c.fillStyle='#6FE3D6';const vw=c.measureText(val).width;c.fillText(val,pX+pW-14-vw,ly+15);
+   let fs=kn?11:11.4;c.font=F(600,fs);while(c.measureText(lab).width>pW-28-vw-8&&fs>8){fs-=.4;c.font=F(600,fs)}c.fillStyle='#fff';c.fillText(lab,pX+14,ly+15);ly+=step}
+  if(hasW){star(c,30,440,6,'#FFC93C');c.fillStyle=TEAL;c.font=F(800,kn?13:11);spaced(c,kn?'ಕುಟುಂಬದ ಆಯ್ಕೆ':"FAMILY'S CHOICE",42,445,kn?0:1.8);
+   const ws=[[x.best,'BEST NURSE','ಅತ್ಯುತ್ತಮ ನರ್ಸ್'],[x.best2,'BEST HOUSEKEEPING','ಅತ್ಯುತ್ತಮ ಸ್ವಚ್ಛತಾ ಸಿಬ್ಬಂದಿ']].filter(w=>w[0]);
+   for(let i=0;i<ws.length;i++){const [n,en,kl]=ws[i],wx=24+i*252,wy=454,ww=240,wh=68;c.save();c.shadowColor='rgba(11,58,92,.10)';c.shadowBlur=22;c.shadowOffsetY=10;rr(c,wx,wy,ww,wh,34);c.fillStyle='#fff';c.fill();c.restore();
+    const cx=wx+6+28,cy=wy+34;g=c.createLinearGradient(cx-28,cy-28,cx+28,cy+28);g.addColorStop(0,'#2EC4B6');g.addColorStop(.55,'#5BB8F0');g.addColorStop(1,'#FFC93C');dot(cx,cy,28,g);dot(cx,cy,25,'#fff');
+    const im=await loadImg(PH&&PH[n]);c.save();c.beginPath();c.arc(cx,cy,23,0,7);c.clip();if(im){const m=Math.min(im.width,im.height);c.drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,cx-23,cy-23,46,46)}else{c.fillStyle='#E3F2FB';c.fillRect(cx-23,cy-23,46,46);c.fillStyle='#0B4C76';c.font=F(800,17);const t=String(n).slice(0,2).toUpperCase();c.fillText(t,cx-c.measureText(t).width/2,cy+6)}c.restore();
+    c.fillStyle=TEAL;c.font=F(800,kn?11.5:10);spaced(c,kn?kl:en,wx+74,wy+28,kn?0:1.2);c.fillStyle=NAVY;let fs=21;c.font=F(800,fs);while(c.measureText(n).width>ww-90&&fs>13){fs--;c.font=F(800,fs)}c.fillText(n,wx+74,wy+50)}}
+  return cv}
+ async function make(tok,lang){const d=FBPX[tok];if(!d)return;sheet(null,null,null,true);
+  try{await fonts();await Promise.all(['500','600','700','800'].map(w=>document.fonts.load(`${w} 16px B2T`,'Aಕ')));const lg=await logo();
+   const cv=await draw(d,lang=='kn',lg);const blob=await new Promise(r=>cv.toBlob(r,'image/png'));const dt=new Date(d.x.at||Date.now());
+   sheet(URL.createObjectURL(blob),blob,`Siya family review ${dt.getDate()}-${dt.getMonth()+1}-${dt.getFullYear()} ${lang=='kn'?'Kannada':'English'}.png`)}
+  catch(e){sheet(null,null,null,false,'Could not make the poster. Check the internet and try again.')}}
+ document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('[data-post],[data-pst]');if(!b)return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+  if(b.dataset.post){make(b.dataset.post,b.dataset.pl);return}
+  if(b.dataset.pst=='close'){const m=document.getElementById('pstm');if(m)m.remove();if(cur&&cur.url)URL.revokeObjectURL(cur.url);cur=null;return}
+  if(b.dataset.pst=='share'&&cur&&cur.blob){const f=new File([cur.blob],cur.name,{type:'image/png'});
+   if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:'Siya Hospital · family review'})}catch(_){}}
+   else{const a=document.createElement('a');a.href=cur.url;a.download=cur.name;document.body.appendChild(a);a.click();a.remove()}}},true);
+ return {html,make};
+})();
 
 </script>
 </body>
