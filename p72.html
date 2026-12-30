@@ -267,6 +267,19 @@ html.arena .tabs a.on,.tabs a.on{background:linear-gradient(180deg,#FFB070,#FF7A
 .ggy{min-height:36px;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:#A9A6B8;font:600 13px Inter,system-ui,sans-serif;cursor:pointer}
 .ggy.on{background:rgba(255,122,26,.18);border-color:rgba(255,154,77,.6);color:#FFB37A}
 .ggy.ro{cursor:default;opacity:.85}
+.rsw{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.rsw button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 0;border-radius:14px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);color:#F7F4FA;font-family:inherit;cursor:pointer;min-height:64px}
+.rsw button b{font-size:11px;color:#A9A6B8;font-weight:700}.rsw button span{font-size:16px;font-weight:700}
+.rsw button i{display:flex;gap:3px}.rsw button em{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.15)}.rsw button em.y{background:#6CF5BB}
+.rsw button.on{border-color:#6CF5BB;background:rgba(108,245,187,.12)}.rsw button.fut{opacity:.4;cursor:default}
+.rsx summary{display:flex;justify-content:space-between;align-items:center;gap:8px;cursor:pointer;list-style:none;min-height:32px}.rsx summary::-webkit-details-marker{display:none}
+.rsx[open]{display:flex;flex-direction:column;gap:10px}
+.rsl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.rsl li{display:flex;gap:12px;align-items:center;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.04)}
+.rsl li b{min-width:52px;font-size:18px;color:#7CC8FF;font-variant-numeric:tabular-nums}
+.rsin{display:flex;flex-direction:column;gap:4px;flex:1}.rsin span{font-size:13px;color:#A9A6B8}.rsin .ginp{width:100%}
+.rsb{width:100%;min-height:48px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#E6E1F0;font:600 15px Inter,system-ui,sans-serif;cursor:pointer}.rsb.on{border-color:rgba(108,245,187,.5);color:#6CF5BB}
+.gbar{height:10px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}.gbar i{display:block;height:100%;border-radius:99px}
 </style>
 <main id="app"></main>
 <div class="tabs"><nav id="tabs" aria-label="Sections"></nav></div>
@@ -2672,5 +2685,59 @@ function gTabs(){const st='<path d="M11 2l2.6 5.6 6 .7-4.5 4.1 1.2 6L11 15.5 5.7
  return[['quests','Quests',st],...TABS]}
 const GVIEWS=['quests','gduel','gweek','glib','gjourney','gbadges','gstats','gplayers','gedit','gforfeit','gjoin'];
 for(const v of GVIEWS)if(v!=='quests')PARENT[v]='quests';
+
+/* ---------- 7-day reset (31 Dec 2026 to 6 Jan 2027): three small things a day, a home workout, two weigh-ins. Only on Chiruda's phone. ---------- */
+const RS={START:'2026-12-31',DAYS:7,
+ on(){return G.me()==='c'},
+ doc(){const d=G.doc('c');if(!d.reset)d.reset={start:RS.START,d:{},prep:0,w0:null,w7:null};return d.reset},
+ day(k){return E.diffDays(RS.START,k)+1},
+ keys(){return Array.from({length:7},(_,i)=>E.addDays(RS.START,i))},
+ ticks(k){return(RS.doc().d[k])||{}},
+ total(){let n=0,m=0;for(const k of RS.keys()){const t=RS.ticks(k);n+=(t.m?1:0)+(t.f?1:0)+(t.s?1:0);if(t.m)m++}return{n,m}},
+ active(){const r=RS.doc();return RS.on()&&!r.closed}};
+const RSMOVES=[['Squats to a chair','sit back, stand up',10],['Push-ups','against the wall or on knees',8],['Glute bridges','lie on your back, lift the hips',10],['Step-ups on a stair','each leg',10],['Plank','seconds',20]];
+const RSRULES=['If I miss a day, I never miss two in a row.','If I eat badly, my next meal is normal. No skipping, no punishment.','If there is a party (31 Dec), one plate and stop. The day still counts.','If I don\'t feel like it, I only have to put my shoes on. Deciding comes after.'];
+function rsView(){const r=RS.doc(),k=today(),n=RS.day(k),sel=U.rsDay&&U.rsDay<=k&&U.rsDay>=RS.START?U.rsDay:(n<1?RS.START:n>7?E.addDays(RS.START,6):k),t=RS.ticks(sel),tot=RS.total(),past=n>7;let h='';
+ h+=gHead(n<1?'[Reset] Starts tomorrow':past?'[Reset] Week done':`[Reset] Day ${n} of 7`,'SMALL.<br>EVERY DAY.','#6CF5BB');
+ h+=`<div class="sub" style="font-size:14px;color:#E6E1F0">${dShort(RS.START)} → ${dShort(E.addDays(RS.START,6))}. Only three things a day. Nothing else to log this week.</div>`;
+ if(n<1)h+=`<div class="gq${r.prep?' dn':''}">${gIc('bond','bolt')}<div class="tx"><div class="nm">Tonight: get ready</div><div class="mt">Workout clothes and a mat or bedsheet next to the bed, shoes on top.</div></div>${gTick(r.prep,'rsPrep','','Ready for tomorrow')}</div>`;
+ /* the week strip */
+ h+=`<div class="rsw">${RS.keys().map((kk,i)=>{const tt=RS.ticks(kk),c=(tt.m?1:0)+(tt.f?1:0)+(tt.s?1:0),fut=kk>k;return `<button type="button" class="${kk===sel?'on':''}${fut?' fut':''}" data-act="rsSel" data-k="${kk}" ${fut?'disabled':''} aria-pressed="${kk===sel}" aria-label="${esc(dShort(kk))}: ${c} of 3"><b>${E.parseKey(kk).toLocaleDateString('en-IN',{weekday:'short'})}</b><span>${E.parseKey(kk).getDate()}</span><i>${[0,1,2].map(j=>`<em class="${j<c?'y':''}"></em>`).join('')}</i></button>`}).join('')}</div>`;
+ h+=`<div class="rowb" style="align-items:baseline"><div class="gdisp" style="font-size:30px;color:#6CF5BB">${tot.n}<small style="font-size:14px;color:#A9A6B8"> / 21 ticks</small></div><div class="sub">14 or more is a real win</div></div>`;
+ /* never miss twice */
+ const y=E.addDays(k,-1);if(n>=2&&n<=7&&!RS.ticks(y).m)h+=`<div class="gcard" style="border-color:rgba(255,154,77,.55)"><div class="gsys" style="color:#FFB37A">Never miss twice</div><div style="font-size:15px">Yesterday's movement was missed. That's fine. Today is the one that counts, even the 5-minute version.</div></div>`;
+ /* the three things for the chosen day */
+ const dl=sel===k?'Today':E.parseKey(sel).toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'short'});
+ h+=`<div class="rowb ghd"><h2 class="gdisp">${esc(dl)}</h2><span class="sub">${n<1&&sel===RS.START?'From tomorrow':'Tap when done'}</span></div>`;
+ const mv=t.m;h+=`<div class="gq${mv?' dn':''}">${gIc('move')}<div class="tx"><div class="nm">Move · 6:00 am</div><div class="mt">${mv==='min'?'Minimum version done ✓':mv?'Full workout done ✓':'Home workout below. Headache or night call: one round counts.'}</div></div>${mv?gTick(true,'rsT','data-f="m" data-v=""','Undo move'):`<span style="display:flex;gap:6px"><button type="button" class="gmini" data-act="rsT" data-f="m" data-v="full">Full</button><button type="button" class="gmini" data-act="rsT" data-f="m" data-v="min">Min</button></span>`}</div>`;
+ h+=`<div class="gq${t.f?' dn':''}">${gIc('fuel')}<div class="tx"><div class="nm">Dinner · one plate</div><div class="mt">No second helping, then brush teeth. Kitchen closed.</div></div>${gTick(!!t.f,'rsT',`data-f="f" data-v="${t.f?'':'1'}"`,'Dinner done')}</div>`;
+ h+=`<div class="gq${t.s?' dn':''}">${gIc('rest')}<div class="tx"><div class="nm">Sleep · lights off by 11</div><div class="mt">Phone on the charger across the room, ringer on for calls.</div></div>${gTick(!!t.s,'rsT',`data-f="s" data-v="${t.s?'':'1'}"`,'Sleep done')}</div>`;
+ /* workout */
+ const add=RS.day(sel)>=4?2:0;
+ h+=`<details class="gcard rsx"${mv?'':' open'}><summary><span class="gsys" style="color:#7CC8FF">Home workout · about 15 min</span><span class="sub">${add?'+2 reps from day 4':'Days 1–3'}</span></summary>
+ <div class="sub" style="color:#E6E1F0">Warm up 3 minutes: march on the spot or walk around the house. Then 3 rounds of these, 1 minute rest between rounds.</div>
+ <ol class="rsl">${RSMOVES.map(([nm,how,r],i)=>`<li><b>${i===4?(r+add*5)+' s':(r+add)+'×'}</b><div><div>${esc(nm)}</div><span class="sub">${esc(how)}</span></div></li>`).join('')}</ol>
+ <div class="sub">Then a 10-minute walk outside if there's time. Minimum version: one round, about 5 minutes — still a tick.</div></details>`;
+ /* weigh-ins */
+ const wv=v=>v==null?'':v;const d7=r.w0!=null&&r.w7!=null?Math.round((r.w7-r.w0)*10)/10:null;
+ h+=`<div class="gcard"><div class="gsys" style="color:#FFD166">Weigh only twice</div><div class="sub" style="color:#E6E1F0">Morning, after the toilet, before eating. Water makes the scale swing day to day, so ignore it in between.</div>
+ <div class="rowb" style="gap:10px"><label class="rsin"><span>Thu 31 Dec</span><input class="ginp" inputmode="decimal" id="rs-w0" data-fn="rsW" data-w="w0" value="${wv(r.w0)}" placeholder="kg" aria-label="Weight on 31 Dec"></label><label class="rsin"><span>Wed 6 Jan</span><input class="ginp" inputmode="decimal" id="rs-w7" data-fn="rsW" data-w="w7" value="${wv(r.w7)}" placeholder="kg" aria-label="Weight on 6 Jan"></label></div>
+ ${d7!=null?`<div style="font-size:15px;font-weight:600">${d7<0?`Down ${N(-d7,1)} kg this week.`:d7>0?`Up ${N(d7,1)} kg — mostly water swings in one week. The ticks matter more.`:'Same weight. The ticks matter more this week.'}</div>`:''}</div>`;
+ /* gym deal */
+ h+=`<div class="gcard" style="border-color:rgba(255,154,77,.45)"><div class="gsys" style="color:#FFB37A">The gym deal</div><div style="font-size:15px">6 of 7 movement days this week and next week, then rejoin the gym on Mon 11 Jan.</div><div class="sub">This week: ${tot.m} of 7</div><div class="gbar"><i style="width:${Math.min(100,tot.m/6*100)}%;background:linear-gradient(90deg,#FFB37A,#FF7A1A)"></i></div></div>`;
+ /* rules */
+ h+=`<div class="gcard"><div class="gsys" style="color:#D9CCFF">My if-then rules</div>${RSRULES.map(x=>`<div style="font-size:15px;line-height:1.4">${esc(x)}</div>`).join('')}</div>`;
+ if(past)h+=`<div class="gcard" style="border-color:rgba(108,245,187,.5)"><div class="gsys" style="color:#6CF5BB">Week done</div><div style="font-size:15px">${tot.n} of 21 ticks${r.w0!=null&&r.w7!=null?`, ${N(r.w0,1)} → ${N(r.w7,1)} kg`:''}. Take these two numbers back to Claude to plan next week.</div><button type="button" class="gbtn jade" data-act="rsClose">CLOSE THE RESET WEEK</button></div>`;
+ h+=`<button type="button" class="rsb" data-act="rsAll">Show the full game</button>`;
+ return h}
+{const _vq=V.quests;V.quests=()=>{if(!RS.active())return _vq();if(U.rsAll)return _vq().replace('<div class="ar">',`<div class="ar"><button type="button" class="rsb on" data-act="rsAll">← Back to the reset week</button>`);return `<div class="ar">${rsView()}</div>`}}
+ACT.rsSel=dd=>{U.rsDay=dd.k;render()};
+ACT.rsPrep=()=>{const r=RS.doc();r.prep=r.prep?0:Date.now();G.save();if(r.prep)UI.toast('Ready. See you at 6.');render()};
+ACT.rsT=dd=>{const k=today(),sel=U.rsDay&&U.rsDay<=k&&U.rsDay>=RS.START?U.rsDay:k;if(sel>k||sel<RS.START){UI.toast('The reset starts '+dShort(RS.START));return}const r=RS.doc();r.d[sel]=r.d[sel]||{};if(dd.v)r.d[sel][dd.f]=dd.v==='1'?1:dd.v;else delete r.d[sel][dd.f];r.t=Date.now();G.save();
+ if(dd.v){const t=RS.total().n;UI.toast(t+' of 21')}render()};
+ACT.rsW=(v,el)=>{const r=RS.doc(),f=el.dataset.w,n=num(v);if(v.trim()!==''&&(n==null||n<30||n>250)){UI.toast('That number does not look right.');render();return}r[f]=v.trim()===''?null:n;
+ try{if(n!=null)G.setVal(f==='w0'?RS.START:E.addDays(RS.START,6),'weight',n)}catch(e){}G.save();render()};
+ACT.rsAll=()=>{U.rsAll=!U.rsAll;window.scrollTo(0,0);render()};
+ACT.rsClose=()=>{const r=RS.doc();r.closed=Date.now();G.save();U.rsAll=0;render()};
 
 </script>
